@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "ohmworks:blocks/plastic_panel_red"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "ohmworks:blocks/concrete",
+    "down": "ohmworks:blocks/concrete",
+    "up": "ohmworks:blocks/concrete",
+    "north": "ohmworks:blocks/river_dam_front",
+    "south": "ohmworks:blocks/concrete",
+    "east": "ohmworks:blocks/concrete",
+    "west": "ohmworks:blocks/concrete"
+  }
+}

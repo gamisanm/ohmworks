@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "ohmworks:blocks/cryostat_casing",
+    "down": "ohmworks:blocks/cryostat_casing",
+    "up": "ohmworks:blocks/cryostat_casing",
+    "north": "ohmworks:blocks/cryogenic_plant_front",
+    "south": "ohmworks:blocks/cryostat_casing",
+    "east": "ohmworks:blocks/cryostat_casing",
+    "west": "ohmworks:blocks/cryostat_casing"
+  }
+}

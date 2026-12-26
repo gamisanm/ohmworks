@@ -1,0 +1,18 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "NNN",
+    "NNN",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "type": "forge:ore_dict",
+      "ore": "nuggetWroughtIron"
+    }
+  },
+  "result": {
+    "item": "ohmworks:ingot_wrought_iron",
+    "count": 1
+  }
+}

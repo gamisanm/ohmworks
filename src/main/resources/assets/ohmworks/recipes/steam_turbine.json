@@ -1,0 +1,30 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PRP",
+    "CTC",
+    "PWP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateStainlessSteel"
+    },
+    "R": {
+      "item": "ohmworks:turbine_rotor"
+    },
+    "C": {
+      "item": "ohmworks:transistor_circuit"
+    },
+    "T": {
+      "item": "ohmworks:turbine_casing"
+    },
+    "W": {
+      "item": "ohmworks:insulated_aluminium_cable"
+    }
+  },
+  "result": {
+    "item": "ohmworks:steam_turbine",
+    "count": 1
+  }
+}

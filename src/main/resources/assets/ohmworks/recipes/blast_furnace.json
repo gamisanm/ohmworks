@@ -1,0 +1,27 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PKP",
+    "KCK",
+    "PEP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateInvar"
+    },
+    "K": {
+      "item": "ohmworks:heating_coil"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "E": {
+      "item": "ohmworks:circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:blast_furnace",
+    "count": 1
+  }
+}

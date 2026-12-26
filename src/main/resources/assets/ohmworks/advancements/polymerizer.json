@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:polymerizer"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.polymerizer.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.polymerizer.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "ohmworks:polymerizer"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "ohmworks:distillation_column"
+}

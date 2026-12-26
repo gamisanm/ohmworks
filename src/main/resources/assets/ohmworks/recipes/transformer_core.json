@@ -1,0 +1,25 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PPP",
+    "LIL",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateSiliconSteel"
+    },
+    "L": {
+      "item": "ohmworks:coil"
+    },
+    "I": {
+      "type": "forge:ore_dict",
+      "ore": "ingotSiliconSteel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:transformer_core",
+    "count": 1
+  }
+}

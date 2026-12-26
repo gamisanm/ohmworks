@@ -1,0 +1,24 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:ore_dict",
+      "ore": "wireNichrome"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "wireNichrome"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "plateIron"
+    },
+    {
+      "item": "ohmworks:firebrick"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:spare_heater_nichrome",
+    "count": 1
+  }
+}

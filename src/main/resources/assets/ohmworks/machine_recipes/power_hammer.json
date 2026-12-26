@@ -1,0 +1,35 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "wrought_iron",
+      "in": [
+        "ingotIron"
+      ],
+      "out": [
+        "ingotWroughtIron"
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "gravel",
+      "in": [
+        "cobblestone"
+      ],
+      "out": [
+        "minecraft:gravel"
+      ],
+      "ticks": 100
+    },
+    {
+      "id": "sand",
+      "in": [
+        "gravel"
+      ],
+      "out": [
+        "minecraft:sand"
+      ],
+      "ticks": 100
+    }
+  ]
+}

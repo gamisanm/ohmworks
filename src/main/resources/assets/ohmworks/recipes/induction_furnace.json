@@ -1,0 +1,30 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "KRK",
+    "WCW",
+    "PRP"
+  ],
+  "key": {
+    "K": {
+      "item": "ohmworks:induction_coil"
+    },
+    "R": {
+      "item": "ohmworks:relay"
+    },
+    "W": {
+      "item": "ohmworks:insulated_gold_cable"
+    },
+    "C": {
+      "item": "ohmworks:steel_casing"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateSteel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:induction_furnace",
+    "count": 1
+  }
+}

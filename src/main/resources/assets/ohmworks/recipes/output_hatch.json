@@ -1,0 +1,23 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PCP",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bucket"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateTin"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:output_hatch",
+    "count": 1
+  }
+}

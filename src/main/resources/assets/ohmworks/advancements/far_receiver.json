@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:resonance_receiver"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.far_receiver.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.far_receiver.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:far_receiver"
+      }
+    }
+  },
+  "parent": "ohmworks:resonance"
+}

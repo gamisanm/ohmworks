@@ -1,0 +1,30 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PDP",
+    "MCM",
+    "PEP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateSteel"
+    },
+    "D": {
+      "item": "minecraft:diamond_pickaxe"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "E": {
+      "item": "ohmworks:circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:quarry",
+    "count": 1
+  }
+}

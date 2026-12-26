@@ -1,0 +1,35 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "GEG",
+    "WCW",
+    "PBP"
+  ],
+  "key": {
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "blockGlass"
+    },
+    "E": {
+      "item": "ohmworks:circuit"
+    },
+    "W": {
+      "type": "forge:ore_dict",
+      "ore": "wireGold"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateLead"
+    },
+    "B": {
+      "item": "minecraft:bucket"
+    }
+  },
+  "result": {
+    "item": "ohmworks:electrolyzer",
+    "count": 1
+  }
+}

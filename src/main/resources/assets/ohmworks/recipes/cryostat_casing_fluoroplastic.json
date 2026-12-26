@@ -1,0 +1,21 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PSP",
+    "S S",
+    "PSP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateStainlessSteel"
+    },
+    "S": {
+      "item": "ohmworks:fluoroplastic_pellets"
+    }
+  },
+  "result": {
+    "item": "ohmworks:cryostat_casing",
+    "count": 8
+  }
+}

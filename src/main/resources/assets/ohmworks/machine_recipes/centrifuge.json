@@ -1,0 +1,184 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "purified_copper",
+      "in": [
+        "crushedPurifiedCopper"
+      ],
+      "out": [
+        "dustCopper",
+        {
+          "item": "dustGold",
+          "chance": 0.25
+        }
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "purified_tin",
+      "in": [
+        "crushedPurifiedTin"
+      ],
+      "out": [
+        "dustTin",
+        {
+          "item": "dustIron",
+          "chance": 0.25
+        }
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "purified_lead",
+      "in": [
+        "crushedPurifiedLead"
+      ],
+      "out": [
+        "dustLead",
+        {
+          "item": "dustSilver",
+          "chance": 0.25
+        }
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "purified_silver",
+      "in": [
+        "crushedPurifiedSilver"
+      ],
+      "out": [
+        "dustSilver",
+        {
+          "item": "dustLead",
+          "chance": 0.25
+        }
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "purified_nickel",
+      "in": [
+        "crushedPurifiedNickel"
+      ],
+      "out": [
+        "dustNickel",
+        {
+          "item": "dustIron",
+          "chance": 0.25
+        }
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "purified_iron",
+      "in": [
+        "crushedPurifiedIron"
+      ],
+      "out": [
+        "dustIron",
+        {
+          "item": "dustChrome",
+          "chance": 0.25
+        }
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "purified_gold",
+      "in": [
+        "crushedPurifiedGold"
+      ],
+      "out": [
+        "dustGold",
+        {
+          "item": "dustSilver",
+          "chance": 0.25
+        }
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "purified_tungsten",
+      "in": [
+        "crushedPurifiedTungsten"
+      ],
+      "out": [
+        "dustTungsten",
+        {
+          "item": "dustIron",
+          "chance": 0.25
+        }
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "magma_cream",
+      "in": [
+        "minecraft:magma_cream"
+      ],
+      "out": [
+        "minecraft:blaze_powder",
+        "minecraft:slime_ball"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "soul_sand",
+      "in": [
+        "minecraft:soul_sand"
+      ],
+      "out": [
+        "minecraft:sand",
+        {
+          "item": "minecraft:quartz",
+          "chance": 0.2
+        }
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "mineral_sand",
+      "in": [
+        "8x sand"
+      ],
+      "out": [
+        "dustZircon",
+        {
+          "item": "dustRutile",
+          "chance": 0.2
+        }
+      ],
+      "ticks": 400
+    },
+    {
+      "id": "purified_uranium",
+      "in": [
+        "crushedPurifiedUranium"
+      ],
+      "out": [
+        "dustUranium",
+        {
+          "item": "dustLead",
+          "chance": 0.25
+        }
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "depleted_fuel_rod",
+      "in": [
+        "ohmworks:depleted_fuel_rod"
+      ],
+      "out": [
+        {
+          "item": "dustUranium",
+          "chance": 0.5
+        },
+        "stickZirconium"
+      ],
+      "ticks": 600
+    }
+  ]
+}

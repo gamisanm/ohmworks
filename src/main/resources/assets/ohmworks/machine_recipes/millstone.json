@@ -1,0 +1,389 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "ore_copper",
+      "in": [
+        "oreCopper"
+      ],
+      "out": [
+        "crushedCopper",
+        {
+          "item": "crushedCopper",
+          "chance": 0.5
+        }
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ore_tin",
+      "in": [
+        "oreTin"
+      ],
+      "out": [
+        "crushedTin",
+        {
+          "item": "crushedTin",
+          "chance": 0.5
+        }
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ore_lead",
+      "in": [
+        "oreLead"
+      ],
+      "out": [
+        "crushedLead",
+        {
+          "item": "crushedLead",
+          "chance": 0.5
+        }
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ore_silver",
+      "in": [
+        "oreSilver"
+      ],
+      "out": [
+        "crushedSilver",
+        {
+          "item": "crushedSilver",
+          "chance": 0.5
+        }
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ore_nickel",
+      "in": [
+        "oreNickel"
+      ],
+      "out": [
+        "crushedNickel",
+        {
+          "item": "crushedNickel",
+          "chance": 0.5
+        }
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ore_iron",
+      "in": [
+        "oreIron"
+      ],
+      "out": [
+        "crushedIron",
+        {
+          "item": "crushedIron",
+          "chance": 0.5
+        }
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ore_gold",
+      "in": [
+        "oreGold"
+      ],
+      "out": [
+        "crushedGold",
+        {
+          "item": "crushedGold",
+          "chance": 0.5
+        }
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ore_tungsten",
+      "in": [
+        "oreTungsten"
+      ],
+      "out": [
+        "crushedTungsten",
+        {
+          "item": "crushedTungsten",
+          "chance": 0.5
+        }
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ore_uranium",
+      "in": [
+        "oreUranium"
+      ],
+      "out": [
+        "crushedUranium",
+        {
+          "item": "crushedUranium",
+          "chance": 0.5
+        }
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ingot_copper",
+      "in": [
+        "ingotCopper"
+      ],
+      "out": [
+        "dustCopper"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "ingot_tin",
+      "in": [
+        "ingotTin"
+      ],
+      "out": [
+        "dustTin"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "ingot_lead",
+      "in": [
+        "ingotLead"
+      ],
+      "out": [
+        "dustLead"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "ingot_silver",
+      "in": [
+        "ingotSilver"
+      ],
+      "out": [
+        "dustSilver"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "ingot_nickel",
+      "in": [
+        "ingotNickel"
+      ],
+      "out": [
+        "dustNickel"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "ingot_iron",
+      "in": [
+        "ingotIron"
+      ],
+      "out": [
+        "dustIron"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "ingot_gold",
+      "in": [
+        "ingotGold"
+      ],
+      "out": [
+        "dustGold"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "ingot_bronze",
+      "in": [
+        "ingotBronze"
+      ],
+      "out": [
+        "dustBronze"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "ingot_wrought_iron",
+      "in": [
+        "ingotWroughtIron"
+      ],
+      "out": [
+        "dustWroughtIron"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "ingot_steel",
+      "in": [
+        "ingotSteel"
+      ],
+      "out": [
+        "dustSteel"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "ingot_tungsten",
+      "in": [
+        "ingotTungsten"
+      ],
+      "out": [
+        "dustTungsten"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "ingot_chrome",
+      "in": [
+        "ingotChrome"
+      ],
+      "out": [
+        "dustChrome"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "ingot_nichrome",
+      "in": [
+        "ingotNichrome"
+      ],
+      "out": [
+        "dustNichrome"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "ingot_aluminium",
+      "in": [
+        "ingotAluminium"
+      ],
+      "out": [
+        "dustAluminium"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "ingot_electrolytic_copper",
+      "in": [
+        "ingotElectrolyticCopper"
+      ],
+      "out": [
+        "dustElectrolyticCopper"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "ingot_silicon_steel",
+      "in": [
+        "ingotSiliconSteel"
+      ],
+      "out": [
+        "dustSiliconSteel"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "ingot_titanium",
+      "in": [
+        "ingotTitanium"
+      ],
+      "out": [
+        "dustTitanium"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "ingot_zirconium",
+      "in": [
+        "ingotZirconium"
+      ],
+      "out": [
+        "dustZirconium"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "ingot_uranium",
+      "in": [
+        "ingotUranium"
+      ],
+      "out": [
+        "dustUranium"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "ingot_stainless_steel",
+      "in": [
+        "ingotStainlessSteel"
+      ],
+      "out": [
+        "dustStainlessSteel"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "ingot_superconductor",
+      "in": [
+        "ingotSuperconductor"
+      ],
+      "out": [
+        "dustSuperconductor"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "ingot_invar",
+      "in": [
+        "ingotInvar"
+      ],
+      "out": [
+        "dustInvar"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "ingot_electrum",
+      "in": [
+        "ingotElectrum"
+      ],
+      "out": [
+        "dustElectrum"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "wheat",
+      "in": [
+        "minecraft:wheat"
+      ],
+      "out": [
+        "minecraft:wheat_seeds",
+        {
+          "item": "minecraft:wheat_seeds",
+          "chance": 0.5
+        }
+      ],
+      "ticks": 60
+    },
+    {
+      "id": "bone",
+      "in": [
+        "minecraft:bone"
+      ],
+      "out": [
+        "4x minecraft:dye@15",
+        {
+          "item": "minecraft:dye@15",
+          "chance": 0.5
+        }
+      ],
+      "ticks": 80
+    }
+  ]
+}

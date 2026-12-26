@@ -1,0 +1,340 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "wire_copper",
+      "in": [
+        "ingotCopper"
+      ],
+      "out": [
+        "2x wireCopper"
+      ],
+      "ticks": 150
+    },
+    {
+      "id": "wire_copper_steel_die",
+      "in": [
+        "ingotCopper"
+      ],
+      "out": [
+        "3x wireCopper"
+      ],
+      "ticks": 150,
+      "circuit": 21
+    },
+    {
+      "id": "wire_copper_diamond_die",
+      "in": [
+        "ingotCopper"
+      ],
+      "out": [
+        "4x wireCopper"
+      ],
+      "ticks": 150,
+      "circuit": 22
+    },
+    {
+      "id": "wire_nickel",
+      "in": [
+        "ingotNickel"
+      ],
+      "out": [
+        "2x wireNickel"
+      ],
+      "ticks": 150
+    },
+    {
+      "id": "wire_nickel_steel_die",
+      "in": [
+        "ingotNickel"
+      ],
+      "out": [
+        "3x wireNickel"
+      ],
+      "ticks": 150,
+      "circuit": 21
+    },
+    {
+      "id": "wire_nickel_diamond_die",
+      "in": [
+        "ingotNickel"
+      ],
+      "out": [
+        "4x wireNickel"
+      ],
+      "ticks": 150,
+      "circuit": 22
+    },
+    {
+      "id": "wire_gold",
+      "in": [
+        "ingotGold"
+      ],
+      "out": [
+        "2x wireGold"
+      ],
+      "ticks": 150
+    },
+    {
+      "id": "wire_gold_steel_die",
+      "in": [
+        "ingotGold"
+      ],
+      "out": [
+        "3x wireGold"
+      ],
+      "ticks": 150,
+      "circuit": 21
+    },
+    {
+      "id": "wire_gold_diamond_die",
+      "in": [
+        "ingotGold"
+      ],
+      "out": [
+        "4x wireGold"
+      ],
+      "ticks": 150,
+      "circuit": 22
+    },
+    {
+      "id": "wire_tungsten",
+      "in": [
+        "ingotTungsten"
+      ],
+      "out": [
+        "2x wireTungsten"
+      ],
+      "ticks": 200,
+      "circuit": 22
+    },
+    {
+      "id": "wire_nichrome",
+      "in": [
+        "ingotNichrome"
+      ],
+      "out": [
+        "2x wireNichrome"
+      ],
+      "ticks": 200,
+      "circuit": 22
+    },
+    {
+      "id": "wire_aluminium",
+      "in": [
+        "ingotAluminium"
+      ],
+      "out": [
+        "2x wireAluminium"
+      ],
+      "ticks": 150
+    },
+    {
+      "id": "wire_aluminium_steel_die",
+      "in": [
+        "ingotAluminium"
+      ],
+      "out": [
+        "3x wireAluminium"
+      ],
+      "ticks": 150,
+      "circuit": 21
+    },
+    {
+      "id": "wire_aluminium_diamond_die",
+      "in": [
+        "ingotAluminium"
+      ],
+      "out": [
+        "4x wireAluminium"
+      ],
+      "ticks": 150,
+      "circuit": 22
+    },
+    {
+      "id": "wire_electrolytic_copper",
+      "in": [
+        "ingotElectrolyticCopper"
+      ],
+      "out": [
+        "2x wireElectrolyticCopper"
+      ],
+      "ticks": 150
+    },
+    {
+      "id": "wire_electrolytic_copper_steel_die",
+      "in": [
+        "ingotElectrolyticCopper"
+      ],
+      "out": [
+        "3x wireElectrolyticCopper"
+      ],
+      "ticks": 150,
+      "circuit": 21
+    },
+    {
+      "id": "wire_electrolytic_copper_diamond_die",
+      "in": [
+        "ingotElectrolyticCopper"
+      ],
+      "out": [
+        "4x wireElectrolyticCopper"
+      ],
+      "ticks": 150,
+      "circuit": 22
+    },
+    {
+      "id": "wire_superconductor",
+      "in": [
+        "ingotSuperconductor"
+      ],
+      "out": [
+        "2x wireSuperconductor"
+      ],
+      "ticks": 200,
+      "circuit": 22
+    },
+    {
+      "id": "wire_electrum",
+      "in": [
+        "ingotElectrum"
+      ],
+      "out": [
+        "2x wireElectrum"
+      ],
+      "ticks": 150
+    },
+    {
+      "id": "wire_electrum_steel_die",
+      "in": [
+        "ingotElectrum"
+      ],
+      "out": [
+        "3x wireElectrum"
+      ],
+      "ticks": 150,
+      "circuit": 21
+    },
+    {
+      "id": "wire_electrum_diamond_die",
+      "in": [
+        "ingotElectrum"
+      ],
+      "out": [
+        "4x wireElectrum"
+      ],
+      "ticks": 150,
+      "circuit": 22
+    },
+    {
+      "id": "rod_copper",
+      "in": [
+        "ingotCopper"
+      ],
+      "out": [
+        "stickCopper"
+      ],
+      "ticks": 150,
+      "circuit": 2
+    },
+    {
+      "id": "rod_iron",
+      "in": [
+        "ingotIron"
+      ],
+      "out": [
+        "stickIron"
+      ],
+      "ticks": 150,
+      "circuit": 2
+    },
+    {
+      "id": "rod_bronze",
+      "in": [
+        "ingotBronze"
+      ],
+      "out": [
+        "stickBronze"
+      ],
+      "ticks": 150,
+      "circuit": 2
+    },
+    {
+      "id": "rod_wrought_iron",
+      "in": [
+        "ingotWroughtIron"
+      ],
+      "out": [
+        "stickWroughtIron"
+      ],
+      "ticks": 150,
+      "circuit": 2
+    },
+    {
+      "id": "rod_steel",
+      "in": [
+        "ingotSteel"
+      ],
+      "out": [
+        "stickSteel"
+      ],
+      "ticks": 150,
+      "circuit": 2
+    },
+    {
+      "id": "rod_tungsten",
+      "in": [
+        "ingotTungsten"
+      ],
+      "out": [
+        "stickTungsten"
+      ],
+      "ticks": 150,
+      "circuit": 2
+    },
+    {
+      "id": "rod_aluminium",
+      "in": [
+        "ingotAluminium"
+      ],
+      "out": [
+        "stickAluminium"
+      ],
+      "ticks": 150,
+      "circuit": 2
+    },
+    {
+      "id": "rod_titanium",
+      "in": [
+        "ingotTitanium"
+      ],
+      "out": [
+        "stickTitanium"
+      ],
+      "ticks": 150,
+      "circuit": 2
+    },
+    {
+      "id": "rod_zirconium",
+      "in": [
+        "ingotZirconium"
+      ],
+      "out": [
+        "stickZirconium"
+      ],
+      "ticks": 150,
+      "circuit": 2
+    },
+    {
+      "id": "rod_stainless_steel",
+      "in": [
+        "ingotStainlessSteel"
+      ],
+      "out": [
+        "stickStainlessSteel"
+      ],
+      "ticks": 150,
+      "circuit": 2
+    }
+  ]
+}

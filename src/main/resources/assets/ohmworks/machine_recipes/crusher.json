@@ -1,0 +1,569 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "ore_copper",
+      "in": [
+        "oreCopper"
+      ],
+      "out": [
+        "2x crushedCopper"
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "ore_tin",
+      "in": [
+        "oreTin"
+      ],
+      "out": [
+        "2x crushedTin"
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "ore_lead",
+      "in": [
+        "oreLead"
+      ],
+      "out": [
+        "2x crushedLead"
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "ore_silver",
+      "in": [
+        "oreSilver"
+      ],
+      "out": [
+        "2x crushedSilver"
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "ore_nickel",
+      "in": [
+        "oreNickel"
+      ],
+      "out": [
+        "2x crushedNickel"
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "ore_iron",
+      "in": [
+        "oreIron"
+      ],
+      "out": [
+        "2x crushedIron"
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "ore_gold",
+      "in": [
+        "oreGold"
+      ],
+      "out": [
+        "2x crushedGold"
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "ore_tungsten",
+      "in": [
+        "oreTungsten"
+      ],
+      "out": [
+        "2x crushedTungsten"
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "ore_uranium",
+      "in": [
+        "oreUranium"
+      ],
+      "out": [
+        "2x crushedUranium"
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "ingot_copper",
+      "in": [
+        "ingotCopper"
+      ],
+      "out": [
+        "dustCopper"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ingot_tin",
+      "in": [
+        "ingotTin"
+      ],
+      "out": [
+        "dustTin"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ingot_lead",
+      "in": [
+        "ingotLead"
+      ],
+      "out": [
+        "dustLead"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ingot_silver",
+      "in": [
+        "ingotSilver"
+      ],
+      "out": [
+        "dustSilver"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ingot_nickel",
+      "in": [
+        "ingotNickel"
+      ],
+      "out": [
+        "dustNickel"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ingot_iron",
+      "in": [
+        "ingotIron"
+      ],
+      "out": [
+        "dustIron"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ingot_gold",
+      "in": [
+        "ingotGold"
+      ],
+      "out": [
+        "dustGold"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ingot_bronze",
+      "in": [
+        "ingotBronze"
+      ],
+      "out": [
+        "dustBronze"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ingot_wrought_iron",
+      "in": [
+        "ingotWroughtIron"
+      ],
+      "out": [
+        "dustWroughtIron"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ingot_steel",
+      "in": [
+        "ingotSteel"
+      ],
+      "out": [
+        "dustSteel"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ingot_tungsten",
+      "in": [
+        "ingotTungsten"
+      ],
+      "out": [
+        "dustTungsten"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ingot_chrome",
+      "in": [
+        "ingotChrome"
+      ],
+      "out": [
+        "dustChrome"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ingot_nichrome",
+      "in": [
+        "ingotNichrome"
+      ],
+      "out": [
+        "dustNichrome"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ingot_aluminium",
+      "in": [
+        "ingotAluminium"
+      ],
+      "out": [
+        "dustAluminium"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ingot_electrolytic_copper",
+      "in": [
+        "ingotElectrolyticCopper"
+      ],
+      "out": [
+        "dustElectrolyticCopper"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ingot_silicon_steel",
+      "in": [
+        "ingotSiliconSteel"
+      ],
+      "out": [
+        "dustSiliconSteel"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ingot_titanium",
+      "in": [
+        "ingotTitanium"
+      ],
+      "out": [
+        "dustTitanium"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ingot_zirconium",
+      "in": [
+        "ingotZirconium"
+      ],
+      "out": [
+        "dustZirconium"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ingot_uranium",
+      "in": [
+        "ingotUranium"
+      ],
+      "out": [
+        "dustUranium"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ingot_stainless_steel",
+      "in": [
+        "ingotStainlessSteel"
+      ],
+      "out": [
+        "dustStainlessSteel"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ingot_superconductor",
+      "in": [
+        "ingotSuperconductor"
+      ],
+      "out": [
+        "dustSuperconductor"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ingot_invar",
+      "in": [
+        "ingotInvar"
+      ],
+      "out": [
+        "dustInvar"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ingot_electrum",
+      "in": [
+        "ingotElectrum"
+      ],
+      "out": [
+        "dustElectrum"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "coal",
+      "in": [
+        "minecraft:coal@*"
+      ],
+      "out": [
+        "dustCoal"
+      ],
+      "ticks": 150
+    },
+    {
+      "id": "cobblestone",
+      "in": [
+        "cobblestone"
+      ],
+      "out": [
+        "minecraft:gravel"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "stone",
+      "in": [
+        "stone"
+      ],
+      "out": [
+        "minecraft:cobblestone"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "gravel",
+      "in": [
+        "gravel"
+      ],
+      "out": [
+        "minecraft:sand"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "sandstone",
+      "in": [
+        "sandstone"
+      ],
+      "out": [
+        "4x minecraft:sand"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "glowstone",
+      "in": [
+        "glowstone"
+      ],
+      "out": [
+        "4x minecraft:glowstone_dust"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ore_redstone",
+      "in": [
+        "oreRedstone"
+      ],
+      "out": [
+        "8x minecraft:redstone"
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "ore_coal",
+      "in": [
+        "oreCoal"
+      ],
+      "out": [
+        "2x minecraft:coal"
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "ore_diamond",
+      "in": [
+        "oreDiamond"
+      ],
+      "out": [
+        "2x minecraft:diamond"
+      ],
+      "ticks": 400
+    },
+    {
+      "id": "ore_emerald",
+      "in": [
+        "oreEmerald"
+      ],
+      "out": [
+        "2x minecraft:emerald"
+      ],
+      "ticks": 400
+    },
+    {
+      "id": "ore_quartz",
+      "in": [
+        "oreQuartz"
+      ],
+      "out": [
+        "3x minecraft:quartz"
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "ore_lapis",
+      "in": [
+        "oreLapis"
+      ],
+      "out": [
+        "10x minecraft:dye@4"
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "blaze_rod",
+      "in": [
+        "minecraft:blaze_rod"
+      ],
+      "out": [
+        "4x minecraft:blaze_powder"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "bone",
+      "in": [
+        "minecraft:bone"
+      ],
+      "out": [
+        "5x minecraft:dye@15"
+      ],
+      "ticks": 150
+    },
+    {
+      "id": "ore_rutile",
+      "in": [
+        "oreRutile"
+      ],
+      "out": [
+        "2x dustRutile"
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "ore_monazite",
+      "in": [
+        "oreMonazite"
+      ],
+      "out": [
+        "2x dustMonazite"
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "ore_bauxite",
+      "in": [
+        "oreBauxite"
+      ],
+      "out": [
+        "2x dustBauxite"
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "ore_salt",
+      "in": [
+        "oreSalt"
+      ],
+      "out": [
+        "3x dustSalt"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "diorite",
+      "in": [
+        "minecraft:stone@3"
+      ],
+      "out": [
+        "2x dustFeldspar"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "ae2_certus_ore",
+      "in": [
+        "oreCertusQuartz"
+      ],
+      "out": [
+        "2x dustCertusQuartz"
+      ],
+      "ticks": 300,
+      "mod": "appliedenergistics2"
+    },
+    {
+      "id": "ae2_charged_certus_ore",
+      "in": [
+        "oreChargedCertusQuartz"
+      ],
+      "out": [
+        "2x dustCertusQuartz"
+      ],
+      "ticks": 300,
+      "mod": "appliedenergistics2"
+    },
+    {
+      "id": "ae2_certus",
+      "in": [
+        "crystalCertusQuartz"
+      ],
+      "out": [
+        "dustCertusQuartz"
+      ],
+      "ticks": 150,
+      "mod": "appliedenergistics2"
+    },
+    {
+      "id": "ae2_fluix",
+      "in": [
+        "crystalFluix"
+      ],
+      "out": [
+        "dustFluix"
+      ],
+      "ticks": 150,
+      "mod": "appliedenergistics2"
+    },
+    {
+      "id": "ore_fluorite",
+      "in": [
+        "oreFluorite"
+      ],
+      "out": [
+        "3x dustFluorite"
+      ],
+      "ticks": 200
+    }
+  ]
+}

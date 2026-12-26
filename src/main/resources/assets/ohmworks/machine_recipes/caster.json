@@ -1,0 +1,335 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "plate_copper",
+      "in": [
+        "ingotCopper"
+      ],
+      "out": [
+        "plateCopper"
+      ],
+      "ticks": 80,
+      "circuit": 1
+    },
+    {
+      "id": "rod_copper",
+      "in": [
+        "ingotCopper"
+      ],
+      "out": [
+        "stickCopper"
+      ],
+      "ticks": 80,
+      "circuit": 2
+    },
+    {
+      "id": "plate_tin",
+      "in": [
+        "ingotTin"
+      ],
+      "out": [
+        "plateTin"
+      ],
+      "ticks": 80,
+      "circuit": 1
+    },
+    {
+      "id": "plate_lead",
+      "in": [
+        "ingotLead"
+      ],
+      "out": [
+        "plateLead"
+      ],
+      "ticks": 80,
+      "circuit": 1
+    },
+    {
+      "id": "plate_iron",
+      "in": [
+        "ingotIron"
+      ],
+      "out": [
+        "plateIron"
+      ],
+      "ticks": 80,
+      "circuit": 1
+    },
+    {
+      "id": "rod_iron",
+      "in": [
+        "ingotIron"
+      ],
+      "out": [
+        "stickIron"
+      ],
+      "ticks": 80,
+      "circuit": 2
+    },
+    {
+      "id": "plate_gold",
+      "in": [
+        "ingotGold"
+      ],
+      "out": [
+        "plateGold"
+      ],
+      "ticks": 80,
+      "circuit": 1
+    },
+    {
+      "id": "plate_bronze",
+      "in": [
+        "ingotBronze"
+      ],
+      "out": [
+        "plateBronze"
+      ],
+      "ticks": 80,
+      "circuit": 1
+    },
+    {
+      "id": "rod_bronze",
+      "in": [
+        "ingotBronze"
+      ],
+      "out": [
+        "stickBronze"
+      ],
+      "ticks": 80,
+      "circuit": 2
+    },
+    {
+      "id": "gear_bronze",
+      "in": [
+        "4x ingotBronze"
+      ],
+      "out": [
+        "gearBronze"
+      ],
+      "ticks": 200,
+      "circuit": 3
+    },
+    {
+      "id": "plate_wrought_iron",
+      "in": [
+        "ingotWroughtIron"
+      ],
+      "out": [
+        "plateWroughtIron"
+      ],
+      "ticks": 80,
+      "circuit": 1
+    },
+    {
+      "id": "rod_wrought_iron",
+      "in": [
+        "ingotWroughtIron"
+      ],
+      "out": [
+        "stickWroughtIron"
+      ],
+      "ticks": 80,
+      "circuit": 2
+    },
+    {
+      "id": "plate_steel",
+      "in": [
+        "ingotSteel"
+      ],
+      "out": [
+        "plateSteel"
+      ],
+      "ticks": 80,
+      "circuit": 1
+    },
+    {
+      "id": "rod_steel",
+      "in": [
+        "ingotSteel"
+      ],
+      "out": [
+        "stickSteel"
+      ],
+      "ticks": 80,
+      "circuit": 2
+    },
+    {
+      "id": "gear_steel",
+      "in": [
+        "4x ingotSteel"
+      ],
+      "out": [
+        "gearSteel"
+      ],
+      "ticks": 200,
+      "circuit": 3
+    },
+    {
+      "id": "plate_nichrome",
+      "in": [
+        "ingotNichrome"
+      ],
+      "out": [
+        "plateNichrome"
+      ],
+      "ticks": 80,
+      "circuit": 1
+    },
+    {
+      "id": "plate_aluminium",
+      "in": [
+        "ingotAluminium"
+      ],
+      "out": [
+        "plateAluminium"
+      ],
+      "ticks": 80,
+      "circuit": 1
+    },
+    {
+      "id": "rod_aluminium",
+      "in": [
+        "ingotAluminium"
+      ],
+      "out": [
+        "stickAluminium"
+      ],
+      "ticks": 80,
+      "circuit": 2
+    },
+    {
+      "id": "plate_electrolytic_copper",
+      "in": [
+        "ingotElectrolyticCopper"
+      ],
+      "out": [
+        "plateElectrolyticCopper"
+      ],
+      "ticks": 80,
+      "circuit": 1
+    },
+    {
+      "id": "plate_silicon_steel",
+      "in": [
+        "ingotSiliconSteel"
+      ],
+      "out": [
+        "plateSiliconSteel"
+      ],
+      "ticks": 80,
+      "circuit": 1
+    },
+    {
+      "id": "plate_titanium",
+      "in": [
+        "ingotTitanium"
+      ],
+      "out": [
+        "plateTitanium"
+      ],
+      "ticks": 80,
+      "circuit": 1
+    },
+    {
+      "id": "rod_titanium",
+      "in": [
+        "ingotTitanium"
+      ],
+      "out": [
+        "stickTitanium"
+      ],
+      "ticks": 80,
+      "circuit": 2
+    },
+    {
+      "id": "gear_titanium",
+      "in": [
+        "4x ingotTitanium"
+      ],
+      "out": [
+        "gearTitanium"
+      ],
+      "ticks": 200,
+      "circuit": 3
+    },
+    {
+      "id": "plate_stainless_steel",
+      "in": [
+        "ingotStainlessSteel"
+      ],
+      "out": [
+        "plateStainlessSteel"
+      ],
+      "ticks": 80,
+      "circuit": 1
+    },
+    {
+      "id": "rod_stainless_steel",
+      "in": [
+        "ingotStainlessSteel"
+      ],
+      "out": [
+        "stickStainlessSteel"
+      ],
+      "ticks": 80,
+      "circuit": 2
+    },
+    {
+      "id": "gear_stainless_steel",
+      "in": [
+        "4x ingotStainlessSteel"
+      ],
+      "out": [
+        "gearStainlessSteel"
+      ],
+      "ticks": 200,
+      "circuit": 3
+    },
+    {
+      "id": "plate_superconductor",
+      "in": [
+        "ingotSuperconductor"
+      ],
+      "out": [
+        "plateSuperconductor"
+      ],
+      "ticks": 80,
+      "circuit": 1
+    },
+    {
+      "id": "plate_invar",
+      "in": [
+        "ingotInvar"
+      ],
+      "out": [
+        "plateInvar"
+      ],
+      "ticks": 80,
+      "circuit": 1
+    },
+    {
+      "id": "plate_electrum",
+      "in": [
+        "ingotElectrum"
+      ],
+      "out": [
+        "plateElectrum"
+      ],
+      "ticks": 80,
+      "circuit": 1
+    },
+    {
+      "id": "glass_bulb",
+      "in": [
+        "blockGlass"
+      ],
+      "out": [
+        "2x ohmworks:glass_bulb"
+      ],
+      "ticks": 100,
+      "circuit": 4
+    }
+  ]
+}

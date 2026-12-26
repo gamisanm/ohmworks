@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:distribution_board"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.distribution_board.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.distribution_board.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:distribution_board"
+      }
+    }
+  },
+  "parent": "ohmworks:induction_furnace"
+}

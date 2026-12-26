@@ -1,0 +1,15 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "vacuum_tube",
+      "in": [
+        "ohmworks:unsealed_tube"
+      ],
+      "out": [
+        "ohmworks:vacuum_tube"
+      ],
+      "ticks": 160
+    }
+  ]
+}

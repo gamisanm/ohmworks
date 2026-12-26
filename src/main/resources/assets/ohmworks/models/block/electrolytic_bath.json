@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "ohmworks:blocks/machine_casing",
+    "down": "ohmworks:blocks/machine_casing",
+    "up": "ohmworks:blocks/electrolytic_bath_top",
+    "north": "ohmworks:blocks/electrolytic_bath_front",
+    "south": "ohmworks:blocks/electrolytic_bath_back",
+    "east": "ohmworks:blocks/electrolytic_bath_side",
+    "west": "ohmworks:blocks/electrolytic_bath_side"
+  }
+}

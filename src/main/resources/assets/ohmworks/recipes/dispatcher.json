@@ -1,0 +1,31 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "SSS",
+    "MCM",
+    "PRP"
+  ],
+  "key": {
+    "S": {
+      "item": "ohmworks:dispatch_screen"
+    },
+    "M": {
+      "item": "ohmworks:microcircuit"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateAluminium"
+    },
+    "R": {
+      "type": "forge:ore_dict",
+      "ore": "dustRedstone"
+    }
+  },
+  "result": {
+    "item": "ohmworks:dispatcher",
+    "count": 1
+  }
+}

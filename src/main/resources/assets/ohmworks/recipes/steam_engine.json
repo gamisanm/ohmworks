@@ -1,0 +1,31 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PGP",
+    "SCS",
+    "PRP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateIron"
+    },
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "gearBronze"
+    },
+    "S": {
+      "item": "ohmworks:shaft"
+    },
+    "C": {
+      "item": "ohmworks:bronze_casing"
+    },
+    "R": {
+      "item": "minecraft:piston"
+    }
+  },
+  "result": {
+    "item": "ohmworks:steam_engine",
+    "count": 1
+  }
+}

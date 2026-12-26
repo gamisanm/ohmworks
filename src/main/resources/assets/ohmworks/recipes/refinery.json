@@ -1,0 +1,30 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PTP",
+    "HMH",
+    "PEP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateSteel"
+    },
+    "T": {
+      "item": "ohmworks:fluid_pipe"
+    },
+    "H": {
+      "item": "ohmworks:heating_coil"
+    },
+    "M": {
+      "item": "ohmworks:steel_casing"
+    },
+    "E": {
+      "item": "ohmworks:circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:refinery",
+    "count": 1
+  }
+}

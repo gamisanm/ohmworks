@@ -1,0 +1,30 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PFP",
+    "RCR",
+    "PWP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateSteel"
+    },
+    "F": {
+      "item": "ohmworks:fuse"
+    },
+    "R": {
+      "item": "ohmworks:relay"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "W": {
+      "item": "ohmworks:insulated_gold_cable"
+    }
+  },
+  "result": {
+    "item": "ohmworks:distribution_board",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "WEW",
+    "LCL",
+    "LTL"
+  ],
+  "key": {
+    "W": {
+      "item": "ohmworks:electrum_cable"
+    },
+    "E": {
+      "item": "ohmworks:transistor_circuit"
+    },
+    "L": {
+      "type": "forge:ore_dict",
+      "ore": "plateLead"
+    },
+    "C": {
+      "item": "ohmworks:steel_casing"
+    },
+    "T": {
+      "item": "ohmworks:fluid_pipe"
+    }
+  },
+  "result": {
+    "item": "ohmworks:electrolytic_bath",
+    "count": 1
+  }
+}

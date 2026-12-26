@@ -1,0 +1,21 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:ore_dict",
+      "ore": "stickIron"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "stickCopper"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "wireGold"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:spare_electrodes",
+    "count": 1
+  }
+}

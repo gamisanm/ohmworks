@@ -1,0 +1,259 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "wheat",
+      "in": [
+        "minecraft:wheat_seeds"
+      ],
+      "out": [
+        "minecraft:wheat",
+        "minecraft:wheat_seeds"
+      ],
+      "ticks": 600,
+      "fluids_in": [
+        "250x water"
+      ]
+    },
+    {
+      "id": "wheat_fertilized",
+      "in": [
+        "minecraft:wheat_seeds",
+        "ohmworks:fertilizer"
+      ],
+      "out": [
+        "3x minecraft:wheat",
+        "2x minecraft:wheat_seeds"
+      ],
+      "ticks": 400,
+      "fluids_in": [
+        "250x water"
+      ]
+    },
+    {
+      "id": "carrot",
+      "in": [
+        "minecraft:carrot"
+      ],
+      "out": [
+        "2x minecraft:carrot"
+      ],
+      "ticks": 600,
+      "fluids_in": [
+        "250x water"
+      ]
+    },
+    {
+      "id": "carrot_fertilized",
+      "in": [
+        "minecraft:carrot",
+        "ohmworks:fertilizer"
+      ],
+      "out": [
+        "5x minecraft:carrot"
+      ],
+      "ticks": 400,
+      "fluids_in": [
+        "250x water"
+      ]
+    },
+    {
+      "id": "potato",
+      "in": [
+        "minecraft:potato"
+      ],
+      "out": [
+        "2x minecraft:potato"
+      ],
+      "ticks": 600,
+      "fluids_in": [
+        "250x water"
+      ]
+    },
+    {
+      "id": "potato_fertilized",
+      "in": [
+        "minecraft:potato",
+        "ohmworks:fertilizer"
+      ],
+      "out": [
+        "5x minecraft:potato"
+      ],
+      "ticks": 400,
+      "fluids_in": [
+        "250x water"
+      ]
+    },
+    {
+      "id": "beetroot",
+      "in": [
+        "minecraft:beetroot_seeds"
+      ],
+      "out": [
+        "minecraft:beetroot",
+        "minecraft:beetroot_seeds"
+      ],
+      "ticks": 600,
+      "fluids_in": [
+        "250x water"
+      ]
+    },
+    {
+      "id": "beetroot_fertilized",
+      "in": [
+        "minecraft:beetroot_seeds",
+        "ohmworks:fertilizer"
+      ],
+      "out": [
+        "3x minecraft:beetroot",
+        "2x minecraft:beetroot_seeds"
+      ],
+      "ticks": 400,
+      "fluids_in": [
+        "250x water"
+      ]
+    },
+    {
+      "id": "sugar_cane",
+      "in": [
+        "minecraft:reeds"
+      ],
+      "out": [
+        "2x minecraft:reeds"
+      ],
+      "ticks": 600,
+      "fluids_in": [
+        "250x water"
+      ]
+    },
+    {
+      "id": "sugar_cane_fertilized",
+      "in": [
+        "minecraft:reeds",
+        "ohmworks:fertilizer"
+      ],
+      "out": [
+        "5x minecraft:reeds"
+      ],
+      "ticks": 400,
+      "fluids_in": [
+        "250x water"
+      ]
+    },
+    {
+      "id": "melon",
+      "in": [
+        "minecraft:melon_seeds"
+      ],
+      "out": [
+        "3x minecraft:melon",
+        "minecraft:melon_seeds"
+      ],
+      "ticks": 600,
+      "fluids_in": [
+        "250x water"
+      ]
+    },
+    {
+      "id": "melon_fertilized",
+      "in": [
+        "minecraft:melon_seeds",
+        "ohmworks:fertilizer"
+      ],
+      "out": [
+        "9x minecraft:melon",
+        "minecraft:melon_seeds"
+      ],
+      "ticks": 400,
+      "fluids_in": [
+        "250x water"
+      ]
+    },
+    {
+      "id": "pumpkin",
+      "in": [
+        "minecraft:pumpkin_seeds"
+      ],
+      "out": [
+        "minecraft:pumpkin",
+        "minecraft:pumpkin_seeds"
+      ],
+      "ticks": 600,
+      "fluids_in": [
+        "250x water"
+      ]
+    },
+    {
+      "id": "pumpkin_fertilized",
+      "in": [
+        "minecraft:pumpkin_seeds",
+        "ohmworks:fertilizer"
+      ],
+      "out": [
+        "3x minecraft:pumpkin",
+        "minecraft:pumpkin_seeds"
+      ],
+      "ticks": 400,
+      "fluids_in": [
+        "250x water"
+      ]
+    },
+    {
+      "id": "cactus",
+      "in": [
+        "minecraft:cactus"
+      ],
+      "out": [
+        "2x minecraft:cactus"
+      ],
+      "ticks": 600,
+      "fluids_in": [
+        "250x water"
+      ]
+    },
+    {
+      "id": "cactus_fertilized",
+      "in": [
+        "minecraft:cactus",
+        "ohmworks:fertilizer"
+      ],
+      "out": [
+        "5x minecraft:cactus"
+      ],
+      "ticks": 400,
+      "fluids_in": [
+        "250x water"
+      ]
+    },
+    {
+      "id": "oak",
+      "in": [
+        "minecraft:sapling@0"
+      ],
+      "out": [
+        "2x minecraft:log@0",
+        "minecraft:sapling@0"
+      ],
+      "ticks": 600,
+      "fluids_in": [
+        "250x water"
+      ]
+    },
+    {
+      "id": "oak_fertilized",
+      "in": [
+        "minecraft:sapling@0",
+        "ohmworks:fertilizer"
+      ],
+      "out": [
+        "6x minecraft:log@0",
+        "minecraft:sapling@0",
+        "minecraft:apple"
+      ],
+      "ticks": 400,
+      "fluids_in": [
+        "250x water"
+      ]
+    }
+  ]
+}

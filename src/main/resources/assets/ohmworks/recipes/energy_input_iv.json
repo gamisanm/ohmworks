@@ -1,0 +1,25 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "WKW",
+    "TCT"
+  ],
+  "key": {
+    "W": {
+      "item": "ohmworks:insulated_aluminium_cable"
+    },
+    "K": {
+      "item": "ohmworks:transistor_circuit"
+    },
+    "T": {
+      "item": "ohmworks:energy_input_iii"
+    },
+    "C": {
+      "item": "ohmworks:turbine_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:energy_input_iv",
+    "count": 1
+  }
+}

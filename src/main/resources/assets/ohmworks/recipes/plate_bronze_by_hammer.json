@@ -1,0 +1,21 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "ohmworks:forge_hammer",
+      "data": 32767
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "ingotBronze"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "ingotBronze"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:plate_bronze",
+    "count": 1
+  }
+}

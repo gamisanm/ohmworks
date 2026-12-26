@@ -1,0 +1,31 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PEP",
+    "GMG",
+    "PHP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateSteel"
+    },
+    "E": {
+      "item": "ohmworks:circuit"
+    },
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "gearSteel"
+    },
+    "M": {
+      "item": "ohmworks:machine_casing"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    }
+  },
+  "result": {
+    "item": "ohmworks:repair_manipulator",
+    "count": 1
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "foil_copper",
+      "in": [
+        "plateCopper"
+      ],
+      "out": [
+        "2x foilCopper"
+      ],
+      "ticks": 100
+    },
+    {
+      "id": "foil_tin",
+      "in": [
+        "plateTin"
+      ],
+      "out": [
+        "2x foilTin"
+      ],
+      "ticks": 100
+    },
+    {
+      "id": "foil_aluminium",
+      "in": [
+        "plateAluminium"
+      ],
+      "out": [
+        "2x foilAluminium"
+      ],
+      "ticks": 100
+    },
+    {
+      "id": "foil_electrolytic_copper",
+      "in": [
+        "plateElectrolyticCopper"
+      ],
+      "out": [
+        "2x foilElectrolyticCopper"
+      ],
+      "ticks": 100
+    },
+    {
+      "id": "ring_steel",
+      "in": [
+        "stickSteel"
+      ],
+      "out": [
+        "ringSteel"
+      ],
+      "ticks": 100
+    },
+    {
+      "id": "bucket",
+      "in": [
+        "3x plateIron"
+      ],
+      "out": [
+        "minecraft:bucket"
+      ],
+      "ticks": 120
+    }
+  ]
+}

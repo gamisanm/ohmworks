@@ -1,0 +1,35 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "SMS",
+    "GRG",
+    "PCP"
+  ],
+  "key": {
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "stickIron"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "gearBronze"
+    },
+    "R": {
+      "item": "ohmworks:relay"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateIron"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:transfer_arm",
+    "count": 1
+  }
+}

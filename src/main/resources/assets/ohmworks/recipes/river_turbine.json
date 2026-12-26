@@ -1,0 +1,31 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "GPG",
+    "LCL",
+    "GDG"
+  ],
+  "key": {
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "gearSteel"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateSteel"
+    },
+    "L": {
+      "item": "ohmworks:coil"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "D": {
+      "item": "ohmworks:dynamo"
+    }
+  },
+  "result": {
+    "item": "ohmworks:river_turbine",
+    "count": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:battery_array"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.battery_array.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.battery_array.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:battery_array"
+      }
+    }
+  },
+  "parent": "ohmworks:microcircuit"
+}

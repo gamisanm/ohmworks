@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:advanced_drill"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.advanced_drill.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.advanced_drill.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "ohmworks:advanced_drill"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "ohmworks:microcircuit"
+}

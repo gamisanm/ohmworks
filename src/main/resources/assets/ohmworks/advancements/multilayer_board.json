@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:multilayer_board"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.multilayer_board.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.multilayer_board.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "ohmworks:multilayer_board"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "ohmworks:microcircuit"
+}

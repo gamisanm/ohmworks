@@ -1,0 +1,55 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "planks",
+      "in": [
+        "logWood"
+      ],
+      "out": [
+        "6x minecraft:planks"
+      ],
+      "ticks": 100
+    },
+    {
+      "id": "glass_panes",
+      "in": [
+        "blockGlass"
+      ],
+      "out": [
+        "3x minecraft:glass_pane"
+      ],
+      "ticks": 80
+    },
+    {
+      "id": "stone_slabs",
+      "in": [
+        "stone"
+      ],
+      "out": [
+        "2x minecraft:stone_slab"
+      ],
+      "ticks": 80
+    },
+    {
+      "id": "bolt_steel",
+      "in": [
+        "stickSteel"
+      ],
+      "out": [
+        "4x boltSteel"
+      ],
+      "ticks": 120
+    },
+    {
+      "id": "silicon_wafer",
+      "in": [
+        "ohmworks:pure_silicon"
+      ],
+      "out": [
+        "4x ohmworks:silicon_wafer"
+      ],
+      "ticks": 200
+    }
+  ]
+}

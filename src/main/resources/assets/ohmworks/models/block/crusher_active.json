@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "ohmworks:blocks/machine_casing",
+    "down": "ohmworks:blocks/machine_casing",
+    "up": "ohmworks:blocks/crusher_top",
+    "north": "ohmworks:blocks/crusher_front_active",
+    "south": "ohmworks:blocks/crusher_back",
+    "east": "ohmworks:blocks/crusher_side",
+    "west": "ohmworks:blocks/crusher_side"
+  }
+}

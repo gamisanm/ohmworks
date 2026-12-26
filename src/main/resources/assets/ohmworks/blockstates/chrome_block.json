@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "normal": {
+      "model": "ohmworks:chrome_block"
+    }
+  }
+}

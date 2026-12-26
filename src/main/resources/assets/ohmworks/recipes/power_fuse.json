@@ -1,0 +1,21 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "C",
+    "W",
+    "C"
+  ],
+  "key": {
+    "C": {
+      "item": "ohmworks:porcelain_insulator"
+    },
+    "W": {
+      "type": "forge:ore_dict",
+      "ore": "wireElectrum"
+    }
+  },
+  "result": {
+    "item": "ohmworks:power_fuse",
+    "count": 2
+  }
+}

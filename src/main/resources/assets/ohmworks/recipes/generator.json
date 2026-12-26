@@ -1,0 +1,34 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "RWR",
+    "ICI",
+    "DFD"
+  ],
+  "key": {
+    "R": {
+      "type": "forge:ore_dict",
+      "ore": "dustRedstone"
+    },
+    "W": {
+      "item": "ohmworks:copper_cable"
+    },
+    "I": {
+      "type": "forge:ore_dict",
+      "ore": "ingotIron"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "D": {
+      "item": "ohmworks:dynamo"
+    }
+  },
+  "result": {
+    "item": "ohmworks:generator",
+    "count": 1
+  }
+}

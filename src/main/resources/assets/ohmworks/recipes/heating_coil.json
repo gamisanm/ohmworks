@@ -1,0 +1,22 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "WWW",
+    "WPW",
+    "WWW"
+  ],
+  "key": {
+    "W": {
+      "type": "forge:ore_dict",
+      "ore": "wireNickel"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateInvar"
+    }
+  },
+  "result": {
+    "item": "ohmworks:heating_coil",
+    "count": 1
+  }
+}

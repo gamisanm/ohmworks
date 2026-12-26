@@ -1,0 +1,35 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:ore_dict",
+      "ore": "wireCopper"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "wireCopper"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "wireCopper"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "plateIron"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "dustRedstone"
+    },
+    {
+      "item": "ohmworks:fluoroplastic_pellets"
+    },
+    {
+      "item": "ohmworks:fluoroplastic_pellets"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:spare_winding_fluoroplastic",
+    "count": 1
+  }
+}

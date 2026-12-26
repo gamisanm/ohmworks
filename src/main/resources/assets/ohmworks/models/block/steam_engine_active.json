@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "ohmworks:blocks/bronze_casing",
+    "down": "ohmworks:blocks/bronze_casing",
+    "up": "ohmworks:blocks/bronze_casing",
+    "north": "ohmworks:blocks/steam_engine_front_active",
+    "south": "ohmworks:blocks/bronze_casing",
+    "east": "ohmworks:blocks/bronze_casing",
+    "west": "ohmworks:blocks/bronze_casing"
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "relay",
+      "in": [
+        "ohmworks:coil",
+        "2x stickIron",
+        "plateIron",
+        "wireCopper"
+      ],
+      "out": [
+        "2x ohmworks:relay"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "vacuum_tube",
+      "in": [
+        "ohmworks:glass_bulb",
+        "wireTungsten",
+        "2x wireNickel"
+      ],
+      "out": [
+        "ohmworks:unsealed_tube"
+      ],
+      "ticks": 200,
+      "eut": 32
+    },
+    {
+      "id": "circuit",
+      "in": [
+        "ohmworks:vacuum_tube",
+        "2x wireCopper",
+        "plateTin",
+        "2x dustRedstone"
+      ],
+      "out": [
+        "2x ohmworks:circuit"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "circuit_from_silicon",
+      "in": [
+        "2x itemSilicon",
+        "2x wireCopper",
+        "plateTin",
+        "dustRedstone"
+      ],
+      "out": [
+        "4x ohmworks:circuit"
+      ],
+      "ticks": 200,
+      "eut": 64,
+      "tier": 2
+    },
+    {
+      "id": "motor",
+      "in": [
+        "2x wireCopper",
+        "stickIron",
+        "2x plateIron",
+        "dustRedstone"
+      ],
+      "out": [
+        "2x ohmworks:motor"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "coil",
+      "in": [
+        "8x wireCopper",
+        "ingotIron"
+      ],
+      "out": [
+        "2x ohmworks:coil"
+      ],
+      "ticks": 160
+    },
+    {
+      "id": "fuel_rod",
+      "in": [
+        "4x ohmworks:fuel_pellet",
+        "2x plateZirconium",
+        "stickZirconium"
+      ],
+      "out": [
+        "ohmworks:fuel_rod"
+      ],
+      "ticks": 400,
+      "eut": 64,
+      "tier": 2
+    },
+    {
+      "id": "microcircuit",
+      "in": [
+        "ohmworks:chip_die",
+        "ohmworks:plastic_board",
+        "2x wireGold",
+        "wireElectrolyticCopper"
+      ],
+      "out": [
+        "2x ohmworks:microcircuit"
+      ],
+      "ticks": 300,
+      "eut": 64,
+      "tier": 2
+    },
+    {
+      "id": "microcircuit_epoxy",
+      "in": [
+        "2x ohmworks:chip_die",
+        "ohmworks:epoxy_board",
+        "4x wireGold",
+        "2x wireElectrolyticCopper"
+      ],
+      "out": [
+        "4x ohmworks:microcircuit"
+      ],
+      "ticks": 400,
+      "eut": 64,
+      "tier": 2
+    },
+    {
+      "id": "microcircuit_multilayer",
+      "in": [
+        "4x ohmworks:chip_die",
+        "ohmworks:multilayer_board",
+        "8x wireGold",
+        "4x wireElectrolyticCopper"
+      ],
+      "out": [
+        "10x ohmworks:microcircuit"
+      ],
+      "ticks": 600,
+      "eut": 64,
+      "tier": 2
+    },
+    {
+      "id": "insulated_aluminium_cable_pvc",
+      "in": [
+        "3x wireAluminium",
+        "ohmworks:pvc_pellets"
+      ],
+      "out": [
+        "3x ohmworks:insulated_aluminium_cable"
+      ],
+      "ticks": 100
+    },
+    {
+      "id": "insulated_copper_cable_pvc",
+      "in": [
+        "4x ohmworks:copper_cable",
+        "ohmworks:pvc_pellets"
+      ],
+      "out": [
+        "4x ohmworks:insulated_copper_cable"
+      ],
+      "ticks": 100
+    },
+    {
+      "id": "insulated_gold_cable_pvc",
+      "in": [
+        "4x ohmworks:gold_cable",
+        "ohmworks:pvc_pellets"
+      ],
+      "out": [
+        "4x ohmworks:insulated_gold_cable"
+      ],
+      "ticks": 100
+    },
+    {
+      "id": "transistor_circuit_epoxy",
+      "in": [
+        "ohmworks:epoxy_board",
+        "8x ohmworks:transistor",
+        "4x wireCopper",
+        "2x dustRedstone"
+      ],
+      "out": [
+        "2x ohmworks:transistor_circuit"
+      ],
+      "ticks": 400,
+      "eut": 48,
+      "tier": 2
+    },
+    {
+      "id": "transistor",
+      "in": [
+        "ohmworks:doped_wafer",
+        "2x foilCopper",
+        "ohmworks:plastic_sheet"
+      ],
+      "out": [
+        "4x ohmworks:transistor"
+      ],
+      "ticks": 200,
+      "eut": 32,
+      "tier": 2
+    },
+    {
+      "id": "plastic_board",
+      "in": [
+        "ohmworks:plastic_sheet",
+        "2x foilCopper"
+      ],
+      "out": [
+        "2x ohmworks:plastic_board"
+      ],
+      "ticks": 160
+    },
+    {
+      "id": "transistor_circuit",
+      "in": [
+        "ohmworks:plastic_board",
+        "4x ohmworks:transistor",
+        "2x wireCopper",
+        "dustRedstone"
+      ],
+      "out": [
+        "ohmworks:transistor_circuit"
+      ],
+      "ticks": 300,
+      "eut": 48,
+      "tier": 2
+    },
+    {
+      "id": "transistor_circuit_refined",
+      "in": [
+        "ohmworks:plastic_board",
+        "4x ohmworks:transistor",
+        "2x wireElectrolyticCopper",
+        "dustRedstone"
+      ],
+      "out": [
+        "2x ohmworks:transistor_circuit"
+      ],
+      "ticks": 300,
+      "eut": 48,
+      "tier": 2
+    }
+  ]
+}

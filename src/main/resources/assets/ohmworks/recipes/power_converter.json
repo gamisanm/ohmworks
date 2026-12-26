@@ -1,0 +1,31 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PRP",
+    "WMW",
+    "PDP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateTin"
+    },
+    "R": {
+      "item": "ohmworks:relay"
+    },
+    "W": {
+      "item": "ohmworks:gold_cable"
+    },
+    "M": {
+      "item": "ohmworks:machine_casing"
+    },
+    "D": {
+      "type": "forge:ore_dict",
+      "ore": "dustRedstone"
+    }
+  },
+  "result": {
+    "item": "ohmworks:power_converter",
+    "count": 1
+  }
+}

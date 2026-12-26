@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "active=false,facing=north": {
+      "model": "ohmworks:substation"
+    },
+    "active=false,facing=east": {
+      "model": "ohmworks:substation",
+      "y": 90
+    },
+    "active=false,facing=south": {
+      "model": "ohmworks:substation",
+      "y": 180
+    },
+    "active=false,facing=west": {
+      "model": "ohmworks:substation",
+      "y": 270
+    },
+    "active=true,facing=north": {
+      "model": "ohmworks:substation_active"
+    },
+    "active=true,facing=east": {
+      "model": "ohmworks:substation_active",
+      "y": 90
+    },
+    "active=true,facing=south": {
+      "model": "ohmworks:substation_active",
+      "y": 180
+    },
+    "active=true,facing=west": {
+      "model": "ohmworks:substation_active",
+      "y": 270
+    }
+  }
+}

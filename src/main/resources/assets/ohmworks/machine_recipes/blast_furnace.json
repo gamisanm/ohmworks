@@ -1,0 +1,52 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "steel_from_ingot",
+      "in": [
+        "ingotIron",
+        "2x dustCoal"
+      ],
+      "out": [
+        "ingotSteel"
+      ],
+      "ticks": 400
+    },
+    {
+      "id": "steel_from_dust",
+      "in": [
+        "dustIron",
+        "2x dustCoal"
+      ],
+      "out": [
+        "ingotSteel"
+      ],
+      "ticks": 400
+    },
+    {
+      "id": "steel_with_oxygen",
+      "in": [
+        "ingotIron",
+        "dustCoal"
+      ],
+      "out": [
+        "ingotSteel"
+      ],
+      "ticks": 160,
+      "fluids_in": [
+        "250x oxygen"
+      ]
+    },
+    {
+      "id": "steel_from_purified",
+      "in": [
+        "3x crushedPurifiedIron",
+        "4x dustCoal"
+      ],
+      "out": [
+        "4x ingotSteel"
+      ],
+      "ticks": 900
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " E ",
+    "WCW",
+    "RFR"
+  ],
+  "key": {
+    "E": {
+      "item": "ohmworks:relay"
+    },
+    "W": {
+      "item": "ohmworks:copper_cable"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "R": {
+      "type": "forge:ore_dict",
+      "ore": "dustRedstone"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    }
+  },
+  "result": {
+    "item": "ohmworks:electric_furnace",
+    "count": 1
+  }
+}

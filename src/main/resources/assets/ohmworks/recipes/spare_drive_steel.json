@@ -1,0 +1,20 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "SGS"
+  ],
+  "key": {
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "stickSteel"
+    },
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "gearSteel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:spare_drive_steel",
+    "count": 1
+  }
+}

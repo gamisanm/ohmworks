@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "ohmworks:blocks/machine_casing",
+    "down": "ohmworks:blocks/machine_casing",
+    "up": "ohmworks:blocks/injection_molder_top",
+    "north": "ohmworks:blocks/injection_molder_front_active",
+    "south": "ohmworks:blocks/injection_molder_back",
+    "east": "ohmworks:blocks/injection_molder_side",
+    "west": "ohmworks:blocks/injection_molder_side"
+  }
+}

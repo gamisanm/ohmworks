@@ -1,0 +1,25 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PWP",
+    "WSW",
+    "PWP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateAluminium"
+    },
+    "W": {
+      "item": "minecraft:wool",
+      "data": 32767
+    },
+    "S": {
+      "item": "ohmworks:plastic_sheet"
+    }
+  },
+  "result": {
+    "item": "ohmworks:spare_filters",
+    "count": 2
+  }
+}

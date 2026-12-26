@@ -1,0 +1,22 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "TST",
+    "S S",
+    "TST"
+  ],
+  "key": {
+    "T": {
+      "type": "forge:ore_dict",
+      "ore": "plateTitanium"
+    },
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "plateStainlessSteel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:tower_frame",
+    "count": 4
+  }
+}

@@ -1,0 +1,674 @@
+{
+  "chapters": [
+    {
+      "title": "The Goal",
+      "icon": "ohmworks:handbook",
+      "items": [
+        "ohmworks:boiler",
+        "ohmworks:dynamo",
+        "ohmworks:substation",
+        "ohmworks:steam_turbine",
+        "ohmworks:superconducting_store"
+      ],
+      "text": [
+        "You are building a power grid. Each era gives more energy of a higher class, and each needs the one before it.",
+        "# The eras",
+        "1. Workshop: steam and shafts, no electricity yet.",
+        "2. Shop: classes I and II, first machines and circuits.",
+        "3. Substation: class III, power lines, chemistry.",
+        "4. Power plant: class IV, turbines and the reactor.",
+        "5. Grid: class V, stores, superconductors, the dispatcher.",
+        "Finale: the resonance tower sends power through the air.",
+        "# How to follow",
+        "Open the advancements (L), tab Ohmworks: each step says what to build next. Each era has a main build, marked with a bigger frame.",
+        "With JEI installed, every recipe and every multiblock structure can be looked up there.",
+        "# This book",
+        "Three tabs at the top left: chapters by era, a page for every machine, and processing chains. A machine's page gives its era, class and parts, how to craft it, a multiblock layer by layer with the blocks it takes, and some of its recipes.",
+        "Type anywhere to search all pages, titles first; right-click the field to clear it. Click a machine anywhere in the book to open its page; Backspace or \"Back\" returns."
+      ]
+    },
+    {
+      "title": "Basics",
+      "icon": "ohmworks:wrench",
+      "items": [
+        "ohmworks:wrench",
+        "ohmworks:machine_casing",
+        "ohmworks:machine_port",
+        "ohmworks:spare_drive",
+        "ohmworks:programmed_circuit"
+      ],
+      "text": [
+        "# Energy classes",
+        "Energy goes in classes: I up to 40 EU/t, II 200, III 1000, IV 5000, V 25000. A machine fed a class above its own wears and breaks; a cable above its class burns. Transformers and substations change the class.",
+        "# Multiblocks",
+        "A multiblock is a controller with a structure of casings around it. Sneak-click the controller with empty hands to see a ghost of what is missing; its window names the wrong block. When the structure is complete the casings join into one panel.",
+        "Hatches stand in for casings: energy inputs (their class becomes the machine's class), item buses, fluid hatches, energy outputs.",
+        "# Sides and pipes",
+        "The wrench sets each side of a machine to input, output, both or off, and switches pipes between pulling and pushing.",
+        "# Wear",
+        "Parts wear with work: winding, drive, heater, electrodes and more. A worn part slows the machine down; a broken one stops it. Click a machine with a spare part to swap it. Speed upgrades wear parts faster."
+      ]
+    },
+    {
+      "title": "1. Workshop",
+      "icon": "ohmworks:steam_engine",
+      "items": [
+        "ohmworks:forge_hammer",
+        "ohmworks:mortar",
+        "ohmworks:ingot_bronze",
+        "ohmworks:boiler",
+        "ohmworks:steam_engine",
+        "ohmworks:shaft",
+        "ohmworks:power_hammer",
+        "ohmworks:dynamo"
+      ],
+      "text": [
+        "Why: before electricity everything turns on steam and shafts. The goal of the era is the dynamo, which makes the first EU.",
+        "# Steps",
+        "1. Mine copper, tin and iron. The forge hammer makes plates from two ingots, the mortar makes dust.",
+        "2. Bronze: three copper dusts and one tin dust.",
+        "3. The steam boiler: water and fuel. Without water its tubes burn.",
+        "4. The steam engine (multiblock of bronze casings): steam in through an input hatch, rotation out through a shaft output.",
+        "5. Shafts carry rotation, a gearbox joins them, a leather belt links parallel shafts. On the line: millstone, crank press, lathe, power hammer. Too many machines share the rotation and all slow down.",
+        "6. The power hammer forges wrought iron, and from it the dynamo.",
+        "7. The crucible furnace (firebricks) melts the first steel.",
+        "# Next",
+        "The dynamo lets you build the generator and the wind turbine: the shop begins."
+      ]
+    },
+    {
+      "title": "2. Shop",
+      "icon": "ohmworks:induction_furnace",
+      "items": [
+        "ohmworks:generator",
+        "ohmworks:conveyor_belt",
+        "ohmworks:conveyor_drive",
+        "ohmworks:transfer_arm",
+        "ohmworks:item_sorter",
+        "ohmworks:controller",
+        "ohmworks:solar_panel",
+        "ohmworks:panel_brush",
+        "ohmworks:gas_holder",
+        "ohmworks:fuel_cell",
+        "ohmworks:crusher",
+        "ohmworks:electric_furnace",
+        "ohmworks:vacuum_tube",
+        "ohmworks:assembler",
+        "ohmworks:vacuum_pump",
+        "ohmworks:diamond_die",
+        "ohmworks:induction_furnace",
+        "ohmworks:distribution_board",
+        "ohmworks:flue_scrubber",
+        "ohmworks:soot",
+        "ohmworks:river_turbine"
+      ],
+      "text": [
+        "Why: electric machines double the ore and make the parts no hand can. The goal is the induction furnace, which melts tungsten and chrome.",
+        "# Steps",
+        "1. Generator, then crusher, electric furnace, ore washer: one ore gives two and more.",
+        "2. Circuits by generations: relays for class I, vacuum tubes for everything after. The assembler puts a glass bulb, tungsten and nickel wire together into an unsealed tube; the vacuum pump pumps the air out and seals it.",
+        "Drawing dies go into the wire mill's circuit slot: a steel die draws three wires from an ingot, a diamond die four. Tungsten, nichrome and superconductor are too hard for the mill alone: they need the diamond die. Dies wear out (steel after 256 ingots, diamond after 1536).",
+        "3. Tungsten (wolframite) lies deep, below Y 28. Chrome comes from the centrifuge.",
+        "Most ore lies in deposits: rare lenses of two ores, tens of blocks wide. The seismic scanner (compass, circuit, battery) lists those within 96 blocks with direction and depth; scattered veins are still there, only fewer.",
+        "4. Cutter, bender, mixer, caster, assembler: class II.",
+        "5. The induction furnace (multiblock with induction coils) melts tungsten, chrome, nichrome, silicon.",
+        "6. Protect the shops with a distribution board: a fuse burns instead of the machines.",
+        "Power for the shop: generators on fuel, wind turbines up high, river turbines in a river or under a waterfall (up to 24 EU/t of class II; turbines closer than 4 blocks share the current).",
+        "7. A flue scrubber set on the chimney of a blast furnace, crucible, large generator or high-pressure boiler washes its smoke with water: soot from coal (more raw rubber, rubber and asphalt), sulfur from oil (gunpowder, later sulfuric acid). 24 EU/t while there is smoke.",
+        "# Logistics",
+        "Conveyor belts (rubber, iron rods and a plate give 6) carry items, mobs and players the way they face. A conveyor drive (class I) runs up to 32 belts joined to it on one level, half an EU per tick each; without energy they all stop. At the end of a belt items go into the inventory there, a wall stops them, and off an open end they fall.",
+        "The transfer arm takes up to 8 items of one kind from behind it, from an inventory or off a belt, and puts them in front: into an inventory, onto a belt or the ground. A swing a second, 20 EU; speed upgrades make it faster. Its filter: click a ghost slot with an item to set it; the button switches between only these and all but these.",
+        "The sorter holds nothing: what comes in goes on at once. Items its filter passes go out of the front, the rest out of the left or right side, then down or up. Chain sorters to split a flow many ways. 1 EU an item.",
+        "The controller keeps four rules: if a sensor on one side (energy or fluid in percent, items, working, redstone, day) reads above or below a number, it stops the machine on another side or sends redstone out of that side. Stop the crusher when its chest is full, start a generator when the store runs low. Sides are seen from the controller's front. 2 EU twice a second.",
+        "# Sun and hydrogen",
+        "A solar panel gives its full output (1 EU/t, the advanced 8) only at noon under a clear sky: less in the morning and evening, none at night, 40% in rain, 15% in a thunderstorm. Dust settles on the glass over a few days and takes up to 60% more; rain washes it off, and a panel brush (wool on two sticks) sweeps a panel and those around it, 5 by 5. In deserts it never rains, and the dust settles twice as fast. The panel's window shows the sun, the weather and the dust.",
+        "To keep the sun for the night: by day the electrolyzer splits water into hydrogen and oxygen, a gas holder stores 64 000 mB of each, and at night a fuel cell turns hydrogen back into electricity: 4 mB a tick give 24 EU/t, with oxygen 30. Half of the energy comes back, five eighths with the oxygen. A controller with the Day sensor can stop the electrolyzer at night.",
+        "# Next",
+        "Silicon steel for the transformer core, and class III."
+      ]
+    },
+    {
+      "title": "3. Substation",
+      "icon": "ohmworks:substation",
+      "items": [
+        "ohmworks:transformer_core",
+        "ohmworks:refinery",
+        "ohmworks:oil_derrick",
+        "ohmworks:distillation_column",
+        "ohmworks:cracker",
+        "ohmworks:polymerizer",
+        "ohmworks:fluorite_ore",
+        "ohmworks:epoxy_board",
+        "ohmworks:extruder",
+        "ohmworks:injection_molder",
+        "ohmworks:plastic_gear",
+        "ohmworks:spare_drive_plastic",
+        "ohmworks:plastic_panel_white",
+        "ohmworks:polycarbonate_glass",
+        "ohmworks:multilayer_board",
+        "ohmworks:waste_outlet",
+        "ohmworks:remediation_station",
+        "ohmworks:sorbent",
+        "ohmworks:chemical_reactor",
+        "ohmworks:substation",
+        "ohmworks:pylon",
+        "ohmworks:lattice_mast",
+        "ohmworks:line_wire",
+        "ohmworks:ingot_aluminium",
+        "ohmworks:transistor_circuit",
+        "ohmworks:asphalt",
+        "ohmworks:quarry",
+        "ohmworks:quarry_marker",
+        "ohmworks:ore_drill",
+        "ohmworks:drill_head"
+      ],
+      "text": [
+        "Why: the shops grow apart, and energy has to travel. The goal is the substation and a power line.",
+        "# Steps",
+        "1. The transformer core (silicon steel) opens class III.",
+        "2. New ores: bauxite, salt, oil shale. The refinery makes oil into transformer oil and sulfur; the chemical reactor makes acids, plastic and silicon.",
+        "Bitumen from the refinery (circuit 2) has two uses. The mixer makes 8 asphalt from bitumen, 4 gravel and 2 sand: on asphalt everyone walks and rides two fifths faster; 4 asphalt and white dye make asphalt with markings, the line along the way it is laid. And bitumen insulates cable: right-click a bare copper or gold cable to coat it and up to 3 more joined blocks where they lie (rubber does the same), or craft 4 bare cables with bitumen.",
+        "3. The substation: cores in oil between radiators. A programmed circuit picks the output class (1 to 5). It heats with its load and cools towards the air (warmer in a desert, colder in snow). Oil cools it four times better than dry cores, and each radiator with water against it adds a quarter. With oil it holds about 85% of its rating for good; over 90 \u00b0C it gives less, over 110 \u00b0C the winding wears and the oil ages faster, at 130 \u00b0C the protection trips it off until it cools to 70 \u00b0C. Dry, it holds about a quarter.",
+        "4. Power line: line wire between pylons up to 32 blocks apart. The higher the class, the smaller the loss.",
+        "Tall masts: stack lattice mast sections under a pylon. Each section adds 8 blocks to the span, up to 96 with 8 sections; the lower of the two pylons sets the limit. The mast carries the current down, so cables join it at the foot. A longer span loses more, as any wire does.",
+        "5. The electrolytic bath makes aluminium and electrolytic copper.",
+        "6. Transistors: the third generation of circuits.",
+        "# Oil",
+        "Lakes of crude oil lie on the surface now and then, more often in deserts and dry country: take it with a bucket or an extracting fluid pipe.",
+        "Oil fields lie deep underground, a million mB and more each. The seismic scanner shows them with what is left. Build an oil derrick over one (class II): it drills down to the oil, then pumps 50 mB/t while the field is over half full, slower after, a trickle from a spent field.",
+        "The distillation column splits crude oil into five fractions, one per tray: tar at the bottom, fuel oil, diesel, naphtha, gas at the top. An output hatch on a tray gives that tray's fraction.",
+        "The cracker breaks heavy into light: naphtha with steam into ethylene, fuel oil and tar with hydrogen into diesel.",
+        "Uses: ethylene into plastic (4 sheets from 500 mB) and rubber; gas with water into hydrogen; diesel into the diesel generator (96 EU/t) or transformer oil; fuel oil into the high-pressure boiler, half as good again as crude; tar into bitumen.",
+        "# Plastics",
+        "The polymerizer (class II) joins monomers into polymers. Polyethylene: ethylene with a little oxygen gives 12 pellets, and the press makes a plastic sheet of each, half as many again as the chemical reactor. PVC: ethylene and chlorine make vinyl chloride in the chemical reactor, the polymerizer turns it into PVC pellets, and the assembler insulates cable with them.",
+        "Epoxy: the cracker reforms naphtha alone into benzene and hydrogen, benzene with oxygen gives phenol, refinery gas with chlorine and caustic soda gives epichlorohydrin. Together in the polymerizer they set into epoxy resin. The mixer lays it with copper foil on a glass pane into epoxy boards: two transistor circuits or four microcircuits on one board.",
+        "Fluoroplastic: fluorite, a new ore (Y 10 to 48), crushed and dissolved in sulfuric acid gives hydrofluoric acid and gypsum. With chloroform (refinery gas and chlorine) it makes tetrafluoroethylene, and the polymerizer makes fluoroplastic of that. It goes into cryostat casing and superconducting cable, twice and half again as many.",
+        "Chemical waste: PVC, epichlorohydrin, epoxy and tetrafluoroethylene leave it in a tank. With that tank full the machine stops. The chemical reactor neutralizes it with caustic soda (salt and water) or two ash (gypsum and water). Gypsum goes into concrete.",
+        "# Forming",
+        "The extruder (class II) melts pellets and pushes them through the die in its slot. Sheet die: 2 plastic sheets from a pellet of polyethylene or PVC. Tube die: 4 plastic tubes from a PVC pellet; 6 tubes make 12 fluid or gas pipes. Coating die: 8 bare copper or gold cables, or 8 aluminium wires, and a PVC pellet give 8 insulated cables.",
+        "The injection molder (class II) presses pellets into the mold in its slot. Gear mold: a plastic gear from 2 polyethylene pellets, for a machine drive without bronze. Board mold: 3 circuit boards from a PVC pellet and 2 copper foil. Dies and molds are never used up.",
+        "# Plastic products",
+        "Parts: a plastic drive (2 plastic gears on a steel rod) and a fluoroplastic winding wear a third as fast as plain ones and take speed upgrades best. Refurbish them on the fitter's bench with a plastic gear or fluoroplastic.",
+        "Building: the panel mold gives 8 white plastic panels from 2 polyethylene pellets; 8 panels around a dye recolour them, 16 colours. The grate mold: 6 gratings from 2 PVC pellets, a floor you see through. Polycarbonate glass (polymerizer: phenol and chloroform) is clear, holds against explosions like obsidian and comes off whole. A plastic ladder: 7 plastic tubes give 8.",
+        "Late circuits: the mixer lays 2 epoxy boards and fluoroplastic with epoxy into a multilayer board; on it the assembler makes 10 microcircuits from 4 chip dies instead of 8.",
+        "# Waste in the world",
+        "Chemical waste can be let out: poured from a bucket, sent by pipe to a waste outlet (it pours 1000 mB a block below it), or spilled from a machine broken with waste in its tanks. A pool of it poisons whatever wades in, and turns grass and dirt within 3 blocks into poisoned soil and kills the plants. Nothing grows on poisoned soil, and it poisons whoever walks on it. It stays so until it is cleaned.",
+        "Cleaning: sorbent (mixer: 2 charcoal and ash with steam give 4), right-clicked on poisoned soil or a pool, cleans one block. The remediation station (class II) does it by itself within 8 blocks: it pumps the pools into its tank and turns the soil back into dirt, one sorbent for 4 blocks. Pipe its waste to a chemical reactor to neutralize it.",
+        "# Farming",
+        "Ammonia: the chemical reactor joins 2000 mB of hydrogen with nitrogen from the air (part of the hydrogen burns away the oxygen) into 1000 mB. With sulfuric acid it gives nitrogen fertilizer: 500 mB ammonia and 250 mB acid make 4. Right-clicked on a plant, fertilizer grows it and those around it, 3 by 3.",
+        "The greenhouse: a ring of machine casings 7x7 with the controller in the middle of the front side, glass walls two high on it and a glass roof. Inside, a 5x5 bed of farmland or anything that grows. Lamps and drip lines give every plant a step every 4 seconds, at night too, for 16 EU and 2 mB of water (a fluid input hatch in the ring); the farmland stays wet. Fertilizer in its slot doubles the steps. Ripe wheat, carrots, potatoes and beetroot are harvested and replanted; the crop goes out of an item output hatch.",
+        "Hydroponics (class I, 8 EU/t) grows a crop from a seed in 250 mB of water and gives the seed back: wheat, carrots, potatoes, beetroot, sugar cane, melons, pumpkins, cactus and oak logs. With fertilizer it makes about three times as much, faster.",
+        "# Mining",
+        "Quarry (class II): set two survey markers on opposite corners of a rectangle, at one height, up to 64 blocks apart, and the quarry right beside one of them. It turns the markers and the edge into a steel frame and digs everything inside, layer by layer, down to bedrock: 160 EU a block plus 64 per point of hardness. It leaves liquids, bedrock and anything holding a machine or a chest. What it digs goes into a chest or pipe beside it; with its store full it waits. Speed and efficiency upgrades work on it.",
+        "Ore drill rig (class III, 256 EU/t): a steel platform 3x3 with the controller in front and a drill head in the middle, a lattice mast 3 high over the head, an energy input and an output bus in the platform. Build it over a deposit the scanner found: it bores down to the deposit's middle, then brings up an ore every 16 ticks, mostly the main ore and some of the second. Each deposit holds a deep reserve, thousands of ores, shared by every rig on it; the scanner shows what is left. A spent deposit still gives an ore every 160 ticks.",
+        "# Next",
+        "Small generators are no longer enough: build a power plant."
+      ]
+    },
+    {
+      "title": "4. Power Plant",
+      "icon": "ohmworks:steam_turbine",
+      "items": [
+        "ohmworks:high_pressure_boiler",
+        "ohmworks:steam_turbine",
+        "ohmworks:hydro_turbine",
+        "ohmworks:river_dam",
+        "ohmworks:nuclear_reactor",
+        "ohmworks:fuel_rod",
+        "ohmworks:photolithograph",
+        "ohmworks:spare_filters",
+        "ohmworks:microcircuit",
+        "ohmworks:advanced_drill",
+        "ohmworks:battery_pack",
+        "ohmworks:protective_jacket"
+      ],
+      "text": [
+        "Why: class IV comes only from real stations, each with its own conditions. The goal is a turbine hall.",
+        "# Stations",
+        "Thermal: the high-pressure boiler makes superheated steam, the steam turbine makes up to 2048 EU/t of class IV.",
+        "Hydro: the hydro turbine counts the still water over its roof, up to 16 blocks high; falling water does not count. Build a dam.",
+        "On a river, build the river dam across it, front downstream: the moving water of the reservoir behind drives three turbines, up to 1008 EU/t. Keep the intakes in the water and the outlets open.",
+        "Nuclear: fuel rods in heavy water heat the core, it boils water into steam. Redstone pulls the control rods in. An overheated reactor wears its vessel and stops; it never explodes.",
+        "Turbines spin up over 20 seconds: a sudden load is met by the buffer first.",
+        "# Better stations",
+        "Each is optional; the plain station works without them.",
+        "Sodium loop: pour liquid sodium (chemical reactor: salt and coal) into the reactor. It heats the sodium first; a heat exchanger turns hot sodium and water into a quarter more steam and sends the sodium back.",
+        "Cooling tower: steam turbines within 24 blocks make 5 EU per mB instead of 4 and get all their water back. The tower needs make-up water, 1 mB per 20 mB of steam.",
+        "Pumped storage: a store of 40 million EU without nitrogen. Fill it with water first; a fifth of the energy is lost on the round trip.",
+        "# Materials",
+        "Titanium, zirconium, uranium, stainless steel, concrete. Titanium and uranium melt only in the induction furnace.",
+        "# Microcircuits",
+        "The photolithograph in a clean room makes chip dies; the assembler makes microcircuits, the fourth generation.",
+        "Dust spoils dies. It seeps into the room all the time (three times as much in sandy biomes) and comes in with each load of wafers; the air filters draw it out, less and less as they clog. With new filters about 93 dies in 100 come out whole, with worn ones far fewer; the window shows the dust and the share of whole dies. Filters are a part: swap them by hand or let the repair manipulator do it.",
+        "# Tools and protection",
+        "The electric drill has a 3x3 mode: sneak and right-click in the air. It then digs the eight blocks around the one hit, across the face it hit, each for its own EU, at half the speed; blocks much harder than the middle one, and containers, stay. The advanced drill (titanium, a tungsten bit, microcircuits) holds 120 000 EU, digs faster and cuts obsidian three times as fast, 80 EU a block. The chainsaw fells a whole tree: every log joined to the one cut, up to 160, 50 EU each; sneak to cut one log.",
+        "The battery pack is worn on the back and charges the electric tools you carry, 256 EU a tick in all. It holds 400 000 EU and charges in a machine's charge slot, like a battery. It does not protect, and takes the chest slot.",
+        "Radiation: a working reactor irradiates whoever stands within 5 blocks of it, and spent fuel rods whoever carries them (more from 4 rods). It brings hunger and weakness; near a reactor with spent rods in the pockets it also hurts. The protective suit (rubber and PVC: mask with a sorbent filter, jacket, trousers, dielectric boots) stops a quarter of radiation, chemical poisoning and cable shocks for each piece worn; the whole suit stops them all.",
+        "# Next",
+        "Many stations and hundreds of machines: the grid must be balanced."
+      ]
+    },
+    {
+      "title": "5. Grid",
+      "icon": "ohmworks:superconducting_store",
+      "items": [
+        "ohmworks:cryogenic_plant",
+        "ohmworks:cryo_cooler",
+        "ohmworks:ingot_superconductor",
+        "ohmworks:superconducting_cable",
+        "ohmworks:battery_array",
+        "ohmworks:superconducting_store",
+        "ohmworks:dispatcher",
+        "ohmworks:energy_input_v"
+      ],
+      "text": [
+        "Why: the grid sags when it is overloaded, and the night is long. The goal is the superconducting store.",
+        "# Sag",
+        "A substation at its limit makes the grid behind it sag: machines work a quarter slower and say so in their window.",
+        "# Steps",
+        "1. Monazite: crusher, then the chemical reactor with sulfuric acid gives rare earths. Mixed with electrolytic copper in oxygen they make the superconductor, melted in the induction furnace.",
+        "2. Superconducting cable: class V, no loss. Energy Input V raises a multiblock to class V.",
+        "3. The cryogenic plant (class IV) liquefies air into liquid nitrogen.",
+        "Nitrogen at work: a cryo cooler beside a pylon halves the loss on all its wires (a quarter, cooled at both ends); beside a substation radiator it cools four times better than water. 1 mB/s for each pylon or radiator, no energy. In the chemical reactor nitrogen freezes lava into obsidian and water into packed ice, and hardens a plain drive into a steel one.",
+        "4. The battery array keeps 40 million EU; the superconducting store a billion, while it drinks nitrogen. Warm, its coils quench and the charge runs off.",
+        "5. The dispatcher watches stores and boards within 48 blocks. Set a board's priority with programmed circuit 1, 2 or 3: secondary boards are cut below 25%, ordinary ones below 10%.",
+        "The control panel right of the dispatcher's window sets both thresholds and lists the boards in range, nearest first: click a board to switch it off or on by hand, click its number to change its priority. A board switched off by hand stays off until switched on again.",
+        "# Next",
+        "The finale: the resonance tower."
+      ]
+    },
+    {
+      "title": "Finale",
+      "icon": "ohmworks:resonance_tower",
+      "items": [
+        "ohmworks:resonance_crystal",
+        "ohmworks:resonant_circuit",
+        "ohmworks:tower_frame",
+        "ohmworks:insulator_stack",
+        "ohmworks:resonance_coil",
+        "ohmworks:resonator",
+        "ohmworks:resonance_tower",
+        "ohmworks:resonance_receiver"
+      ],
+      "text": [
+        "Why: cables stop at the edge of what you can lay. The resonance tower sends power through the air: to every machine around it, and to receivers anywhere, even in other dimensions. It is built of every era: porcelain insulators, superconductors, microcircuits, titanium and stainless steel, and atomic power to start it.",
+        "# Steps",
+        "1. Resonance crystal: chemical reactor, 4 quartz and rare earth dust in liquid nitrogen.",
+        "2. Resonant circuit, the fifth generation: the photolithograph prints a microcircuit and a crystal in liquid nitrogen. Class V: the clean room needs Energy Input V.",
+        "3. Tower frame (titanium, stainless steel), insulator stacks (porcelain insulators), resonance coils, the resonator.",
+        "4. Build the tower: concrete foundation 5x5, two rings of frame with the controller, a column six high, a cap and the resonator on top. Hatches go into the rings: Energy Input V and a fluid input for nitrogen.",
+        "# Start",
+        "Charge it with 100 million EU at class V: one steam turbine (2048 EU/t) takes about 40 minutes, several turbines or a stored charge much less. With liquid nitrogen in it the tower starts to resonate.",
+        "While it resonates it feeds every machine within 64 blocks without cables, at the machine's own class, so nothing burns. Sending costs a tenth more nearby, a quarter more to another dimension, plus 1024 EU/t and 5 mB/t of nitrogen.",
+        "Without nitrogen or energy the field collapses: the winding takes a jolt, and the tower needs the whole 100 million again. Keep it fed from the stores.",
+        "# Receivers",
+        "A resonance receiver takes up to 8192 EU/t from the tower anywhere and gives it to its cables at the class of its circuit. Put one in the Nether and your grid covers the world.",
+        "# Network",
+        "Every tower that resonates joins one network, in any dimension. A tower that holds clearly less draws from the fullest one, up to 8192 EU/t, with the same loss as a receiver; it never pulls the other below 100 million. So one big power plant can keep several towers going, and each new tower widens the area without cables.",
+        "Where fields overlap, each machine is fed by the nearest tower. Receivers take from the fullest tower of their own dimension."
+      ]
+    }
+  ],
+  "machines": [
+    {
+      "title": "1. Workshop",
+      "machines": [
+        "boiler",
+        "steam_engine",
+        "millstone",
+        "crank_press",
+        "lathe",
+        "power_hammer",
+        "crucible",
+        "dynamo"
+      ]
+    },
+    {
+      "title": "2. Shop",
+      "machines": [
+        "generator",
+        "geothermal_generator",
+        "wind_turbine",
+        "river_turbine",
+        "solar_panel",
+        "advanced_solar_panel",
+        "battery_box",
+        "energy_cell",
+        "small_transformer",
+        "power_converter",
+        "crusher",
+        "ore_washer",
+        "centrifuge",
+        "electric_furnace",
+        "press",
+        "wire_mill",
+        "alloy_smelter",
+        "electrolyzer",
+        "blast_furnace",
+        "industrial_crusher",
+        "industrial_furnace",
+        "large_generator",
+        "flue_scrubber",
+        "cutter",
+        "bender",
+        "mixer",
+        "caster",
+        "vacuum_pump",
+        "assembler",
+        "induction_furnace",
+        "distribution_board",
+        "repair_manipulator",
+        "quarry",
+        "conveyor_drive",
+        "transfer_arm",
+        "item_sorter",
+        "controller",
+        "gas_holder",
+        "fuel_cell"
+      ]
+    },
+    {
+      "title": "3. Substation",
+      "machines": [
+        "medium_transformer",
+        "refinery",
+        "chemical_reactor",
+        "electrolytic_bath",
+        "substation",
+        "oil_derrick",
+        "distillation_column",
+        "cracker",
+        "polymerizer",
+        "remediation_station",
+        "extruder",
+        "injection_molder",
+        "diesel_generator",
+        "ore_drill",
+        "greenhouse",
+        "hydroponics"
+      ]
+    },
+    {
+      "title": "4. Power Plant",
+      "machines": [
+        "high_pressure_boiler",
+        "steam_turbine",
+        "hydro_turbine",
+        "river_dam",
+        "nuclear_reactor",
+        "photolithograph",
+        "heat_exchanger",
+        "cooling_tower",
+        "pumped_storage"
+      ]
+    },
+    {
+      "title": "5. Grid",
+      "machines": [
+        "cryogenic_plant",
+        "cryo_cooler",
+        "battery_array",
+        "superconducting_store",
+        "dispatcher"
+      ]
+    },
+    {
+      "title": "Finale",
+      "machines": [
+        "resonance_tower",
+        "resonance_receiver"
+      ]
+    }
+  ],
+  "chains": [
+    {
+      "id": "ore",
+      "icon": "ohmworks:crusher",
+      "title": "Ore processing",
+      "text": [
+        "One ore gives up to three ingots, and a few by-products. Copper is shown; tin, lead, nickel, silver and the rest go the same way, each with by-products of its own.",
+        "Mining it: by hand, with the quarry, or from a deposit with the ore drill rig."
+      ],
+      "steps": [
+        {
+          "step": "map:crusher/ore_copper",
+          "note": "The crusher makes two crushed ores of one."
+        },
+        {
+          "step": "map:ore_washer/crushed_copper",
+          "note": "The washer cleans them in water, with a chance of one more."
+        },
+        {
+          "step": "map:centrifuge/purified_copper",
+          "note": "The centrifuge gives dust and sometimes a by-product: gold from copper."
+        },
+        {
+          "step": "smelt:dustCopper",
+          "note": "The electric furnace melts the dust into an ingot."
+        },
+        {
+          "step": "map:electrolytic_bath/copper_purified",
+          "note": "Later, class II: purified ore straight into electrolytic copper for superconductors and fine wire."
+        }
+      ]
+    },
+    {
+      "id": "aluminium",
+      "icon": "ohmworks:electrolytic_bath",
+      "title": "Aluminium",
+      "text": [
+        "Bauxite lies in shallow deposits, Y 50 to 75. Aluminium is needed for cryogenics, the clean room and light machine parts."
+      ],
+      "steps": [
+        {
+          "step": "map:crusher/ore_bauxite",
+          "note": "Crush the bauxite."
+        },
+        {
+          "step": "map:chemical_reactor/alumina",
+          "note": "The chemical reactor leaches it with caustic soda and water into alumina, with some iron."
+        },
+        {
+          "step": "map:electrolytic_bath/aluminium",
+          "note": "The electrolytic bath, class III, reduces alumina with coal into aluminium."
+        }
+      ]
+    },
+    {
+      "id": "oil",
+      "icon": "ohmworks:distillation_column",
+      "title": "Oil",
+      "text": [
+        "Crude oil from a field goes through the distillation column into five fractions; the cracker makes the heavy ones light. Every fraction has a use."
+      ],
+      "steps": [
+        {
+          "step": "source:oil_derrick:fluid:ohmworks_crude_oil",
+          "note": "The oil derrick over a field the scanner found pumps up to 50 mB/t."
+        },
+        {
+          "step": "map:distillation_column/crude",
+          "note": "The column: each fraction from its own tray."
+        },
+        {
+          "step": "map:cracker/steam_cracking",
+          "note": "Naphtha with steam into ethylene."
+        },
+        {
+          "step": "map:cracker/hydrocracking",
+          "note": "Fuel oil with hydrogen into diesel."
+        },
+        {
+          "step": "map:chemical_reactor/plastic_ethylene",
+          "note": "Ethylene into plastic sheets."
+        },
+        {
+          "step": "map:chemical_reactor/synthetic_rubber",
+          "note": "Ethylene and sulfur into rubber."
+        },
+        {
+          "step": "map:chemical_reactor/steam_reforming",
+          "note": "Refinery gas and water into hydrogen for the cracker."
+        },
+        {
+          "step": "map:refinery/bitumen_tar",
+          "note": "Tar into bitumen for asphalt and cable coating."
+        },
+        {
+          "step": "use:diesel_generator:fluid:ohmworks_diesel",
+          "note": "Diesel into energy: 96 EU/t of class II."
+        }
+      ]
+    },
+    {
+      "id": "circuits",
+      "icon": "ohmworks:assembler",
+      "title": "Circuits",
+      "text": [
+        "Each era needs a better circuit: vacuum tubes, then transistors, then microcircuits, and at last resonant circuits."
+      ],
+      "steps": [
+        {
+          "step": "map:vacuum_pump/vacuum_tube",
+          "note": "The vacuum pump seals the tube."
+        },
+        {
+          "step": "map:assembler/circuit",
+          "note": "Tube circuits, the first that machines need."
+        },
+        {
+          "step": "map:cutter/silicon_wafer",
+          "note": "Class II: the cutter slices pure silicon into wafers."
+        },
+        {
+          "step": "map:chemical_reactor/doped_wafer",
+          "note": "Redstone dopes the wafer."
+        },
+        {
+          "step": "map:assembler/transistor",
+          "note": "Transistors."
+        },
+        {
+          "step": "map:assembler/transistor_circuit",
+          "note": "Transistor circuits on a plastic board."
+        },
+        {
+          "step": "map:photolithograph/chip_die",
+          "note": "Class IV, in the clean room: the photolithograph prints chips."
+        },
+        {
+          "step": "map:assembler/microcircuit",
+          "note": "Microcircuits."
+        },
+        {
+          "step": "map:photolithograph/resonant_circuit",
+          "note": "Class V: the resonant circuit, in liquid nitrogen."
+        }
+      ]
+    },
+    {
+      "id": "plastics",
+      "icon": "ohmworks:polymerizer",
+      "title": "Plastics",
+      "text": [
+        "Polyethylene, PVC and epoxy from the products of oil and salt. The polymerizer joins them; most leave chemical waste behind."
+      ],
+      "steps": [
+        {
+          "step": "map:polymerizer/polyethylene",
+          "note": "Ethylene into polyethylene pellets."
+        },
+        {
+          "step": "map:press/plastic_sheet_polyethylene",
+          "note": "The press: a plastic sheet from each pellet."
+        },
+        {
+          "step": "map:chemical_reactor/vinyl_chloride",
+          "note": "Ethylene and chlorine into vinyl chloride."
+        },
+        {
+          "step": "map:polymerizer/pvc",
+          "note": "Vinyl chloride into PVC, for cable."
+        },
+        {
+          "step": "map:cracker/reforming",
+          "note": "Naphtha reformed into benzene and hydrogen."
+        },
+        {
+          "step": "map:chemical_reactor/phenol",
+          "note": "Benzene and oxygen into phenol."
+        },
+        {
+          "step": "map:chemical_reactor/epichlorohydrin",
+          "note": "Refinery gas, chlorine and caustic soda into epichlorohydrin."
+        },
+        {
+          "step": "map:polymerizer/epoxy_resin",
+          "note": "Phenol and epichlorohydrin set into epoxy resin."
+        },
+        {
+          "step": "map:mixer/epoxy_board",
+          "note": "Epoxy boards: twice the circuits from one board."
+        },
+        {
+          "step": "map:extruder/coat_copper",
+          "note": "The extruder coats bare cable with PVC."
+        },
+        {
+          "step": "map:injection_molder/board",
+          "note": "The injection molder casts circuit boards."
+        },
+        {
+          "step": "map:polymerizer/polycarbonate",
+          "note": "Phenol and chloroform into blast-proof polycarbonate glass."
+        },
+        {
+          "step": "map:assembler/microcircuit_multilayer",
+          "note": "Microcircuits on a multilayer board: 10 from 4 dies."
+        }
+      ]
+    },
+    {
+      "id": "fluorine",
+      "icon": "ohmworks:chemical_reactor",
+      "title": "Fluoroplastic and waste",
+      "text": [
+        "Fluorite gives the hardest plastic. Chemical waste is neutralized in the chemical reactor before its tank fills and stops the machine."
+      ],
+      "steps": [
+        {
+          "step": "map:crusher/ore_fluorite",
+          "note": "Crush the fluorite."
+        },
+        {
+          "step": "map:chemical_reactor/hydrofluoric_acid",
+          "note": "Sulfuric acid into hydrofluoric acid; gypsum is left."
+        },
+        {
+          "step": "map:chemical_reactor/chloroform",
+          "note": "Refinery gas and chlorine into chloroform."
+        },
+        {
+          "step": "map:chemical_reactor/tetrafluoroethylene",
+          "note": "Hydrofluoric acid and chloroform into tetrafluoroethylene."
+        },
+        {
+          "step": "map:polymerizer/fluoroplastic",
+          "note": "The polymerizer makes fluoroplastic."
+        },
+        {
+          "step": "map:chemical_reactor/neutralize_soda",
+          "note": "Waste and caustic soda into salt and water."
+        },
+        {
+          "step": "map:chemical_reactor/neutralize_ash",
+          "note": "Or with ash, into gypsum for concrete."
+        },
+        {
+          "step": "map:mixer/sorbent",
+          "note": "Sorbent for spilled waste and poisoned soil."
+        }
+      ]
+    }
+  ]
+}

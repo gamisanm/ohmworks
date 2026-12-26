@@ -1,0 +1,31 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PTP",
+    "CMC",
+    "PWP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateIron"
+    },
+    "T": {
+      "item": "ohmworks:gas_pipe"
+    },
+    "C": {
+      "item": "ohmworks:circuit"
+    },
+    "M": {
+      "item": "ohmworks:machine_casing"
+    },
+    "W": {
+      "type": "forge:ore_dict",
+      "ore": "wireGold"
+    }
+  },
+  "result": {
+    "item": "ohmworks:fuel_cell",
+    "count": 1
+  }
+}

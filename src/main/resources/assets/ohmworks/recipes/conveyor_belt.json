@@ -1,0 +1,25 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "RRR",
+    "SPS"
+  ],
+  "key": {
+    "R": {
+      "type": "forge:ore_dict",
+      "ore": "itemRubber"
+    },
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "stickIron"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateIron"
+    }
+  },
+  "result": {
+    "item": "ohmworks:conveyor_belt",
+    "count": 6
+  }
+}

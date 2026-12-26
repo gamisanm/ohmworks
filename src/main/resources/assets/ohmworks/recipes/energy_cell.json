@@ -1,0 +1,27 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PAP",
+    "ABA",
+    "PEP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateSteel"
+    },
+    "A": {
+      "item": "ohmworks:battery"
+    },
+    "B": {
+      "item": "ohmworks:battery_box"
+    },
+    "E": {
+      "item": "ohmworks:advanced_circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:energy_cell",
+    "count": 1
+  }
+}

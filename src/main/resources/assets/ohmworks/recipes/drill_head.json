@@ -1,0 +1,30 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "SDS",
+    "DTD",
+    "SGS"
+  ],
+  "key": {
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "plateSteel"
+    },
+    "D": {
+      "type": "forge:ore_dict",
+      "ore": "gemDiamond"
+    },
+    "T": {
+      "type": "forge:ore_dict",
+      "ore": "ingotTungsten"
+    },
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "gearSteel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:drill_head",
+    "count": 1
+  }
+}

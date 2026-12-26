@@ -1,0 +1,17 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "ohmworks:mortar",
+      "data": 32767
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "ingotInvar"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:dust_invar",
+    "count": 1
+  }
+}

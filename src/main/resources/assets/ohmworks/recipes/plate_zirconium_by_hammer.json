@@ -1,0 +1,21 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "ohmworks:forge_hammer",
+      "data": 32767
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "ingotZirconium"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "ingotZirconium"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:plate_zirconium",
+    "count": 1
+  }
+}

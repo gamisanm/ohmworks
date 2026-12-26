@@ -1,0 +1,82 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "bronze_from_ingot",
+      "in": [
+        "3x ingotCopper",
+        "1x ingotTin"
+      ],
+      "out": [
+        "4x ingotBronze"
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "invar_from_ingot",
+      "in": [
+        "2x ingotIron",
+        "1x ingotNickel"
+      ],
+      "out": [
+        "3x ingotInvar"
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "electrum_from_ingot",
+      "in": [
+        "1x ingotGold",
+        "1x ingotSilver"
+      ],
+      "out": [
+        "2x ingotElectrum"
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "bronze_from_dust",
+      "in": [
+        "3x dustCopper",
+        "1x dustTin"
+      ],
+      "out": [
+        "4x ingotBronze"
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "invar_from_dust",
+      "in": [
+        "2x dustIron",
+        "1x dustNickel"
+      ],
+      "out": [
+        "3x ingotInvar"
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "electrum_from_dust",
+      "in": [
+        "1x dustGold",
+        "1x dustSilver"
+      ],
+      "out": [
+        "2x ingotElectrum"
+      ],
+      "ticks": 300
+    },
+    {
+      "id": "silicon",
+      "in": [
+        "2x sand",
+        "dustCoal"
+      ],
+      "out": [
+        "2x ohmworks:silicon"
+      ],
+      "ticks": 300
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "titanium",
+      "in": [],
+      "out": [
+        "dustTitanium"
+      ],
+      "ticks": 200,
+      "eut": 256,
+      "tier": 3,
+      "fluids_in": [
+        "1000x ohmworks_titanium_tetrachloride"
+      ]
+    },
+    {
+      "id": "zirconium",
+      "in": [
+        "2x dustZircon",
+        "dustCoal"
+      ],
+      "out": [
+        "ingotZirconium"
+      ],
+      "ticks": 400,
+      "eut": 256,
+      "tier": 3
+    },
+    {
+      "id": "copper",
+      "in": [
+        "ingotCopper"
+      ],
+      "out": [
+        "ingotElectrolyticCopper"
+      ],
+      "ticks": 200,
+      "eut": 64,
+      "tier": 2,
+      "fluids_in": [
+        "50x ohmworks_sulfuric_acid"
+      ]
+    },
+    {
+      "id": "copper_purified",
+      "in": [
+        "crushedPurifiedCopper"
+      ],
+      "out": [
+        "ingotElectrolyticCopper"
+      ],
+      "ticks": 300,
+      "eut": 64,
+      "tier": 2,
+      "fluids_in": [
+        "100x ohmworks_sulfuric_acid"
+      ]
+    },
+    {
+      "id": "aluminium",
+      "in": [
+        "2x dustAlumina",
+        "dustCoal"
+      ],
+      "out": [
+        "2x ingotAluminium"
+      ],
+      "ticks": 400,
+      "eut": 256,
+      "tier": 3
+    }
+  ]
+}

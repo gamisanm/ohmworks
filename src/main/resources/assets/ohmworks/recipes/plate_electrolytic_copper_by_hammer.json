@@ -1,0 +1,21 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "ohmworks:forge_hammer",
+      "data": 32767
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "ingotElectrolyticCopper"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "ingotElectrolyticCopper"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:plate_electrolytic_copper",
+    "count": 1
+  }
+}

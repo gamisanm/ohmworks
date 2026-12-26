@@ -1,0 +1,26 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "SMS",
+    "KCK",
+    "SMS"
+  ],
+  "key": {
+    "S": {
+      "item": "ohmworks:superconducting_coil"
+    },
+    "M": {
+      "item": "ohmworks:microcircuit"
+    },
+    "K": {
+      "item": "ohmworks:cold_box"
+    },
+    "C": {
+      "item": "ohmworks:cryostat_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:superconducting_store",
+    "count": 1
+  }
+}

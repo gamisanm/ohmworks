@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "ohmworks:asphalt"
+    },
+    "axis=z": {
+      "model": "ohmworks:asphalt"
+    }
+  }
+}

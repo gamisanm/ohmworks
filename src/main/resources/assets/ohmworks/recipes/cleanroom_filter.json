@@ -1,0 +1,25 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "WWW",
+    "PMP",
+    "WWW"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:wool",
+      "data": 0
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateAluminium"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    }
+  },
+  "result": {
+    "item": "ohmworks:cleanroom_filter",
+    "count": 2
+  }
+}

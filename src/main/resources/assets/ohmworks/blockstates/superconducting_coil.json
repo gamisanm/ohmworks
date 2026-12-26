@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "normal": {
+      "model": "ohmworks:superconducting_coil"
+    }
+  }
+}

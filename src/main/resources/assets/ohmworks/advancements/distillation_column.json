@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:distillation_column"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.distillation_column.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.distillation_column.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:distillation_column"
+      }
+    }
+  },
+  "parent": "ohmworks:oil_derrick"
+}

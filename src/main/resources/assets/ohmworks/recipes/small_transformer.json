@@ -1,0 +1,27 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PWP",
+    "CMC",
+    "PWP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateIron"
+    },
+    "W": {
+      "item": "ohmworks:gold_cable"
+    },
+    "C": {
+      "item": "ohmworks:coil"
+    },
+    "M": {
+      "item": "ohmworks:machine_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:small_transformer",
+    "count": 1
+  }
+}

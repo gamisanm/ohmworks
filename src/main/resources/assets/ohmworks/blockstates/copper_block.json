@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "normal": {
+      "model": "ohmworks:copper_block"
+    }
+  }
+}

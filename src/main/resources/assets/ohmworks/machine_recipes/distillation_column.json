@@ -1,0 +1,23 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "crude",
+      "in": [],
+      "out": [],
+      "ticks": 200,
+      "eut": 64,
+      "tier": 2,
+      "fluids_in": [
+        "1000x ohmworks_crude_oil"
+      ],
+      "fluids_out": [
+        "150x refinery_gas",
+        "250x ohmworks_naphtha",
+        "250x ohmworks_diesel",
+        "200x ohmworks_fuel_oil",
+        "150x ohmworks_tar"
+      ]
+    }
+  ]
+}

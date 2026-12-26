@@ -1,0 +1,29 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "RRR",
+    "GCG",
+    "PPP"
+  ],
+  "key": {
+    "R": {
+      "type": "forge:ore_dict",
+      "ore": "stickWroughtIron"
+    },
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "gearBronze"
+    },
+    "C": {
+      "item": "ohmworks:bronze_casing"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateBronze"
+    }
+  },
+  "result": {
+    "item": "ohmworks:lathe",
+    "count": 1
+  }
+}

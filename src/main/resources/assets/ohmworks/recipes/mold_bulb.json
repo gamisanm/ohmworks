@@ -1,0 +1,22 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " P ",
+    "PXP",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateSteel"
+    },
+    "X": {
+      "item": "minecraft:glass_bottle",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "ohmworks:mold_bulb",
+    "count": 1
+  }
+}

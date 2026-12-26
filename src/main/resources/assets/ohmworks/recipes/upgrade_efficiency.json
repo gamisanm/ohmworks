@@ -1,0 +1,24 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "SWS",
+    "WBW",
+    "SWS"
+  ],
+  "key": {
+    "S": {
+      "item": "ohmworks:silicon"
+    },
+    "W": {
+      "type": "forge:ore_dict",
+      "ore": "wireElectrum"
+    },
+    "B": {
+      "item": "ohmworks:upgrade_base"
+    }
+  },
+  "result": {
+    "item": "ohmworks:upgrade_efficiency",
+    "count": 1
+  }
+}

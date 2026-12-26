@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:resonator"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.resonance_network.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.resonance_network.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:resonance_network"
+      }
+    }
+  },
+  "parent": "ohmworks:resonance"
+}

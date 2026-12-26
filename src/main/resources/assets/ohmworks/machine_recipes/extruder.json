@@ -1,0 +1,74 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "sheet_polyethylene",
+      "in": [
+        "ohmworks:polyethylene_pellets"
+      ],
+      "out": [
+        "2x ohmworks:plastic_sheet"
+      ],
+      "ticks": 100,
+      "circuit": 11
+    },
+    {
+      "id": "sheet_pvc",
+      "in": [
+        "ohmworks:pvc_pellets"
+      ],
+      "out": [
+        "2x ohmworks:plastic_sheet"
+      ],
+      "ticks": 100,
+      "circuit": 11
+    },
+    {
+      "id": "tube",
+      "in": [
+        "ohmworks:pvc_pellets"
+      ],
+      "out": [
+        "4x ohmworks:plastic_tube"
+      ],
+      "ticks": 100,
+      "circuit": 12
+    },
+    {
+      "id": "coat_copper",
+      "in": [
+        "8x ohmworks:copper_cable",
+        "ohmworks:pvc_pellets"
+      ],
+      "out": [
+        "8x ohmworks:insulated_copper_cable"
+      ],
+      "ticks": 160,
+      "circuit": 13
+    },
+    {
+      "id": "coat_gold",
+      "in": [
+        "8x ohmworks:gold_cable",
+        "ohmworks:pvc_pellets"
+      ],
+      "out": [
+        "8x ohmworks:insulated_gold_cable"
+      ],
+      "ticks": 160,
+      "circuit": 13
+    },
+    {
+      "id": "coat_aluminium",
+      "in": [
+        "8x wireAluminium",
+        "ohmworks:pvc_pellets"
+      ],
+      "out": [
+        "8x ohmworks:insulated_aluminium_cable"
+      ],
+      "ticks": 160,
+      "circuit": 13
+    }
+  ]
+}

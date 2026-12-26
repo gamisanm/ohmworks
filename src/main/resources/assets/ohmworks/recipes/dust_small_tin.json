@@ -1,0 +1,13 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:ore_dict",
+      "ore": "dustTin"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:dust_small_tin",
+    "count": 4
+  }
+}

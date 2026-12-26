@@ -1,0 +1,25 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "ohmworks:gold_cable"
+    },
+    {
+      "item": "ohmworks:gold_cable"
+    },
+    {
+      "item": "ohmworks:gold_cable"
+    },
+    {
+      "item": "ohmworks:gold_cable"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "itemRubber"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:insulated_gold_cable",
+    "count": 4
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PTP",
+    "BCB",
+    "PTP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateStainlessSteel"
+    },
+    "T": {
+      "item": "ohmworks:boiler_tubes"
+    },
+    "B": {
+      "item": "ohmworks:fluid_pipe"
+    },
+    "C": {
+      "item": "ohmworks:heat_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:heat_exchanger",
+    "count": 1
+  }
+}

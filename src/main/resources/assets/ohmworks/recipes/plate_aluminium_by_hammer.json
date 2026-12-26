@@ -1,0 +1,21 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "ohmworks:forge_hammer",
+      "data": 32767
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "ingotAluminium"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "ingotAluminium"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:plate_aluminium",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:pylon"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.pylon.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.pylon.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "ohmworks:line_wire"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "ohmworks:substation"
+}

@@ -1,0 +1,235 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "asphalt",
+      "in": [
+        "ohmworks:bitumen",
+        "4x gravel",
+        "2x sand"
+      ],
+      "out": [
+        "8x ohmworks:asphalt"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "bronze",
+      "in": [
+        "3x dustCopper",
+        "dustTin"
+      ],
+      "out": [
+        "4x dustBronze"
+      ],
+      "ticks": 100
+    },
+    {
+      "id": "invar",
+      "in": [
+        "2x dustIron",
+        "dustNickel"
+      ],
+      "out": [
+        "3x dustInvar"
+      ],
+      "ticks": 100
+    },
+    {
+      "id": "electrum",
+      "in": [
+        "dustGold",
+        "dustSilver"
+      ],
+      "out": [
+        "2x dustElectrum"
+      ],
+      "ticks": 100
+    },
+    {
+      "id": "nichrome",
+      "in": [
+        "4x dustNickel",
+        "dustChrome"
+      ],
+      "out": [
+        "5x dustNichrome"
+      ],
+      "ticks": 160
+    },
+    {
+      "id": "raw_rubber",
+      "in": [
+        "dustCoal"
+      ],
+      "out": [
+        "2x ohmworks:raw_rubber"
+      ],
+      "ticks": 200,
+      "fluids_in": [
+        "250x ohmworks_plant_oil"
+      ]
+    },
+    {
+      "id": "raw_rubber_soot",
+      "in": [
+        "ohmworks:soot"
+      ],
+      "out": [
+        "3x ohmworks:raw_rubber"
+      ],
+      "ticks": 200,
+      "fluids_in": [
+        "250x ohmworks_plant_oil"
+      ]
+    },
+    {
+      "id": "asphalt_soot",
+      "in": [
+        "ohmworks:bitumen",
+        "ohmworks:soot",
+        "6x gravel"
+      ],
+      "out": [
+        "12x ohmworks:asphalt"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "gunpowder",
+      "in": [
+        "2x dustSulfur",
+        "dustCoal"
+      ],
+      "out": [
+        "3x minecraft:gunpowder"
+      ],
+      "ticks": 100
+    },
+    {
+      "id": "stainless_steel",
+      "in": [
+        "6x dustSteel",
+        "dustChrome",
+        "dustNickel"
+      ],
+      "out": [
+        "8x dustStainlessSteel"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "concrete_ash",
+      "in": [
+        "2x sand",
+        "gravel",
+        "ohmworks:ash"
+      ],
+      "out": [
+        "4x ohmworks:concrete"
+      ],
+      "ticks": 160,
+      "fluids_in": [
+        "500x water"
+      ]
+    },
+    {
+      "id": "concrete_clay",
+      "in": [
+        "2x sand",
+        "gravel",
+        "minecraft:clay_ball"
+      ],
+      "out": [
+        "2x ohmworks:concrete"
+      ],
+      "ticks": 160,
+      "fluids_in": [
+        "500x water"
+      ]
+    },
+    {
+      "id": "superconductor",
+      "in": [
+        "2x dustRareEarth",
+        "3x dustElectrolyticCopper"
+      ],
+      "out": [
+        "4x dustSuperconductor"
+      ],
+      "ticks": 300,
+      "fluids_in": [
+        "1000x oxygen"
+      ]
+    },
+    {
+      "id": "porcelain",
+      "in": [
+        "2x minecraft:clay_ball",
+        "gemQuartz",
+        "dustFeldspar"
+      ],
+      "out": [
+        "4x ohmworks:porcelain_blend"
+      ],
+      "ticks": 160
+    },
+    {
+      "id": "epoxy_board",
+      "in": [
+        "2x foilCopper",
+        "minecraft:glass_pane"
+      ],
+      "out": [
+        "2x ohmworks:epoxy_board"
+      ],
+      "ticks": 200,
+      "fluids_in": [
+        "250x ohmworks_epoxy_resin"
+      ]
+    },
+    {
+      "id": "sorbent",
+      "in": [
+        "2x minecraft:coal@1",
+        "ohmworks:ash"
+      ],
+      "out": [
+        "4x ohmworks:sorbent"
+      ],
+      "ticks": 160,
+      "fluids_in": [
+        "250x steam"
+      ]
+    },
+    {
+      "id": "concrete_gypsum",
+      "in": [
+        "2x sand",
+        "gravel",
+        "dustGypsum"
+      ],
+      "out": [
+        "4x ohmworks:concrete"
+      ],
+      "ticks": 160,
+      "fluids_in": [
+        "500x water"
+      ]
+    },
+    {
+      "id": "multilayer_board",
+      "in": [
+        "2x ohmworks:epoxy_board",
+        "ohmworks:fluoroplastic_pellets"
+      ],
+      "out": [
+        "ohmworks:multilayer_board"
+      ],
+      "ticks": 300,
+      "fluids_in": [
+        "250x ohmworks_epoxy_resin"
+      ]
+    }
+  ]
+}

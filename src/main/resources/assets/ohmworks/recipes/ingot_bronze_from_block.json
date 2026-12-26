@@ -1,0 +1,13 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:ore_dict",
+      "ore": "blockBronze"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:ingot_bronze",
+    "count": 9
+  }
+}

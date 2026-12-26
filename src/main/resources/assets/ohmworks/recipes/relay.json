@@ -1,0 +1,29 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " W ",
+    "SLS",
+    "PPP"
+  ],
+  "key": {
+    "W": {
+      "type": "forge:ore_dict",
+      "ore": "wireCopper"
+    },
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "stickIron"
+    },
+    "L": {
+      "item": "ohmworks:coil"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateIron"
+    }
+  },
+  "result": {
+    "item": "ohmworks:relay",
+    "count": 1
+  }
+}

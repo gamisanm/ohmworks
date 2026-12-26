@@ -1,0 +1,30 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PHP",
+    "TCT",
+    "PMP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateSteel"
+    },
+    "H": {
+      "item": "ohmworks:heating_coil"
+    },
+    "T": {
+      "item": "minecraft:piston"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    }
+  },
+  "result": {
+    "item": "ohmworks:injection_molder",
+    "count": 1
+  }
+}

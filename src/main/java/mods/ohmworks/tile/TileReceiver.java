@@ -1,0 +1,74 @@
+package mods.ohmworks.tile;
+
+import mods.ohmworks.energy.PowerClass;
+import mods.ohmworks.item.ItemCircuit;
+import net.minecraft.util.ResourceLocation;
+
+/**
+ * The resonance receiver: takes energy from a resonating tower through the air, from the fullest in its own dimension
+ * or else the fullest in another, and gives it to its cables at the class of its programmed circuit (class III without one).
+ */
+public class TileReceiver extends TileSource {
+
+    public static final int CAPACITY = 200_000, RATE = 8192;
+    private double averageIn;
+    private boolean linked;
+
+    public TileReceiver() {
+        super(CAPACITY, PowerClass.V.limit, new Slots(0, 0, 0, 0, 1), null, null);
+    }
+
+    @Override
+    public PowerClass outputClass() {
+        int number = ItemCircuit.number(inventory.getStackInSlot(slots.circuitSlot()));
+        return number >= 1 && number <= 5 ? PowerClass.values()[number - 1] : PowerClass.III;
+    }
+
+    @Override
+    protected int maxOutput() {
+        return outputClass().limit;
+    }
+
+    @Override
+    protected SideMode[] modes() {
+        return new SideMode[] {SideMode.OUTPUT, SideMode.OFF};
+    }
+
+    /** It wears only from overloads, like a store. */
+    @Override
+    protected void wearFromWork() {}
+
+    public boolean isLinked() {
+        return linked;
+    }
+
+    @Override
+    protected boolean work() {
+        int got = 0;
+        TileTower tower = TileTower.forReceiver(world, pos);
+        linked = tower != null;
+        int room = Math.min(RATE, CAPACITY - energy);
+        if (tower != null && room > 0) {
+            boolean far = tower.getWorld() != world;
+            got = tower.sendFar(room, far);
+            energy += got;
+            if (got > 0 && far && age() % 100 == 0) {
+                TileTower.grant(world, new ResourceLocation(mods.ohmworks.Tags.MOD_ID, "far_receiver"), pos, 16);
+            }
+        }
+        averageIn += (got - averageIn) * 0.05;
+        int before = energy;
+        push();
+        return got > 0 || energy != before;
+    }
+
+    @Override
+    public double getRate() {
+        return averageIn;
+    }
+
+    @Override
+    public String rateKey() {
+        return "gui.ohmworks.receiver_rate";
+    }
+}

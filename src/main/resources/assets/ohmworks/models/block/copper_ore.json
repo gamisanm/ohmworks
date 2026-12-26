@@ -1,0 +1,86 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "blocks/stone",
+    "stone": "blocks/stone",
+    "mineral": "ohmworks:blocks/copper_ore"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#stone",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#stone",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#stone",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#stone",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#stone",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#stone",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#mineral",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#mineral",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#mineral",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#mineral",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#mineral",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#mineral",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

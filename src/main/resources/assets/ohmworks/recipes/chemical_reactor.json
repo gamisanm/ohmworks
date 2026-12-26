@@ -1,0 +1,34 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "GEG",
+    "MCM",
+    "LTL"
+  ],
+  "key": {
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "blockGlass"
+    },
+    "E": {
+      "item": "ohmworks:circuit"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "C": {
+      "item": "ohmworks:steel_casing"
+    },
+    "L": {
+      "type": "forge:ore_dict",
+      "ore": "plateLead"
+    },
+    "T": {
+      "item": "ohmworks:fluid_pipe"
+    }
+  },
+  "result": {
+    "item": "ohmworks:chemical_reactor",
+    "count": 1
+  }
+}

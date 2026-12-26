@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:controller"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.controller.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.controller.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "ohmworks:controller"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "ohmworks:conveyor"
+}

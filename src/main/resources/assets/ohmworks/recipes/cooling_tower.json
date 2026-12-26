@@ -1,0 +1,27 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "KFK",
+    "KCK",
+    "KPK"
+  ],
+  "key": {
+    "K": {
+      "item": "ohmworks:concrete"
+    },
+    "F": {
+      "item": "ohmworks:fluid_pipe"
+    },
+    "C": {
+      "item": "ohmworks:transistor_circuit"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateSteel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:cooling_tower",
+    "count": 1
+  }
+}

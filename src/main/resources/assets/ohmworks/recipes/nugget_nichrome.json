@@ -1,0 +1,13 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:ore_dict",
+      "ore": "ingotNichrome"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:nugget_nichrome",
+    "count": 9
+  }
+}

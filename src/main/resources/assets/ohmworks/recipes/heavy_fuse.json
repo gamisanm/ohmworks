@@ -1,0 +1,22 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "G",
+    "W",
+    "G"
+  ],
+  "key": {
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "paneGlass"
+    },
+    "W": {
+      "type": "forge:ore_dict",
+      "ore": "wireGold"
+    }
+  },
+  "result": {
+    "item": "ohmworks:heavy_fuse",
+    "count": 4
+  }
+}

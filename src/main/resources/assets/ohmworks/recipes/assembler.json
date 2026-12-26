@@ -1,0 +1,30 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "RTR",
+    "MCM",
+    "PRP"
+  ],
+  "key": {
+    "R": {
+      "item": "ohmworks:relay"
+    },
+    "T": {
+      "item": "minecraft:crafting_table"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "C": {
+      "item": "ohmworks:steel_casing"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateSteel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:assembler",
+    "count": 1
+  }
+}

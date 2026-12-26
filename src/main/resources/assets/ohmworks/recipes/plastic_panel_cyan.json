@@ -1,0 +1,22 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PPP",
+    "PDP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "blockPlasticPanel"
+    },
+    "D": {
+      "type": "forge:ore_dict",
+      "ore": "dyeCyan"
+    }
+  },
+  "result": {
+    "item": "ohmworks:plastic_panel_cyan",
+    "count": 8
+  }
+}

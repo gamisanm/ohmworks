@@ -1,0 +1,30 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PKP",
+    "MCM",
+    "PTP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateStainlessSteel"
+    },
+    "K": {
+      "item": "ohmworks:cold_box"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "C": {
+      "item": "ohmworks:cryostat_casing"
+    },
+    "T": {
+      "item": "ohmworks:microcircuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:cryogenic_plant",
+    "count": 1
+  }
+}

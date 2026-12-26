@@ -1,0 +1,21 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "ohmworks:forge_hammer",
+      "data": 32767
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "ingotTungsten"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "ingotTungsten"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:plate_tungsten",
+    "count": 1
+  }
+}

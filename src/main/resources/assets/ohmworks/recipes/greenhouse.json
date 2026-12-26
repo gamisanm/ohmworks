@@ -1,0 +1,34 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "GLG",
+    "CMC",
+    "PTP"
+  ],
+  "key": {
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "blockGlass"
+    },
+    "L": {
+      "item": "minecraft:glowstone"
+    },
+    "C": {
+      "item": "ohmworks:circuit"
+    },
+    "M": {
+      "item": "ohmworks:machine_casing"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateIron"
+    },
+    "T": {
+      "item": "ohmworks:fluid_pipe"
+    }
+  },
+  "result": {
+    "item": "ohmworks:greenhouse",
+    "count": 1
+  }
+}

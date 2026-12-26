@@ -1,0 +1,315 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "plate_copper",
+      "in": [
+        "ingotCopper"
+      ],
+      "out": [
+        "plateCopper"
+      ],
+      "ticks": 240
+    },
+    {
+      "id": "plate_tin",
+      "in": [
+        "ingotTin"
+      ],
+      "out": [
+        "plateTin"
+      ],
+      "ticks": 240
+    },
+    {
+      "id": "plate_lead",
+      "in": [
+        "ingotLead"
+      ],
+      "out": [
+        "plateLead"
+      ],
+      "ticks": 240
+    },
+    {
+      "id": "plate_iron",
+      "in": [
+        "ingotIron"
+      ],
+      "out": [
+        "plateIron"
+      ],
+      "ticks": 240
+    },
+    {
+      "id": "plate_gold",
+      "in": [
+        "ingotGold"
+      ],
+      "out": [
+        "plateGold"
+      ],
+      "ticks": 240
+    },
+    {
+      "id": "plate_bronze",
+      "in": [
+        "ingotBronze"
+      ],
+      "out": [
+        "plateBronze"
+      ],
+      "ticks": 240
+    },
+    {
+      "id": "plate_wrought_iron",
+      "in": [
+        "ingotWroughtIron"
+      ],
+      "out": [
+        "plateWroughtIron"
+      ],
+      "ticks": 240
+    },
+    {
+      "id": "plate_steel",
+      "in": [
+        "ingotSteel"
+      ],
+      "out": [
+        "plateSteel"
+      ],
+      "ticks": 240
+    },
+    {
+      "id": "plate_tungsten",
+      "in": [
+        "ingotTungsten"
+      ],
+      "out": [
+        "plateTungsten"
+      ],
+      "ticks": 240
+    },
+    {
+      "id": "plate_chrome",
+      "in": [
+        "ingotChrome"
+      ],
+      "out": [
+        "plateChrome"
+      ],
+      "ticks": 240
+    },
+    {
+      "id": "plate_nichrome",
+      "in": [
+        "ingotNichrome"
+      ],
+      "out": [
+        "plateNichrome"
+      ],
+      "ticks": 240
+    },
+    {
+      "id": "plate_aluminium",
+      "in": [
+        "ingotAluminium"
+      ],
+      "out": [
+        "plateAluminium"
+      ],
+      "ticks": 240
+    },
+    {
+      "id": "plate_electrolytic_copper",
+      "in": [
+        "ingotElectrolyticCopper"
+      ],
+      "out": [
+        "plateElectrolyticCopper"
+      ],
+      "ticks": 240
+    },
+    {
+      "id": "plate_silicon_steel",
+      "in": [
+        "ingotSiliconSteel"
+      ],
+      "out": [
+        "plateSiliconSteel"
+      ],
+      "ticks": 240
+    },
+    {
+      "id": "plate_titanium",
+      "in": [
+        "ingotTitanium"
+      ],
+      "out": [
+        "plateTitanium"
+      ],
+      "ticks": 240
+    },
+    {
+      "id": "plate_zirconium",
+      "in": [
+        "ingotZirconium"
+      ],
+      "out": [
+        "plateZirconium"
+      ],
+      "ticks": 240
+    },
+    {
+      "id": "plate_stainless_steel",
+      "in": [
+        "ingotStainlessSteel"
+      ],
+      "out": [
+        "plateStainlessSteel"
+      ],
+      "ticks": 240
+    },
+    {
+      "id": "plate_superconductor",
+      "in": [
+        "ingotSuperconductor"
+      ],
+      "out": [
+        "plateSuperconductor"
+      ],
+      "ticks": 240
+    },
+    {
+      "id": "plate_invar",
+      "in": [
+        "ingotInvar"
+      ],
+      "out": [
+        "plateInvar"
+      ],
+      "ticks": 240
+    },
+    {
+      "id": "plate_electrum",
+      "in": [
+        "ingotElectrum"
+      ],
+      "out": [
+        "plateElectrum"
+      ],
+      "ticks": 240
+    },
+    {
+      "id": "wire_copper",
+      "in": [
+        "ingotCopper"
+      ],
+      "out": [
+        "2x wireCopper"
+      ],
+      "ticks": 200,
+      "circuit": 2
+    },
+    {
+      "id": "wire_nickel",
+      "in": [
+        "ingotNickel"
+      ],
+      "out": [
+        "2x wireNickel"
+      ],
+      "ticks": 200,
+      "circuit": 2
+    },
+    {
+      "id": "wire_gold",
+      "in": [
+        "ingotGold"
+      ],
+      "out": [
+        "2x wireGold"
+      ],
+      "ticks": 200,
+      "circuit": 2
+    },
+    {
+      "id": "wire_aluminium",
+      "in": [
+        "ingotAluminium"
+      ],
+      "out": [
+        "2x wireAluminium"
+      ],
+      "ticks": 200,
+      "circuit": 2
+    },
+    {
+      "id": "wire_electrolytic_copper",
+      "in": [
+        "ingotElectrolyticCopper"
+      ],
+      "out": [
+        "2x wireElectrolyticCopper"
+      ],
+      "ticks": 200,
+      "circuit": 2
+    },
+    {
+      "id": "wire_electrum",
+      "in": [
+        "ingotElectrum"
+      ],
+      "out": [
+        "2x wireElectrum"
+      ],
+      "ticks": 200,
+      "circuit": 2
+    },
+    {
+      "id": "oil_wheat_seeds",
+      "in": [
+        "minecraft:wheat_seeds"
+      ],
+      "out": [],
+      "ticks": 80,
+      "fluids_out": [
+        "100x ohmworks_plant_oil"
+      ]
+    },
+    {
+      "id": "oil_pumpkin_seeds",
+      "in": [
+        "minecraft:pumpkin_seeds"
+      ],
+      "out": [],
+      "ticks": 80,
+      "fluids_out": [
+        "100x ohmworks_plant_oil"
+      ]
+    },
+    {
+      "id": "oil_melon_seeds",
+      "in": [
+        "minecraft:melon_seeds"
+      ],
+      "out": [],
+      "ticks": 80,
+      "fluids_out": [
+        "100x ohmworks_plant_oil"
+      ]
+    },
+    {
+      "id": "oil_beetroot_seeds",
+      "in": [
+        "minecraft:beetroot_seeds"
+      ],
+      "out": [],
+      "ticks": 80,
+      "fluids_out": [
+        "100x ohmworks_plant_oil"
+      ]
+    }
+  ]
+}

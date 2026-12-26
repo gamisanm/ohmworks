@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "normal": {
+      "model": "ohmworks:output_hatch"
+    }
+  }
+}

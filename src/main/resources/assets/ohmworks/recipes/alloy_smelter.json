@@ -1,0 +1,30 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PEP",
+    "FCF",
+    "WWW"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateIron"
+    },
+    "E": {
+      "item": "ohmworks:relay"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "W": {
+      "item": "ohmworks:copper_cable"
+    }
+  },
+  "result": {
+    "item": "ohmworks:alloy_smelter",
+    "count": 1
+  }
+}

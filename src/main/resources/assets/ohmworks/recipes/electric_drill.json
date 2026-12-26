@@ -1,0 +1,27 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " S ",
+    "SMS",
+    "EA "
+  ],
+  "key": {
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "plateSteel"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "E": {
+      "item": "ohmworks:circuit"
+    },
+    "A": {
+      "item": "ohmworks:battery"
+    }
+  },
+  "result": {
+    "item": "ohmworks:electric_drill",
+    "count": 1
+  }
+}

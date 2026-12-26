@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:dynamo"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.dynamo.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.dynamo.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "ohmworks:dynamo"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "ohmworks:power_hammer"
+}

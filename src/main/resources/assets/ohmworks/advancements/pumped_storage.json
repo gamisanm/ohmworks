@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:pumped_storage"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.pumped_storage.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.pumped_storage.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:pumped_storage"
+      }
+    }
+  },
+  "parent": "ohmworks:hydro_turbine"
+}

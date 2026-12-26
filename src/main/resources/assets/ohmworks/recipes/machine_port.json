@@ -1,0 +1,30 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "WHW",
+    "PCP",
+    "WEW"
+  ],
+  "key": {
+    "W": {
+      "item": "ohmworks:copper_cable"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateIron"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "E": {
+      "item": "ohmworks:circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:machine_port",
+    "count": 2
+  }
+}

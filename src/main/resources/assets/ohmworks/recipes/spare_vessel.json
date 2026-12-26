@@ -1,0 +1,22 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "ZPZ",
+    "P P",
+    "ZPZ"
+  ],
+  "key": {
+    "Z": {
+      "type": "forge:ore_dict",
+      "ore": "plateZirconium"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateStainlessSteel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:spare_vessel",
+    "count": 1
+  }
+}

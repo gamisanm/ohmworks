@@ -1,0 +1,25 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "SSS",
+    "GCG",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "stone"
+    },
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "gearBronze"
+    },
+    "C": {
+      "item": "ohmworks:bronze_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:millstone",
+    "count": 1
+  }
+}

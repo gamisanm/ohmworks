@@ -1,0 +1,23 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " S ",
+    "GCG"
+  ],
+  "key": {
+    "S": {
+      "item": "ohmworks:shaft"
+    },
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "gearBronze"
+    },
+    "C": {
+      "item": "ohmworks:bronze_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:shaft_output",
+    "count": 1
+  }
+}

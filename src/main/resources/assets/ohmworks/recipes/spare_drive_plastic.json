@@ -1,0 +1,19 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "GSG"
+  ],
+  "key": {
+    "G": {
+      "item": "ohmworks:plastic_gear"
+    },
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "stickSteel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:spare_drive_plastic",
+    "count": 1
+  }
+}

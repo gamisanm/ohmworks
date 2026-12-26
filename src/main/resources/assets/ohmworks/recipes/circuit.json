@@ -1,0 +1,28 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "RVR",
+    "WPW"
+  ],
+  "key": {
+    "R": {
+      "type": "forge:ore_dict",
+      "ore": "dustRedstone"
+    },
+    "V": {
+      "item": "ohmworks:vacuum_tube"
+    },
+    "W": {
+      "type": "forge:ore_dict",
+      "ore": "wireCopper"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateTin"
+    }
+  },
+  "result": {
+    "item": "ohmworks:circuit",
+    "count": 1
+  }
+}

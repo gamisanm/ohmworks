@@ -1,0 +1,104 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "heavy_water",
+      "in": [],
+      "out": [],
+      "ticks": 400,
+      "circuit": 4,
+      "fluids_in": [
+        "2000x water"
+      ],
+      "fluids_out": [
+        "20x ohmworks_heavy_water"
+      ]
+    },
+    {
+      "id": "oil_shale",
+      "in": [
+        "oreOilShale"
+      ],
+      "out": [
+        "minecraft:gravel"
+      ],
+      "ticks": 300,
+      "fluids_out": [
+        "500x ohmworks_crude_oil"
+      ]
+    },
+    {
+      "id": "transformer_oil",
+      "in": [],
+      "out": [
+        "dustSulfur"
+      ],
+      "ticks": 400,
+      "circuit": 1,
+      "fluids_in": [
+        "1000x ohmworks_crude_oil"
+      ],
+      "fluids_out": [
+        "500x ohmworks_transformer_oil"
+      ]
+    },
+    {
+      "id": "bitumen",
+      "in": [],
+      "out": [
+        "2x ohmworks:bitumen",
+        {
+          "item": "dustSulfur",
+          "chance": 0.5
+        }
+      ],
+      "ticks": 300,
+      "circuit": 2,
+      "fluids_in": [
+        "1000x ohmworks_crude_oil"
+      ]
+    },
+    {
+      "id": "plant_transformer_oil",
+      "in": [],
+      "out": [],
+      "ticks": 600,
+      "circuit": 3,
+      "fluids_in": [
+        "1000x ohmworks_plant_oil"
+      ],
+      "fluids_out": [
+        "250x ohmworks_transformer_oil"
+      ]
+    },
+    {
+      "id": "bitumen_tar",
+      "in": [],
+      "out": [
+        "4x ohmworks:bitumen",
+        {
+          "item": "dustSulfur",
+          "chance": 0.5
+        }
+      ],
+      "ticks": 300,
+      "circuit": 2,
+      "fluids_in": [
+        "1000x ohmworks_tar"
+      ]
+    },
+    {
+      "id": "transformer_oil_diesel",
+      "in": [],
+      "out": [],
+      "ticks": 300,
+      "circuit": 1,
+      "fluids_in": [
+        "1000x ohmworks_diesel"
+      ],
+      "fluids_out": [
+        "900x ohmworks_transformer_oil"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "BBB",
+    "TCT",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "ohmworks:battery"
+    },
+    "T": {
+      "item": "ohmworks:transistor_circuit"
+    },
+    "C": {
+      "item": "ohmworks:steel_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:battery_module",
+    "count": 1
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PGP",
+    "GSG",
+    "PGP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateBronze"
+    },
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "gearBronze"
+    },
+    "S": {
+      "item": "ohmworks:shaft"
+    }
+  },
+  "result": {
+    "item": "ohmworks:gearbox",
+    "count": 1
+  }
+}

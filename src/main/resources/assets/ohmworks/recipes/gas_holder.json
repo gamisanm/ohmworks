@@ -1,0 +1,25 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PIP",
+    "I I",
+    "PTP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateSteel"
+    },
+    "I": {
+      "type": "forge:ore_dict",
+      "ore": "plateIron"
+    },
+    "T": {
+      "item": "ohmworks:gas_pipe"
+    }
+  },
+  "result": {
+    "item": "ohmworks:gas_holder",
+    "count": 1
+  }
+}

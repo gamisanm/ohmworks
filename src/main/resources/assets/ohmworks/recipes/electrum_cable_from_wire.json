@@ -1,0 +1,21 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "SSS",
+    "WWW",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "W": {
+      "type": "forge:ore_dict",
+      "ore": "wireElectrum"
+    }
+  },
+  "result": {
+    "item": "ohmworks:electrum_cable",
+    "count": 6
+  }
+}

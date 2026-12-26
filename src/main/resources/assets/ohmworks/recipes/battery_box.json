@@ -1,0 +1,31 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "LWL",
+    "TCT",
+    "LEL"
+  ],
+  "key": {
+    "L": {
+      "type": "forge:ore_dict",
+      "ore": "plateLead"
+    },
+    "W": {
+      "item": "ohmworks:copper_cable"
+    },
+    "T": {
+      "type": "forge:ore_dict",
+      "ore": "plateTin"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "E": {
+      "item": "ohmworks:relay"
+    }
+  },
+  "result": {
+    "item": "ohmworks:battery_box",
+    "count": 1
+  }
+}

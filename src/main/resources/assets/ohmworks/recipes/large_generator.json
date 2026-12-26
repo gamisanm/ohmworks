@@ -1,0 +1,27 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PEP",
+    "LGL",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateSteel"
+    },
+    "E": {
+      "item": "ohmworks:advanced_circuit"
+    },
+    "L": {
+      "item": "ohmworks:coil"
+    },
+    "G": {
+      "item": "ohmworks:generator"
+    }
+  },
+  "result": {
+    "item": "ohmworks:large_generator",
+    "count": 1
+  }
+}

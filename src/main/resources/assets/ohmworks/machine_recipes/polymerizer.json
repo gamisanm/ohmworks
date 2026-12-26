@@ -1,0 +1,77 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "polyethylene",
+      "in": [],
+      "out": [
+        "12x ohmworks:polyethylene_pellets"
+      ],
+      "ticks": 200,
+      "fluids_in": [
+        "1000x ethylene",
+        "50x oxygen"
+      ]
+    },
+    {
+      "id": "pvc",
+      "in": [],
+      "out": [
+        "8x ohmworks:pvc_pellets"
+      ],
+      "ticks": 300,
+      "fluids_in": [
+        "1000x vinyl_chloride",
+        "1000x water"
+      ],
+      "fluids_out": [
+        "250x ohmworks_chemical_waste"
+      ]
+    },
+    {
+      "id": "epoxy_resin",
+      "in": [],
+      "out": [],
+      "ticks": 300,
+      "eut": 64,
+      "fluids_in": [
+        "500x ohmworks_phenol",
+        "500x ohmworks_epichlorohydrin"
+      ],
+      "fluids_out": [
+        "1000x ohmworks_epoxy_resin",
+        "250x ohmworks_chemical_waste"
+      ]
+    },
+    {
+      "id": "fluoroplastic",
+      "in": [],
+      "out": [
+        "4x ohmworks:fluoroplastic_pellets"
+      ],
+      "ticks": 400,
+      "eut": 120,
+      "tier": 2,
+      "fluids_in": [
+        "1000x tetrafluoroethylene",
+        "1000x water"
+      ]
+    },
+    {
+      "id": "polycarbonate",
+      "in": [],
+      "out": [
+        "4x ohmworks:polycarbonate_glass"
+      ],
+      "ticks": 300,
+      "eut": 64,
+      "fluids_in": [
+        "1000x ohmworks_phenol",
+        "250x ohmworks_chloroform"
+      ],
+      "fluids_out": [
+        "250x ohmworks_chemical_waste"
+      ]
+    }
+  ]
+}

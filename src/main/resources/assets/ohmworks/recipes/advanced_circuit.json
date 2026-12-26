@@ -1,0 +1,28 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "GSG",
+    "WCW",
+    "GSG"
+  ],
+  "key": {
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "dustGlowstone"
+    },
+    "S": {
+      "item": "ohmworks:silicon"
+    },
+    "W": {
+      "type": "forge:ore_dict",
+      "ore": "wireElectrum"
+    },
+    "C": {
+      "item": "ohmworks:circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:advanced_circuit",
+    "count": 1
+  }
+}

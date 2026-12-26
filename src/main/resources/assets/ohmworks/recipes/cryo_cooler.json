@@ -1,0 +1,27 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PFP",
+    "FCF",
+    "PRP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateAluminium"
+    },
+    "F": {
+      "item": "ohmworks:fluid_pipe"
+    },
+    "C": {
+      "item": "ohmworks:cryostat_casing"
+    },
+    "R": {
+      "item": "ohmworks:radiator"
+    }
+  },
+  "result": {
+    "item": "ohmworks:cryo_cooler",
+    "count": 1
+  }
+}

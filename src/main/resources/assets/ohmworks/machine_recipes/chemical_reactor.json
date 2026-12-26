@@ -1,0 +1,392 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "titanium_tetrachloride",
+      "in": [
+        "dustRutile",
+        "dustCoal"
+      ],
+      "out": [],
+      "ticks": 300,
+      "fluids_in": [
+        "1000x chlorine"
+      ],
+      "fluids_out": [
+        "1000x ohmworks_titanium_tetrachloride"
+      ]
+    },
+    {
+      "id": "sodium",
+      "in": [
+        "4x dustSalt",
+        "dustCoal"
+      ],
+      "out": [],
+      "ticks": 300,
+      "eut": 256,
+      "tier": 3,
+      "fluids_out": [
+        "500x ohmworks_liquid_sodium"
+      ]
+    },
+    {
+      "id": "photoresist",
+      "in": [],
+      "out": [],
+      "ticks": 200,
+      "fluids_in": [
+        "250x ohmworks_crude_oil",
+        "100x ohmworks_sulfuric_acid"
+      ],
+      "fluids_out": [
+        "250x ohmworks_photoresist"
+      ]
+    },
+    {
+      "id": "rare_earth",
+      "in": [
+        "2x dustMonazite"
+      ],
+      "out": [
+        "dustRareEarth"
+      ],
+      "ticks": 400,
+      "fluids_in": [
+        "500x ohmworks_sulfuric_acid"
+      ]
+    },
+    {
+      "id": "resonance_crystal",
+      "in": [
+        "4x gemQuartz",
+        "dustRareEarth"
+      ],
+      "out": [
+        "ohmworks:resonance_crystal"
+      ],
+      "ticks": 400,
+      "fluids_in": [
+        "250x ohmworks_liquid_nitrogen"
+      ]
+    },
+    {
+      "id": "obsidian",
+      "in": [],
+      "out": [
+        "minecraft:obsidian"
+      ],
+      "ticks": 100,
+      "fluids_in": [
+        "1000x lava",
+        "100x ohmworks_liquid_nitrogen"
+      ]
+    },
+    {
+      "id": "packed_ice",
+      "in": [],
+      "out": [
+        "minecraft:packed_ice"
+      ],
+      "ticks": 60,
+      "fluids_in": [
+        "1000x water",
+        "50x ohmworks_liquid_nitrogen"
+      ]
+    },
+    {
+      "id": "cryo_drive",
+      "in": [
+        "ohmworks:spare_drive"
+      ],
+      "out": [
+        "ohmworks:spare_drive_steel"
+      ],
+      "ticks": 300,
+      "fluids_in": [
+        "250x ohmworks_liquid_nitrogen"
+      ]
+    },
+    {
+      "id": "plastic_ethylene",
+      "in": [],
+      "out": [
+        "4x ohmworks:plastic_sheet"
+      ],
+      "ticks": 200,
+      "fluids_in": [
+        "500x ethylene"
+      ]
+    },
+    {
+      "id": "synthetic_rubber",
+      "in": [
+        "dustSulfur"
+      ],
+      "out": [
+        "4x ohmworks:rubber"
+      ],
+      "ticks": 200,
+      "fluids_in": [
+        "500x ethylene"
+      ]
+    },
+    {
+      "id": "synthetic_rubber_soot",
+      "in": [
+        "dustSulfur",
+        "ohmworks:soot"
+      ],
+      "out": [
+        "6x ohmworks:rubber"
+      ],
+      "ticks": 200,
+      "fluids_in": [
+        "500x ethylene"
+      ]
+    },
+    {
+      "id": "steam_reforming",
+      "in": [],
+      "out": [],
+      "ticks": 200,
+      "fluids_in": [
+        "500x refinery_gas",
+        "1000x water"
+      ],
+      "fluids_out": [
+        "1500x hydrogen"
+      ]
+    },
+    {
+      "id": "sulfuric_acid",
+      "in": [
+        "dustSulfur"
+      ],
+      "out": [],
+      "ticks": 200,
+      "fluids_in": [
+        "1000x water",
+        "1000x oxygen"
+      ],
+      "fluids_out": [
+        "1000x ohmworks_sulfuric_acid"
+      ]
+    },
+    {
+      "id": "ammonia",
+      "in": [],
+      "out": [],
+      "ticks": 200,
+      "eut": 48,
+      "fluids_in": [
+        "2000x hydrogen"
+      ],
+      "fluids_out": [
+        "1000x ammonia"
+      ]
+    },
+    {
+      "id": "fertilizer",
+      "in": [],
+      "out": [
+        "4x ohmworks:fertilizer"
+      ],
+      "ticks": 200,
+      "fluids_in": [
+        "500x ammonia",
+        "250x ohmworks_sulfuric_acid"
+      ]
+    },
+    {
+      "id": "hydrochloric_acid",
+      "in": [],
+      "out": [],
+      "ticks": 200,
+      "fluids_in": [
+        "1000x hydrogen",
+        "1000x chlorine"
+      ],
+      "fluids_out": [
+        "1000x ohmworks_hydrochloric_acid"
+      ]
+    },
+    {
+      "id": "alumina",
+      "in": [
+        "2x dustBauxite",
+        "ohmworks:caustic_soda"
+      ],
+      "out": [
+        "dustAlumina",
+        {
+          "item": "dustIron",
+          "chance": 0.3
+        }
+      ],
+      "ticks": 300,
+      "fluids_in": [
+        "1000x water"
+      ]
+    },
+    {
+      "id": "plastic",
+      "in": [],
+      "out": [
+        "2x ohmworks:plastic_sheet"
+      ],
+      "ticks": 300,
+      "fluids_in": [
+        "500x ohmworks_crude_oil",
+        "250x chlorine"
+      ]
+    },
+    {
+      "id": "vinyl_chloride",
+      "in": [],
+      "out": [],
+      "ticks": 200,
+      "fluids_in": [
+        "500x ethylene",
+        "1000x chlorine"
+      ],
+      "fluids_out": [
+        "500x vinyl_chloride",
+        "500x ohmworks_hydrochloric_acid"
+      ]
+    },
+    {
+      "id": "phenol",
+      "in": [],
+      "out": [],
+      "ticks": 200,
+      "fluids_in": [
+        "500x ohmworks_benzene",
+        "500x oxygen"
+      ],
+      "fluids_out": [
+        "500x ohmworks_phenol"
+      ]
+    },
+    {
+      "id": "epichlorohydrin",
+      "in": [
+        "ohmworks:caustic_soda"
+      ],
+      "out": [
+        "dustSalt"
+      ],
+      "ticks": 300,
+      "fluids_in": [
+        "500x refinery_gas",
+        "1000x chlorine"
+      ],
+      "fluids_out": [
+        "500x ohmworks_epichlorohydrin",
+        "250x ohmworks_chemical_waste"
+      ]
+    },
+    {
+      "id": "hydrofluoric_acid",
+      "in": [
+        "dustFluorite"
+      ],
+      "out": [
+        "dustGypsum"
+      ],
+      "ticks": 200,
+      "fluids_in": [
+        "1000x ohmworks_sulfuric_acid"
+      ],
+      "fluids_out": [
+        "1000x ohmworks_hydrofluoric_acid"
+      ]
+    },
+    {
+      "id": "chloroform",
+      "in": [],
+      "out": [],
+      "ticks": 200,
+      "fluids_in": [
+        "500x refinery_gas",
+        "1500x chlorine"
+      ],
+      "fluids_out": [
+        "500x ohmworks_chloroform",
+        "1000x ohmworks_hydrochloric_acid"
+      ]
+    },
+    {
+      "id": "tetrafluoroethylene",
+      "in": [],
+      "out": [],
+      "ticks": 300,
+      "eut": 120,
+      "tier": 2,
+      "fluids_in": [
+        "1000x ohmworks_hydrofluoric_acid",
+        "500x ohmworks_chloroform"
+      ],
+      "fluids_out": [
+        "500x tetrafluoroethylene",
+        "500x ohmworks_chemical_waste"
+      ]
+    },
+    {
+      "id": "neutralize_soda",
+      "in": [
+        "ohmworks:caustic_soda"
+      ],
+      "out": [
+        "dustSalt"
+      ],
+      "ticks": 200,
+      "fluids_in": [
+        "1000x ohmworks_chemical_waste"
+      ],
+      "fluids_out": [
+        "500x water"
+      ]
+    },
+    {
+      "id": "neutralize_ash",
+      "in": [
+        "2x ohmworks:ash"
+      ],
+      "out": [
+        "dustGypsum"
+      ],
+      "ticks": 200,
+      "fluids_in": [
+        "1000x ohmworks_chemical_waste"
+      ],
+      "fluids_out": [
+        "500x water"
+      ]
+    },
+    {
+      "id": "pure_silicon",
+      "in": [
+        "itemSilicon"
+      ],
+      "out": [
+        "ohmworks:pure_silicon"
+      ],
+      "ticks": 300,
+      "fluids_in": [
+        "250x ohmworks_hydrochloric_acid"
+      ]
+    },
+    {
+      "id": "doped_wafer",
+      "in": [
+        "ohmworks:silicon_wafer",
+        "dustRedstone"
+      ],
+      "out": [
+        "ohmworks:doped_wafer"
+      ],
+      "ticks": 200
+    }
+  ]
+}

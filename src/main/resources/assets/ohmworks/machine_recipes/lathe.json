@@ -1,0 +1,157 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "rod_copper",
+      "in": [
+        "ingotCopper"
+      ],
+      "out": [
+        "stickCopper",
+        {
+          "item": "dustSmallCopper",
+          "chance": 0.5
+        }
+      ],
+      "ticks": 160
+    },
+    {
+      "id": "rod_iron",
+      "in": [
+        "ingotIron"
+      ],
+      "out": [
+        "stickIron",
+        {
+          "item": "dustSmallIron",
+          "chance": 0.5
+        }
+      ],
+      "ticks": 160
+    },
+    {
+      "id": "rod_bronze",
+      "in": [
+        "ingotBronze"
+      ],
+      "out": [
+        "stickBronze",
+        {
+          "item": "dustSmallBronze",
+          "chance": 0.5
+        }
+      ],
+      "ticks": 160
+    },
+    {
+      "id": "rod_wrought_iron",
+      "in": [
+        "ingotWroughtIron"
+      ],
+      "out": [
+        "stickWroughtIron",
+        {
+          "item": "dustSmallWroughtIron",
+          "chance": 0.5
+        }
+      ],
+      "ticks": 160
+    },
+    {
+      "id": "rod_steel",
+      "in": [
+        "ingotSteel"
+      ],
+      "out": [
+        "stickSteel",
+        {
+          "item": "dustSmallSteel",
+          "chance": 0.5
+        }
+      ],
+      "ticks": 160
+    },
+    {
+      "id": "rod_tungsten",
+      "in": [
+        "ingotTungsten"
+      ],
+      "out": [
+        "stickTungsten",
+        {
+          "item": "dustSmallTungsten",
+          "chance": 0.5
+        }
+      ],
+      "ticks": 160
+    },
+    {
+      "id": "rod_aluminium",
+      "in": [
+        "ingotAluminium"
+      ],
+      "out": [
+        "stickAluminium",
+        {
+          "item": "dustSmallAluminium",
+          "chance": 0.5
+        }
+      ],
+      "ticks": 160
+    },
+    {
+      "id": "rod_titanium",
+      "in": [
+        "ingotTitanium"
+      ],
+      "out": [
+        "stickTitanium",
+        {
+          "item": "dustSmallTitanium",
+          "chance": 0.5
+        }
+      ],
+      "ticks": 160
+    },
+    {
+      "id": "rod_zirconium",
+      "in": [
+        "ingotZirconium"
+      ],
+      "out": [
+        "stickZirconium"
+      ],
+      "ticks": 160
+    },
+    {
+      "id": "rod_stainless_steel",
+      "in": [
+        "ingotStainlessSteel"
+      ],
+      "out": [
+        "stickStainlessSteel"
+      ],
+      "ticks": 160
+    },
+    {
+      "id": "sticks",
+      "in": [
+        "plankWood"
+      ],
+      "out": [
+        "4x minecraft:stick"
+      ],
+      "ticks": 40
+    },
+    {
+      "id": "screw_steel",
+      "in": [
+        "boltSteel"
+      ],
+      "out": [
+        "screwSteel"
+      ],
+      "ticks": 80
+    }
+  ]
+}

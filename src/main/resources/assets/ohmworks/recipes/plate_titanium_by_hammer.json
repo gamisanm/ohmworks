@@ -1,0 +1,21 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "ohmworks:forge_hammer",
+      "data": 32767
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "ingotTitanium"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "ingotTitanium"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:plate_titanium",
+    "count": 1
+  }
+}

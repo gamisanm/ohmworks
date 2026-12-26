@@ -1,0 +1,20 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "F F",
+    "F F",
+    "FCF"
+  ],
+  "key": {
+    "F": {
+      "item": "ohmworks:firebrick"
+    },
+    "C": {
+      "item": "minecraft:cauldron"
+    }
+  },
+  "result": {
+    "item": "ohmworks:crucible",
+    "count": 1
+  }
+}

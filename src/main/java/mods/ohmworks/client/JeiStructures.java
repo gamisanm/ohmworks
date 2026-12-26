@@ -1,0 +1,278 @@
+package mods.ohmworks.client;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+import mezz.jei.api.IGuiHelper;
+import mezz.jei.api.gui.IDrawable;
+import mezz.jei.api.gui.IGuiItemStackGroup;
+import mezz.jei.api.gui.IRecipeLayout;
+import mezz.jei.api.ingredients.IIngredients;
+import mezz.jei.api.ingredients.VanillaTypes;
+import mezz.jei.api.recipe.IRecipeCategory;
+import mezz.jei.api.recipe.IRecipeWrapper;
+import mods.ohmworks.ModContent;
+import mods.ohmworks.Tags;
+import mods.ohmworks.tile.Pattern;
+import net.minecraft.block.Block;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Gui;
+import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.client.renderer.RenderHelper;
+import net.minecraft.client.resources.I18n;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.text.TextFormatting;
+
+/** A JEI page per multiblock: its layers seen from above, the blocks it takes and the hatches it can have. */
+final class JeiStructures {
+
+    static final String UID = Tags.MOD_ID + ".structure";
+    private static final int WIDTH = 160, HEIGHT = 118;
+    private static final int CELL = 10, LAYER_GAP = 8, TOP = 11, SLOTS_Y = 98;
+
+    private JeiStructures() {
+    }
+
+    static List<Wrapper> all() {
+        return Arrays.asList(
+                new Wrapper(ModContent.BLAST_FURNACE, Pattern.blastFurnace()),
+                new Wrapper(ModContent.INDUSTRIAL_CRUSHER, Pattern.industrialCrusher()),
+                new Wrapper(ModContent.INDUSTRIAL_FURNACE, Pattern.industrialFurnace()),
+                new Wrapper(ModContent.LARGE_GENERATOR, Pattern.largeGenerator()),
+                new Wrapper(ModContent.STEAM_ENGINE, Pattern.steamEngine()),
+                new Wrapper(ModContent.CRUCIBLE, Pattern.crucible()),
+                new Wrapper(ModContent.INDUCTION_FURNACE, Pattern.inductionFurnace()),
+                new Wrapper(ModContent.DISTRIBUTION_BOARD, Pattern.distributionBoard()),
+                new Wrapper(ModContent.SUBSTATION, Pattern.substation()),
+                new Wrapper(ModContent.HIGH_PRESSURE_BOILER, Pattern.highPressureBoiler()),
+                new Wrapper(ModContent.STEAM_TURBINE, Pattern.steamTurbine()),
+                new Wrapper(ModContent.HYDRO_TURBINE, Pattern.hydroTurbine()),
+                new Wrapper(ModContent.NUCLEAR_REACTOR, Pattern.reactor()),
+                new Wrapper(ModContent.HEAT_EXCHANGER, Pattern.heatExchanger()),
+                new Wrapper(ModContent.COOLING_TOWER, Pattern.coolingTower()),
+                new Wrapper(ModContent.PUMPED_STORAGE, Pattern.pumpedStorage()),
+                new Wrapper(ModContent.PHOTOLITHOGRAPH, Pattern.cleanroom()),
+                new Wrapper(ModContent.CRYOGENIC_PLANT, Pattern.cryogenicPlant()),
+                new Wrapper(ModContent.GREENHOUSE, Pattern.greenhouse()),
+                new Wrapper(ModContent.BATTERY_ARRAY, Pattern.batteryArray()),
+                new Wrapper(ModContent.SUPERCONDUCTING_STORE, Pattern.superconductingStore()),
+                new Wrapper(ModContent.DISPATCHER, Pattern.dispatcher()),
+                new Wrapper(ModContent.RESONANCE_TOWER, Pattern.resonanceTower()),
+                new Wrapper(ModContent.OIL_DERRICK, Pattern.derrick()),
+                new Wrapper(ModContent.DISTILLATION_COLUMN, Pattern.distillationColumn()),
+                new Wrapper(ModContent.ORE_DRILL, Pattern.oreDrill()));
+    }
+
+    static List<ItemStack> hatches() {
+        List<ItemStack> stacks = new ArrayList<>();
+        stacks.add(new ItemStack(ModContent.MACHINE_PORT));
+        for (Block hatch : ModContent.HATCHES) {
+            stacks.add(new ItemStack(hatch));
+        }
+        return stacks;
+    }
+
+    static final class Category implements IRecipeCategory<Wrapper> {
+
+        private final IDrawable background;
+        private final IDrawable icon;
+        private final IDrawable slot;
+
+        Category(IGuiHelper helper) {
+            background = helper.createBlankDrawable(WIDTH, HEIGHT);
+            icon = helper.createDrawableIngredient(new ItemStack(ModContent.MACHINE_PORT));
+            slot = helper.getSlotDrawable();
+        }
+
+        @Override
+        public String getUid() {
+            return UID;
+        }
+
+        @Override
+        public String getTitle() {
+            return I18n.format("jei.ohmworks.structure");
+        }
+
+        @Override
+        public String getModName() {
+            return Tags.MOD_NAME;
+        }
+
+        @Override
+        public IDrawable getBackground() {
+            return background;
+        }
+
+        @Override
+        public IDrawable getIcon() {
+            return icon;
+        }
+
+        @Override
+        public void setRecipe(IRecipeLayout layout, Wrapper wrapper, IIngredients ingredients) {
+            IGuiItemStackGroup stacks = layout.getItemStacks();
+            List<List<ItemStack>> inputs = ingredients.getInputs(VanillaTypes.ITEM);
+            for (int i = 0; i < inputs.size(); i++) {
+                stacks.init(i, true, i * 20, SLOTS_Y);
+                stacks.setBackground(i, slot);
+            }
+            stacks.set(ingredients);
+            stacks.addTooltipCallback((index, input, stack, tooltip) -> {
+                if (index == inputs.size() - 1) {
+                    tooltip.add(TextFormatting.GRAY + I18n.format("jei.ohmworks.hatches"));
+                }
+            });
+        }
+    }
+
+    static final class Wrapper implements IRecipeWrapper {
+
+        private final Block controller;
+        private final Pattern pattern;
+
+        Wrapper(Block controller, Pattern pattern) {
+            this.controller = controller;
+            this.pattern = pattern;
+        }
+
+        @Override
+        public void getIngredients(IIngredients ingredients) {
+            List<List<ItemStack>> inputs = new ArrayList<>();
+            inputs.add(Collections.singletonList(new ItemStack(controller)));
+            int casings = pattern.count(Pattern.CASING) + pattern.count(Pattern.CASING_ONLY);
+            inputs.add(Collections.singletonList(new ItemStack(pattern.casing, casings)));
+            int chimneys = pattern.count(Pattern.CHIMNEY);
+            if (chimneys > 0) {
+                inputs.add(Collections.singletonList(new ItemStack(ModContent.CHIMNEY, chimneys)));
+            }
+            for (java.util.Map.Entry<Character, net.minecraft.block.Block> extra : pattern.extras.entrySet()) {
+                inputs.add(Collections.singletonList(new ItemStack(extra.getValue(), pattern.count(extra.getKey()))));
+            }
+            inputs.add(hatches());
+            ingredients.setInputLists(VanillaTypes.ITEM, inputs);
+            ingredients.setOutput(VanillaTypes.ITEM, new ItemStack(controller));
+        }
+
+        private int layerX(int layer) {
+            return layer * (columns() * CELL + LAYER_GAP);
+        }
+
+        private int columns() {
+            int columns = 0;
+            for (int l = 0; l < pattern.height(); l++) {
+                for (String row : pattern.layer(l)) {
+                    columns = Math.max(columns, row.length());
+                }
+            }
+            return columns;
+        }
+
+        private int rows() {
+            int rows = 0;
+            for (int l = 0; l < pattern.height(); l++) {
+                rows = Math.max(rows, pattern.layer(l).length);
+            }
+            return rows;
+        }
+
+        /** The grid cell under the mouse: layer, row, column; the front row is drawn at the bottom. */
+        private int[] cellAt(int mouseX, int mouseY) {
+            for (int l = 0; l < pattern.height(); l++) {
+                String[] rows = pattern.layer(l);
+                int x = mouseX - layerX(l), y = mouseY - TOP;
+                if (x < 0 || y < 0 || x >= columns() * CELL || y >= rows() * CELL) {
+                    continue;
+                }
+                int row = rows() - 1 - y / CELL, column = x / CELL;
+                if (row < rows.length && column < rows[row].length()) {
+                    return new int[] {l, row, column};
+                }
+            }
+            return null;
+        }
+
+        private ItemStack stackFor(char kind) {
+            switch (kind) {
+                case Pattern.CONTROLLER:
+                    return new ItemStack(controller);
+                case Pattern.CASING:
+                case Pattern.CASING_ONLY:
+                    return new ItemStack(pattern.casing);
+                case Pattern.CHIMNEY:
+                    return new ItemStack(ModContent.CHIMNEY);
+                default:
+                    net.minecraft.block.Block extra = pattern.extras.get(kind);
+                    return extra == null ? ItemStack.EMPTY : new ItemStack(extra);
+            }
+        }
+
+        @Override
+        public void drawInfo(Minecraft minecraft, int width, int height, int mouseX, int mouseY) {
+            int rows = rows();
+            for (int l = 0; l < pattern.height(); l++) {
+                String[] layer = pattern.layer(l);
+                int left = layerX(l);
+                minecraft.fontRenderer.drawString(I18n.format("jei.ohmworks.layer", l + 1), left, 0, 0x404040);
+                for (int r = 0; r < layer.length; r++) {
+                    for (int c = 0; c < layer[r].length(); c++) {
+                        int x = left + c * CELL, y = TOP + (rows - 1 - r) * CELL;
+                        char kind = layer[r].charAt(c);
+                        Gui.drawRect(x, y, x + CELL, y + CELL, 0xFF8B8B8B);
+                        Gui.drawRect(x, y, x + CELL - 1, y + CELL - 1, kind == Pattern.AIR ? 0xFF555555 : 0xFFC6C6C6);
+                        ItemStack stack = stackFor(kind);
+                        if (!stack.isEmpty()) {
+                            GlStateManager.pushMatrix();
+                            GlStateManager.translate(x + 1, y + 1, 0);
+                            GlStateManager.scale(0.5, 0.5, 1);
+                            RenderHelper.enableGUIStandardItemLighting();
+                            minecraft.getRenderItem().renderItemIntoGUI(stack, 0, 0);
+                            RenderHelper.disableStandardItemLighting();
+                            GlStateManager.popMatrix();
+                        }
+                    }
+                }
+            }
+            int below = TOP + rows * CELL + 2;
+            minecraft.fontRenderer.drawString("\u25B2 " + I18n.format("jei.ohmworks.front"), 0, below, 0x606060);
+            List<String> notes = minecraft.fontRenderer.listFormattedStringToWidth(
+                    I18n.format("message.ohmworks.hologram_hint"), WIDTH);
+            int y = below + 11;
+            if (controller != ModContent.LARGE_GENERATOR) {
+                minecraft.fontRenderer.drawString(I18n.format("jei.ohmworks.class_note"), 0, y, 0x606060);
+                y += 10;
+            }
+            for (String line : notes) {
+                if (y + 8 <= SLOTS_Y - 1) {
+                    minecraft.fontRenderer.drawString(line, 0, y, 0x808080);
+                    y += 9;
+                }
+            }
+            GlStateManager.color(1F, 1F, 1F, 1F);
+        }
+
+        @Override
+        public List<String> getTooltipStrings(int mouseX, int mouseY) {
+            int[] cell = cellAt(mouseX, mouseY);
+            if (cell == null) {
+                return Collections.emptyList();
+            }
+            char kind = pattern.layer(cell[0])[cell[1]].charAt(cell[2]);
+            if (kind == Pattern.AIR) {
+                return Collections.singletonList(I18n.format("jei.ohmworks.air_cell"));
+            }
+            ItemStack stack = stackFor(kind);
+            if (stack.isEmpty()) {
+                return Collections.emptyList();
+            }
+            List<String> lines = new ArrayList<>();
+            lines.add(stack.getDisplayName());
+            if (kind == Pattern.CASING) {
+                lines.add(TextFormatting.GRAY + I18n.format("jei.ohmworks.hatches"));
+            }
+            return lines;
+        }
+    }
+}

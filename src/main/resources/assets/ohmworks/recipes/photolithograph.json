@@ -1,0 +1,35 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "LGL",
+    "MCM",
+    "PTP"
+  ],
+  "key": {
+    "L": {
+      "type": "forge:ore_dict",
+      "ore": "dustGlowstone"
+    },
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "blockGlass"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "C": {
+      "item": "ohmworks:cleanroom_panel"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateStainlessSteel"
+    },
+    "T": {
+      "item": "ohmworks:transistor_circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:photolithograph",
+    "count": 1
+  }
+}

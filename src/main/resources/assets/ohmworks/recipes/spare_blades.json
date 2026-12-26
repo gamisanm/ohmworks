@@ -1,0 +1,22 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " P ",
+    "PRP",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateTitanium"
+    },
+    "R": {
+      "type": "forge:ore_dict",
+      "ore": "stickTitanium"
+    }
+  },
+  "result": {
+    "item": "ohmworks:spare_blades",
+    "count": 2
+  }
+}

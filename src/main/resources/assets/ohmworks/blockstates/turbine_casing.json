@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "formed=false": {
+      "model": "ohmworks:turbine_casing"
+    },
+    "formed=true": {
+      "model": "ohmworks:turbine_casing"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "top": "ohmworks:blocks/fitter_bench_top",
+    "bottom": "blocks/planks_oak",
+    "side": "ohmworks:blocks/fitter_bench_side"
+  }
+}

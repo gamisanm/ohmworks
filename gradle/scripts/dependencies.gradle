@@ -1,0 +1,143 @@
+apply from: 'gradle/scripts/helpers.gradle'
+
+repositories {
+    // Other repositories described by default:
+    // CleanroomMC: https://maven.cleanroommc.com
+    exclusiveContent {
+        forRepository {
+            maven {
+                name 'CleanroomMC CurseMaven'
+                url 'https://curse.cleanroommc.com'
+            }
+        }
+        filter {
+            includeGroup 'curse.maven'
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name 'Modrinth'
+                url 'https://api.modrinth.com/maven'
+            }
+        }
+        filter {
+            includeGroup 'maven.modrinth'
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name 'BlameJared'
+                url 'https://maven.blamejared.com'
+            }
+        }
+        filter {
+            includeGroup 'CraftTweaker2'
+        }
+    }
+    mavenLocal() // Must be last for caching to work
+}
+
+configurations {
+    compatFull { transitive = false }
+    shade
+    implementation.extendsFrom shade
+}
+
+def compatCompileJar = tasks.register('compatCompileJar', Jar) {
+    from({ configurations.compatFull.files.collect { zipTree(it) } }) {
+        exclude 'META-INF/**'
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    archiveFileName = 'compat-compile.jar'
+    destinationDirectory = layout.buildDirectory.dir('compat')
+}
+
+dependencies {
+    // Include StripLatestForgeRequirements by default for the dev env, saves everyone a hassle
+    runtimeOnly 'com.cleanroommc:strip-latest-forge-requirements:1.0'
+    // Include OSXNarratorBlocker by default for the dev env, for M1+ Macs
+    runtimeOnly 'com.cleanroommc:osxnarratorblocker:1.0'
+
+    // JEI integration (Had Enough Items keeps the JEI API). Optional for players.
+    compileOnly rfg.deobf('curse.maven:had-enough-items-557549:4543375')
+    runtimeOnly rfg.deobf('curse.maven:had-enough-items-557549:4543375')
+
+    // CraftTweaker: scripts can change machine recipes (mods.ohmworks.Machines). Optional for players.
+    // Compiled against its API only: with the main jar on the compile classpath, reobfJar loses the Minecraft class
+    // hierarchy and leaves inherited fields unmapped (player.world and the like), which crashes the release.
+    compileOnly('CraftTweaker2:CraftTweaker2-API:4.1.20.718') { transitive = false }
+    compileOnly('CraftTweaker2:ZenScript:4.1.20.718') { transitive = false }
+    runtimeOnly rfg.deobf('CraftTweaker2:CraftTweaker2-MC1120-Main:1.12-4.1.20.718')
+
+    // 1.19: Applied Energistics 2, Mekanism (pipes, fluids, gases) and Hwyla. Optional for players; compiled against,
+    // and loaded in the dev client only with -Pcompat=true, so the ordinary self-test runs without them.
+    // Mekanism and AE2 carry access transformers (FMLAT). On the compile classpath RFG applies them
+    // to Minecraft and reobfJar then leaves inherited calls unmapped, so the release jar crashes.
+    // Compile against their classes repacked without META-INF (no manifest, no AT).
+    compatFull rfg.deobf('curse.maven:applied-energistics-2-223794:2747063')
+    compatFull rfg.deobf('curse.maven:mekanism-268560:2835175')
+    compileOnly files(compatCompileJar)
+    compileOnly rfg.deobf('curse.maven:hwyla-253449:2568751')
+    if (project.findProperty('compat') == 'true') {
+        runtimeOnly rfg.deobf('curse.maven:applied-energistics-2-223794:2747063')
+        runtimeOnly rfg.deobf('curse.maven:mekanism-268560:2835175')
+        runtimeOnly rfg.deobf('curse.maven:hwyla-253449:2568751')
+    }
+
+    // Example - Dependency descriptor:
+    // 'com.google.code.gson:gson:2.8.6' << group: com.google.code.gson, name:gson, version:2.8.6
+    // 'group:name:version:classifier' where classifier is optional
+
+    // Example - Deobfuscating dependencies:
+    // rfg.deobf('curse.maven:had-enough-items-557549:4543375')
+    // By wrapping a dependency descriptor in rfg.deobf() method call, the dependency is queued for deobfuscation
+    // When deobfuscating, RFG respects the mapping_channel + mapping_version stated in gradle.properties
+
+    // Example - Shading dependencies:
+    // Using the shadow plugin, by using the "shade" configuration, the dependency will be shaded into your output jar
+    // shade 'mezz:jei:4.31.2' << will shade HadEnoughItems 4.31.2 directly into your jar
+    // For more configuration options: see the bottom of this file and: https://gradleup.com/shadow/configuration/
+
+    // Example - CurseMaven dependencies:
+    // 'curse.maven:had-enough-items-557549:4543375' << had-enough-items = project slug, 557549 = project id, 4543375 = file id
+    // Full documentation: https://cursemaven.com/
+
+    // Example - Modrinth dependencies:
+    // 'maven.modrinth:jei:4.16.1.1000' << jei = project name, 4.16.1.1000 = file version
+    // Full documentation: https://docs.modrinth.com/docs/tutorials/maven/
+
+    // Common dependency types (configuration):
+    // implementation = dependency available at both compile time and runtime
+    // runtimeOnly = runtime dependency
+    // compileOnly = compile time dependency
+    // annotationProcessor = annotation processing dependencies
+    // shade = includes dependency in output
+
+    // Transitive dependencies:
+    // (Dependencies that your dependency depends on)
+    // If you wish to exclude transitive dependencies in the described dependencies
+    // Use a closure as such:
+    // implementation ('com.google.code.gson:gson:2.8.6') {
+    //     transitive = false
+    // }
+}
+
+// Need reobfJar to use uber jars, so dependencies that are shaded in are present
+// Only redirect reobfJar through shadowJar when there's actually something to shade
+if (!configurations.shade.dependencies.empty) {
+    tasks.named('reobfJar').configure {
+        inputJar.set(tasks.named('shadowJar').flatMap({ it.archiveFile }))
+    }
+}
+
+// By default, it will use a "uberdev" suffix, and only pack shade configuration dependencies
+// Uberdev: dev jar w/ dependencies, NOT a reobfuscated artifact!
+// The end result (reobfJar) will have a non-suffixed name, as unlike normal shading envs, reobfJar is the end task
+tasks.shadowJar {
+    // Shadow wires shadowJar into the assemble task, so it runs even when nothing is shaded
+    enabled = !project.configurations.shade.dependencies.empty
+    archiveClassifier = 'uberdev'
+    configurations = [ project.configurations.shade ]
+}

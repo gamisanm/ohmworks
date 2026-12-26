@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "ohmworks:items/fluid_cell",
+    "layer1": "ohmworks:items/fluid_cell_window"
+  }
+}

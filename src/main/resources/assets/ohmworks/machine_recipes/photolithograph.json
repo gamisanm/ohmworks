@@ -1,0 +1,36 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "chip_die",
+      "in": [
+        "ohmworks:doped_wafer"
+      ],
+      "out": [
+        "4x ohmworks:chip_die"
+      ],
+      "ticks": 400,
+      "eut": 1024,
+      "tier": 4,
+      "fluids_in": [
+        "100x ohmworks_photoresist"
+      ]
+    },
+    {
+      "id": "resonant_circuit",
+      "in": [
+        "ohmworks:microcircuit",
+        "ohmworks:resonance_crystal"
+      ],
+      "out": [
+        "ohmworks:resonant_circuit"
+      ],
+      "ticks": 600,
+      "eut": 4096,
+      "tier": 5,
+      "fluids_in": [
+        "250x ohmworks_liquid_nitrogen"
+      ]
+    }
+  ]
+}

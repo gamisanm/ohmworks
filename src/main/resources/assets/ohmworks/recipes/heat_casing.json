@@ -1,0 +1,21 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "BPB",
+    "P P",
+    "BPB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:brick_block"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateInvar"
+    }
+  },
+  "result": {
+    "item": "ohmworks:heat_casing",
+    "count": 4
+  }
+}

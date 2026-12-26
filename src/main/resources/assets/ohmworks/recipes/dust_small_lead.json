@@ -1,0 +1,13 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:ore_dict",
+      "ore": "dustLead"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:dust_small_lead",
+    "count": 4
+  }
+}

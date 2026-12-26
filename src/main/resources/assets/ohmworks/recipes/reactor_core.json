@@ -1,0 +1,25 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "ZPZ",
+    "PMP",
+    "ZPZ"
+  ],
+  "key": {
+    "Z": {
+      "type": "forge:ore_dict",
+      "ore": "plateZirconium"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateStainlessSteel"
+    },
+    "M": {
+      "item": "ohmworks:microcircuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:reactor_core",
+    "count": 1
+  }
+}

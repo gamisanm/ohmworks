@@ -1,0 +1,21 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PPP",
+    "PXP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateSteel"
+    },
+    "X": {
+      "item": "ohmworks:plastic_board"
+    }
+  },
+  "result": {
+    "item": "ohmworks:injection_mold_board",
+    "count": 1
+  }
+}

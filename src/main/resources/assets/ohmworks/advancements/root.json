@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:handbook"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.root.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.root.desc"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "ohmworks:textures/blocks/ctm/machine_casing_15.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

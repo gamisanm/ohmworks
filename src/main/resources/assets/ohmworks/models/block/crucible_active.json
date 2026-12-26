@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "ohmworks:blocks/firebrick_casing",
+    "down": "ohmworks:blocks/firebrick_casing",
+    "up": "ohmworks:blocks/firebrick_casing",
+    "north": "ohmworks:blocks/crucible_front_active",
+    "south": "ohmworks:blocks/firebrick_casing",
+    "east": "ohmworks:blocks/firebrick_casing",
+    "west": "ohmworks:blocks/firebrick_casing"
+  }
+}

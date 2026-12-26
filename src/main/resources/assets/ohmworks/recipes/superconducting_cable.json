@@ -1,0 +1,25 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "SPS",
+    "WWW",
+    "SPS"
+  ],
+  "key": {
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "plateStainlessSteel"
+    },
+    "P": {
+      "item": "ohmworks:plastic_sheet"
+    },
+    "W": {
+      "type": "forge:ore_dict",
+      "ore": "wireSuperconductor"
+    }
+  },
+  "result": {
+    "item": "ohmworks:superconducting_cable",
+    "count": 6
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "active=false,facing=north": {
+      "model": "ohmworks:hydro_turbine"
+    },
+    "active=false,facing=east": {
+      "model": "ohmworks:hydro_turbine",
+      "y": 90
+    },
+    "active=false,facing=south": {
+      "model": "ohmworks:hydro_turbine",
+      "y": 180
+    },
+    "active=false,facing=west": {
+      "model": "ohmworks:hydro_turbine",
+      "y": 270
+    },
+    "active=true,facing=north": {
+      "model": "ohmworks:hydro_turbine_active"
+    },
+    "active=true,facing=east": {
+      "model": "ohmworks:hydro_turbine_active",
+      "y": 90
+    },
+    "active=true,facing=south": {
+      "model": "ohmworks:hydro_turbine_active",
+      "y": 180
+    },
+    "active=true,facing=west": {
+      "model": "ohmworks:hydro_turbine_active",
+      "y": 270
+    }
+  }
+}

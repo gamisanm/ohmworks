@@ -1,0 +1,27 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PWP",
+    "TKT",
+    "PWP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateSteel"
+    },
+    "W": {
+      "item": "ohmworks:electrum_cable"
+    },
+    "T": {
+      "item": "ohmworks:small_transformer"
+    },
+    "K": {
+      "item": "ohmworks:transformer_core"
+    }
+  },
+  "result": {
+    "item": "ohmworks:medium_transformer",
+    "count": 1
+  }
+}

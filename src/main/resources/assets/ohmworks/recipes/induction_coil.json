@@ -1,0 +1,24 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "LPL",
+    "PSP",
+    "LPL"
+  ],
+  "key": {
+    "L": {
+      "item": "ohmworks:coil"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateCopper"
+    },
+    "S": {
+      "item": "ohmworks:steel_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:induction_coil",
+    "count": 2
+  }
+}

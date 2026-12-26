@@ -1,0 +1,31 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PGP",
+    "TCT",
+    "PHP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateSteel"
+    },
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "blockGlass"
+    },
+    "T": {
+      "item": "ohmworks:fluid_pipe"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "H": {
+      "item": "ohmworks:heating_coil"
+    }
+  },
+  "result": {
+    "item": "ohmworks:polymerizer",
+    "count": 1
+  }
+}

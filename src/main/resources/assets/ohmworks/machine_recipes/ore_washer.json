@@ -1,0 +1,175 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "crushed_copper",
+      "in": [
+        "crushedCopper"
+      ],
+      "out": [
+        "crushedPurifiedCopper",
+        {
+          "item": "crushedPurifiedCopper",
+          "chance": 0.15
+        }
+      ],
+      "ticks": 200,
+      "fluids_in": [
+        "500x water"
+      ]
+    },
+    {
+      "id": "crushed_tin",
+      "in": [
+        "crushedTin"
+      ],
+      "out": [
+        "crushedPurifiedTin",
+        {
+          "item": "crushedPurifiedTin",
+          "chance": 0.15
+        }
+      ],
+      "ticks": 200,
+      "fluids_in": [
+        "500x water"
+      ]
+    },
+    {
+      "id": "crushed_lead",
+      "in": [
+        "crushedLead"
+      ],
+      "out": [
+        "crushedPurifiedLead",
+        {
+          "item": "crushedPurifiedLead",
+          "chance": 0.15
+        }
+      ],
+      "ticks": 200,
+      "fluids_in": [
+        "500x water"
+      ]
+    },
+    {
+      "id": "crushed_silver",
+      "in": [
+        "crushedSilver"
+      ],
+      "out": [
+        "crushedPurifiedSilver",
+        {
+          "item": "crushedPurifiedSilver",
+          "chance": 0.15
+        }
+      ],
+      "ticks": 200,
+      "fluids_in": [
+        "500x water"
+      ]
+    },
+    {
+      "id": "crushed_nickel",
+      "in": [
+        "crushedNickel"
+      ],
+      "out": [
+        "crushedPurifiedNickel",
+        {
+          "item": "crushedPurifiedNickel",
+          "chance": 0.15
+        }
+      ],
+      "ticks": 200,
+      "fluids_in": [
+        "500x water"
+      ]
+    },
+    {
+      "id": "crushed_iron",
+      "in": [
+        "crushedIron"
+      ],
+      "out": [
+        "crushedPurifiedIron",
+        {
+          "item": "crushedPurifiedIron",
+          "chance": 0.15
+        }
+      ],
+      "ticks": 200,
+      "fluids_in": [
+        "500x water"
+      ]
+    },
+    {
+      "id": "crushed_gold",
+      "in": [
+        "crushedGold"
+      ],
+      "out": [
+        "crushedPurifiedGold",
+        {
+          "item": "crushedPurifiedGold",
+          "chance": 0.15
+        }
+      ],
+      "ticks": 200,
+      "fluids_in": [
+        "500x water"
+      ]
+    },
+    {
+      "id": "crushed_tungsten",
+      "in": [
+        "crushedTungsten"
+      ],
+      "out": [
+        "crushedPurifiedTungsten",
+        {
+          "item": "crushedPurifiedTungsten",
+          "chance": 0.15
+        }
+      ],
+      "ticks": 200,
+      "fluids_in": [
+        "500x water"
+      ]
+    },
+    {
+      "id": "crushed_uranium",
+      "in": [
+        "crushedUranium"
+      ],
+      "out": [
+        "crushedPurifiedUranium",
+        {
+          "item": "crushedPurifiedUranium",
+          "chance": 0.15
+        }
+      ],
+      "ticks": 200,
+      "fluids_in": [
+        "500x water"
+      ]
+    },
+    {
+      "id": "gravel",
+      "in": [
+        "gravel"
+      ],
+      "out": [
+        "minecraft:flint",
+        {
+          "item": "minecraft:clay_ball",
+          "chance": 0.25
+        }
+      ],
+      "ticks": 100,
+      "fluids_in": [
+        "500x water"
+      ]
+    }
+  ]
+}

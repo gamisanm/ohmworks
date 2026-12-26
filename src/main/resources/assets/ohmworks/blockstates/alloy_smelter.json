@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "active=false,facing=north": {
+      "model": "ohmworks:alloy_smelter"
+    },
+    "active=false,facing=east": {
+      "model": "ohmworks:alloy_smelter",
+      "y": 90
+    },
+    "active=false,facing=south": {
+      "model": "ohmworks:alloy_smelter",
+      "y": 180
+    },
+    "active=false,facing=west": {
+      "model": "ohmworks:alloy_smelter",
+      "y": 270
+    },
+    "active=true,facing=north": {
+      "model": "ohmworks:alloy_smelter_active"
+    },
+    "active=true,facing=east": {
+      "model": "ohmworks:alloy_smelter_active",
+      "y": 90
+    },
+    "active=true,facing=south": {
+      "model": "ohmworks:alloy_smelter_active",
+      "y": 180
+    },
+    "active=true,facing=west": {
+      "model": "ohmworks:alloy_smelter_active",
+      "y": 270
+    }
+  }
+}

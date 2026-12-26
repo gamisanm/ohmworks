@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "ohmworks:blocks/machine_casing",
+    "down": "ohmworks:blocks/machine_casing",
+    "up": "ohmworks:blocks/repair_manipulator_top",
+    "north": "ohmworks:blocks/repair_manipulator_front",
+    "south": "ohmworks:blocks/repair_manipulator_back",
+    "east": "ohmworks:blocks/repair_manipulator_side",
+    "west": "ohmworks:blocks/repair_manipulator_side"
+  }
+}

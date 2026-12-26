@@ -1,0 +1,25 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "ohmworks:asphalt"
+    },
+    {
+      "item": "ohmworks:asphalt"
+    },
+    {
+      "item": "ohmworks:asphalt"
+    },
+    {
+      "item": "ohmworks:asphalt"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "dyeWhite"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:marked_asphalt",
+    "count": 4
+  }
+}

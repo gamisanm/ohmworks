@@ -1,0 +1,21 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PPP",
+    "WWW",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "ohmworks:plastic_sheet"
+    },
+    "W": {
+      "type": "forge:ore_dict",
+      "ore": "wireAluminium"
+    }
+  },
+  "result": {
+    "item": "ohmworks:insulated_aluminium_cable",
+    "count": 6
+  }
+}

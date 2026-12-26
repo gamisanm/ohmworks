@@ -1,0 +1,39 @@
+# eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+
+# idea
+out
+*.ipr
+*.iws
+*.iml
+.idea
+
+# gradle
+build
+.gradle
+
+# kate
+*.kate-swp
+
+# other
+eclipse
+run
+
+# texture generator
+tools/.venv
+__pycache__
+
+# secrets (PixelLab key)
+.env
+*.env
+
+# publishing materials (large videos and drafts; uploaded to CurseForge/YouTube separately)
+publish/
+
+# raw PixelLab candidates (the chosen art is in tools/pixellab/art)
+tools/pixellab/candidates/

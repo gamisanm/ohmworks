@@ -1,0 +1,26 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "KWK",
+    "CTC",
+    "KWK"
+  ],
+  "key": {
+    "K": {
+      "item": "ohmworks:concrete"
+    },
+    "W": {
+      "item": "ohmworks:water_turbine"
+    },
+    "C": {
+      "item": "ohmworks:transistor_circuit"
+    },
+    "T": {
+      "item": "ohmworks:hydro_turbine"
+    }
+  },
+  "result": {
+    "item": "ohmworks:river_dam",
+    "count": 1
+  }
+}

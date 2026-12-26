@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:fuel_cell"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.hydrogen.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.hydrogen.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "ohmworks:fuel_cell"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "ohmworks:generator"
+}

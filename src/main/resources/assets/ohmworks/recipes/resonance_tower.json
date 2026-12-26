@@ -1,0 +1,29 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "CEC",
+    "FMF",
+    "CDC"
+  ],
+  "key": {
+    "C": {
+      "item": "ohmworks:resonant_circuit"
+    },
+    "E": {
+      "item": "ohmworks:energy_input_v"
+    },
+    "F": {
+      "item": "ohmworks:tower_frame"
+    },
+    "M": {
+      "item": "ohmworks:microcircuit"
+    },
+    "D": {
+      "item": "ohmworks:dispatch_screen"
+    }
+  },
+  "result": {
+    "item": "ohmworks:resonance_tower",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:ore_dict",
+      "ore": "blockWroughtIron"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:ingot_wrought_iron",
+    "count": 9
+  }
+}

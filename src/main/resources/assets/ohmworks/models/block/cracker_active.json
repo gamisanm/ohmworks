@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "ohmworks:blocks/machine_casing",
+    "down": "ohmworks:blocks/machine_casing",
+    "up": "ohmworks:blocks/cracker_top",
+    "north": "ohmworks:blocks/cracker_front_active",
+    "south": "ohmworks:blocks/cracker_back",
+    "east": "ohmworks:blocks/cracker_side",
+    "west": "ohmworks:blocks/cracker_side"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:ore_dict",
+      "ore": "wireCopper"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "wireCopper"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "plateIron"
+    },
+    {
+      "item": "minecraft:brick"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:spare_heater",
+    "count": 1
+  }
+}

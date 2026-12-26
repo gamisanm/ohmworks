@@ -1,0 +1,32 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PRP",
+    "GCG",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateBronze"
+    },
+    "R": {
+      "item": "minecraft:piston"
+    },
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "gearBronze"
+    },
+    "C": {
+      "item": "ohmworks:bronze_casing"
+    },
+    "B": {
+      "item": "minecraft:anvil",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "ohmworks:crank_press",
+    "count": 1
+  }
+}

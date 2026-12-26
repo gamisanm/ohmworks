@@ -1,0 +1,34 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "LML",
+    "PCP",
+    "GEG"
+  ],
+  "key": {
+    "L": {
+      "item": "ohmworks:lattice_mast"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateSteel"
+    },
+    "C": {
+      "item": "ohmworks:steel_casing"
+    },
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "gearSteel"
+    },
+    "E": {
+      "item": "ohmworks:advanced_circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:oil_derrick",
+    "count": 1
+  }
+}

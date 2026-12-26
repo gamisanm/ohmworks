@@ -1,0 +1,29 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "BTB",
+    "KCK",
+    "BEB"
+  ],
+  "key": {
+    "B": {
+      "item": "ohmworks:battery_module"
+    },
+    "T": {
+      "item": "ohmworks:microcircuit"
+    },
+    "K": {
+      "item": "ohmworks:transformer_core"
+    },
+    "C": {
+      "item": "ohmworks:steel_casing"
+    },
+    "E": {
+      "item": "ohmworks:insulated_aluminium_cable"
+    }
+  },
+  "result": {
+    "item": "ohmworks:battery_array",
+    "count": 1
+  }
+}

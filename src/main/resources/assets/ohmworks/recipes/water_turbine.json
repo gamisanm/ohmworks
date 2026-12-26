@@ -1,0 +1,24 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PBP",
+    "BLB",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateStainlessSteel"
+    },
+    "B": {
+      "item": "ohmworks:spare_blades"
+    },
+    "L": {
+      "item": "ohmworks:coil"
+    }
+  },
+  "result": {
+    "item": "ohmworks:water_turbine",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "end": "ohmworks:blocks/chimney_top",
+    "side": "ohmworks:blocks/chimney_side"
+  }
+}

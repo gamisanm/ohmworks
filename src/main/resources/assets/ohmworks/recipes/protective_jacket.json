@@ -1,0 +1,21 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "R R",
+    "PRP",
+    "RRR"
+  ],
+  "key": {
+    "R": {
+      "type": "forge:ore_dict",
+      "ore": "itemRubber"
+    },
+    "P": {
+      "item": "ohmworks:pvc_pellets"
+    }
+  },
+  "result": {
+    "item": "ohmworks:protective_jacket",
+    "count": 1
+  }
+}

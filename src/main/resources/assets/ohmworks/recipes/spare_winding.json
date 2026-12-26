@@ -1,0 +1,29 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:ore_dict",
+      "ore": "wireCopper"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "wireCopper"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "wireCopper"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "plateIron"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "dustRedstone"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:spare_winding",
+    "count": 1
+  }
+}

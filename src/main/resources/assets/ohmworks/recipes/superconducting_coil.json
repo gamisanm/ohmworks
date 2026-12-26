@@ -1,0 +1,21 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "WWW",
+    "WCW",
+    "WWW"
+  ],
+  "key": {
+    "W": {
+      "type": "forge:ore_dict",
+      "ore": "wireSuperconductor"
+    },
+    "C": {
+      "item": "ohmworks:cryostat_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:superconducting_coil",
+    "count": 1
+  }
+}

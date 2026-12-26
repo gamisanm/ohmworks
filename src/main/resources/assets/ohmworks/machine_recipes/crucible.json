@@ -1,0 +1,38 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "steel_from_wrought",
+      "in": [
+        "2x ingotWroughtIron",
+        "dustCoal"
+      ],
+      "out": [
+        "2x ingotSteel"
+      ],
+      "ticks": 1200
+    },
+    {
+      "id": "steel_from_iron",
+      "in": [
+        "3x ingotIron",
+        "dustCoal"
+      ],
+      "out": [
+        "ingotSteel"
+      ],
+      "ticks": 2400
+    },
+    {
+      "id": "bronze",
+      "in": [
+        "3x ingotCopper",
+        "ingotTin"
+      ],
+      "out": [
+        "4x ingotBronze"
+      ],
+      "ticks": 600
+    }
+  ]
+}

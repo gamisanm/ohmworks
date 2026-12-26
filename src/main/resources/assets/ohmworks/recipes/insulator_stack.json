@@ -1,0 +1,21 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "P",
+    "S",
+    "P"
+  ],
+  "key": {
+    "P": {
+      "item": "ohmworks:porcelain_insulator"
+    },
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "plateStainlessSteel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:insulator_stack",
+    "count": 2
+  }
+}

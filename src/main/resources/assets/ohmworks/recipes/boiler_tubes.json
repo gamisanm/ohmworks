@@ -1,0 +1,24 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PFP",
+    "FHF",
+    "PFP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateStainlessSteel"
+    },
+    "F": {
+      "item": "ohmworks:fluid_pipe"
+    },
+    "H": {
+      "item": "ohmworks:heat_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:boiler_tubes",
+    "count": 2
+  }
+}

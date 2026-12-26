@@ -1,0 +1,22 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "W W",
+    "LCL"
+  ],
+  "key": {
+    "W": {
+      "item": "ohmworks:gold_cable"
+    },
+    "L": {
+      "item": "ohmworks:coil"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:energy_input_ii",
+    "count": 1
+  }
+}

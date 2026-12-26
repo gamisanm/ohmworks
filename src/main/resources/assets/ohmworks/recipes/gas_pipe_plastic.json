@@ -1,0 +1,25 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "TTT",
+    "SRS",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "ohmworks:plastic_tube"
+    },
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "slimeball"
+    },
+    "R": {
+      "type": "forge:ore_dict",
+      "ore": "dustRedstone"
+    }
+  },
+  "result": {
+    "item": "ohmworks:gas_pipe",
+    "count": 12
+  }
+}

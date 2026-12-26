@@ -1,0 +1,23 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "gemQuartz"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "dustFeldspar"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:porcelain_blend",
+    "count": 2
+  }
+}

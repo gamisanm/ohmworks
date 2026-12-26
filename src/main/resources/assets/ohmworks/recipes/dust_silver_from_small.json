@@ -1,0 +1,17 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "dustSmallSilver"
+    }
+  },
+  "result": {
+    "item": "ohmworks:dust_silver",
+    "count": 1
+  }
+}

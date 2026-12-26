@@ -1,0 +1,28 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PWP",
+    "SLS",
+    "PWP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateWroughtIron"
+    },
+    "W": {
+      "type": "forge:ore_dict",
+      "ore": "wireCopper"
+    },
+    "S": {
+      "item": "ohmworks:shaft"
+    },
+    "L": {
+      "item": "ohmworks:coil"
+    }
+  },
+  "result": {
+    "item": "ohmworks:dynamo",
+    "count": 1
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "ohmworks:copper_cable"
+    },
+    {
+      "item": "ohmworks:copper_cable"
+    },
+    {
+      "item": "ohmworks:copper_cable"
+    },
+    {
+      "item": "ohmworks:copper_cable"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "itemRubber"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:insulated_copper_cable",
+    "count": 4
+  }
+}

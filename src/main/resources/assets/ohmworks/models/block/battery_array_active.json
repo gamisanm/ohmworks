@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "ohmworks:blocks/steel_casing",
+    "down": "ohmworks:blocks/steel_casing",
+    "up": "ohmworks:blocks/steel_casing",
+    "north": "ohmworks:blocks/battery_array_front_active",
+    "south": "ohmworks:blocks/steel_casing",
+    "east": "ohmworks:blocks/steel_casing",
+    "west": "ohmworks:blocks/steel_casing"
+  }
+}

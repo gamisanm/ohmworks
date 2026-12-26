@@ -1,0 +1,21 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " B ",
+    "BRB",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "item": "ohmworks:spare_blades"
+    },
+    "R": {
+      "type": "forge:ore_dict",
+      "ore": "stickStainlessSteel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:turbine_rotor",
+    "count": 1
+  }
+}

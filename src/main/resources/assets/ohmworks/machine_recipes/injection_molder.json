@@ -1,0 +1,50 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "gear",
+      "in": [
+        "2x ohmworks:polyethylene_pellets"
+      ],
+      "out": [
+        "ohmworks:plastic_gear"
+      ],
+      "ticks": 120,
+      "circuit": 31
+    },
+    {
+      "id": "board",
+      "in": [
+        "ohmworks:pvc_pellets",
+        "2x foilCopper"
+      ],
+      "out": [
+        "3x ohmworks:plastic_board"
+      ],
+      "ticks": 160,
+      "circuit": 32
+    },
+    {
+      "id": "panel",
+      "in": [
+        "2x ohmworks:polyethylene_pellets"
+      ],
+      "out": [
+        "8x ohmworks:plastic_panel_white"
+      ],
+      "ticks": 120,
+      "circuit": 33
+    },
+    {
+      "id": "grate",
+      "in": [
+        "2x ohmworks:pvc_pellets"
+      ],
+      "out": [
+        "6x ohmworks:plastic_grating"
+      ],
+      "ticks": 120,
+      "circuit": 34
+    }
+  ]
+}

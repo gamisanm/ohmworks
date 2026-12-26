@@ -1,0 +1,52 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "water",
+      "in": [],
+      "out": [],
+      "ticks": 400,
+      "eut": 30,
+      "fluids_in": [
+        "1000x water"
+      ],
+      "fluids_out": [
+        "1000x hydrogen",
+        "500x oxygen"
+      ]
+    },
+    {
+      "id": "sugar",
+      "in": [
+        "4x minecraft:sugar"
+      ],
+      "out": [
+        "dustCoal"
+      ],
+      "ticks": 200,
+      "eut": 30,
+      "fluids_out": [
+        "500x hydrogen",
+        "250x oxygen"
+      ]
+    },
+    {
+      "id": "brine",
+      "in": [
+        "2x dustSalt"
+      ],
+      "out": [
+        "ohmworks:caustic_soda"
+      ],
+      "ticks": 400,
+      "eut": 30,
+      "fluids_in": [
+        "1000x water"
+      ],
+      "fluids_out": [
+        "500x chlorine",
+        "500x hydrogen"
+      ]
+    }
+  ]
+}

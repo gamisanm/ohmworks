@@ -1,0 +1,21 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "ohmworks:forge_hammer",
+      "data": 32767
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "ingotNichrome"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "ingotNichrome"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:plate_nichrome",
+    "count": 1
+  }
+}

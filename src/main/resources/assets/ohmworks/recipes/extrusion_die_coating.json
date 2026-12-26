@@ -1,0 +1,25 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "IPI",
+    "PXP",
+    "IPI"
+  ],
+  "key": {
+    "I": {
+      "type": "forge:ore_dict",
+      "ore": "ingotSteel"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateSteel"
+    },
+    "X": {
+      "item": "ohmworks:insulated_copper_cable"
+    }
+  },
+  "result": {
+    "item": "ohmworks:extrusion_die_coating",
+    "count": 1
+  }
+}

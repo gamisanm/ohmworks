@@ -1,0 +1,225 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "plate_copper",
+      "in": [
+        "ingotCopper"
+      ],
+      "out": [
+        "plateCopper"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "plate_tin",
+      "in": [
+        "ingotTin"
+      ],
+      "out": [
+        "plateTin"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "plate_lead",
+      "in": [
+        "ingotLead"
+      ],
+      "out": [
+        "plateLead"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "plate_iron",
+      "in": [
+        "ingotIron"
+      ],
+      "out": [
+        "plateIron"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "plate_gold",
+      "in": [
+        "ingotGold"
+      ],
+      "out": [
+        "plateGold"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "plate_bronze",
+      "in": [
+        "ingotBronze"
+      ],
+      "out": [
+        "plateBronze"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "plate_wrought_iron",
+      "in": [
+        "ingotWroughtIron"
+      ],
+      "out": [
+        "plateWroughtIron"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "plate_steel",
+      "in": [
+        "ingotSteel"
+      ],
+      "out": [
+        "plateSteel"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "plate_tungsten",
+      "in": [
+        "ingotTungsten"
+      ],
+      "out": [
+        "plateTungsten"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "plate_chrome",
+      "in": [
+        "ingotChrome"
+      ],
+      "out": [
+        "plateChrome"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "plate_nichrome",
+      "in": [
+        "ingotNichrome"
+      ],
+      "out": [
+        "plateNichrome"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "plate_aluminium",
+      "in": [
+        "ingotAluminium"
+      ],
+      "out": [
+        "plateAluminium"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "plate_electrolytic_copper",
+      "in": [
+        "ingotElectrolyticCopper"
+      ],
+      "out": [
+        "plateElectrolyticCopper"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "plate_silicon_steel",
+      "in": [
+        "ingotSiliconSteel"
+      ],
+      "out": [
+        "plateSiliconSteel"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "plate_titanium",
+      "in": [
+        "ingotTitanium"
+      ],
+      "out": [
+        "plateTitanium"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "plate_zirconium",
+      "in": [
+        "ingotZirconium"
+      ],
+      "out": [
+        "plateZirconium"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "plate_stainless_steel",
+      "in": [
+        "ingotStainlessSteel"
+      ],
+      "out": [
+        "plateStainlessSteel"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "plate_superconductor",
+      "in": [
+        "ingotSuperconductor"
+      ],
+      "out": [
+        "plateSuperconductor"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "plate_invar",
+      "in": [
+        "ingotInvar"
+      ],
+      "out": [
+        "plateInvar"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "plate_electrum",
+      "in": [
+        "ingotElectrum"
+      ],
+      "out": [
+        "plateElectrum"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "fuel_pellet",
+      "in": [
+        "2x dustUranium"
+      ],
+      "out": [
+        "ohmworks:fuel_pellet"
+      ],
+      "ticks": 200
+    },
+    {
+      "id": "plastic_sheet_polyethylene",
+      "in": [
+        "ohmworks:polyethylene_pellets"
+      ],
+      "out": [
+        "ohmworks:plastic_sheet"
+      ],
+      "ticks": 100
+    }
+  ]
+}

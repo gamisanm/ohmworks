@@ -1,0 +1,165 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "tungsten_from_dust",
+      "in": [
+        "dustTungsten"
+      ],
+      "out": [
+        "ingotTungsten"
+      ],
+      "ticks": 400,
+      "eut": 120,
+      "tier": 2
+    },
+    {
+      "id": "tungsten_from_crushed",
+      "in": [
+        "crushedTungsten"
+      ],
+      "out": [
+        "ingotTungsten"
+      ],
+      "ticks": 300,
+      "eut": 120,
+      "tier": 2
+    },
+    {
+      "id": "tungsten_from_purified",
+      "in": [
+        "crushedPurifiedTungsten"
+      ],
+      "out": [
+        "ingotTungsten"
+      ],
+      "ticks": 300,
+      "eut": 120,
+      "tier": 2
+    },
+    {
+      "id": "chrome",
+      "in": [
+        "dustChrome"
+      ],
+      "out": [
+        "ingotChrome"
+      ],
+      "ticks": 300,
+      "eut": 96,
+      "tier": 2
+    },
+    {
+      "id": "nichrome_from_dust",
+      "in": [
+        "5x dustNichrome"
+      ],
+      "out": [
+        "5x ingotNichrome"
+      ],
+      "ticks": 300,
+      "eut": 96,
+      "tier": 2
+    },
+    {
+      "id": "nichrome",
+      "in": [
+        "4x ingotNickel",
+        "ingotChrome"
+      ],
+      "out": [
+        "5x ingotNichrome"
+      ],
+      "ticks": 400,
+      "eut": 96,
+      "tier": 2
+    },
+    {
+      "id": "steel",
+      "in": [
+        "ingotIron",
+        "dustCoal"
+      ],
+      "out": [
+        "ingotSteel"
+      ],
+      "ticks": 100,
+      "eut": 64,
+      "tier": 2
+    },
+    {
+      "id": "silicon",
+      "in": [
+        "2x sand",
+        "dustCoal"
+      ],
+      "out": [
+        "3x ohmworks:silicon"
+      ],
+      "ticks": 160,
+      "eut": 32,
+      "tier": 2
+    },
+    {
+      "id": "titanium_from_dust",
+      "in": [
+        "dustTitanium"
+      ],
+      "out": [
+        "ingotTitanium"
+      ],
+      "ticks": 300,
+      "eut": 120,
+      "tier": 2
+    },
+    {
+      "id": "stainless_steel_from_dust",
+      "in": [
+        "dustStainlessSteel"
+      ],
+      "out": [
+        "ingotStainlessSteel"
+      ],
+      "ticks": 300,
+      "eut": 120,
+      "tier": 2
+    },
+    {
+      "id": "uranium_from_dust",
+      "in": [
+        "dustUranium"
+      ],
+      "out": [
+        "ingotUranium"
+      ],
+      "ticks": 300,
+      "eut": 120,
+      "tier": 2
+    },
+    {
+      "id": "superconductor_from_dust",
+      "in": [
+        "dustSuperconductor"
+      ],
+      "out": [
+        "ingotSuperconductor"
+      ],
+      "ticks": 400,
+      "eut": 512,
+      "tier": 4
+    },
+    {
+      "id": "silicon_steel",
+      "in": [
+        "3x ingotSteel",
+        "itemSilicon"
+      ],
+      "out": [
+        "3x ingotSiliconSteel"
+      ],
+      "ticks": 300,
+      "eut": 96,
+      "tier": 2
+    }
+  ]
+}

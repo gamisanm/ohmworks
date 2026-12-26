@@ -1,0 +1,23 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "KCK",
+    "CRC",
+    "KCK"
+  ],
+  "key": {
+    "K": {
+      "item": "ohmworks:resonance_crystal"
+    },
+    "C": {
+      "item": "ohmworks:resonant_circuit"
+    },
+    "R": {
+      "item": "ohmworks:resonance_coil"
+    }
+  },
+  "result": {
+    "item": "ohmworks:resonator",
+    "count": 1
+  }
+}

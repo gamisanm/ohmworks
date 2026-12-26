@@ -1,0 +1,24 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "ohmworks:copper_cable"
+    },
+    {
+      "item": "ohmworks:copper_cable"
+    },
+    {
+      "item": "ohmworks:copper_cable"
+    },
+    {
+      "item": "ohmworks:copper_cable"
+    },
+    {
+      "item": "ohmworks:bitumen"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:insulated_copper_cable",
+    "count": 4
+  }
+}

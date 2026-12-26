@@ -1,0 +1,62 @@
+{
+  "_comment": "Written by tools/gen_assets.py. Change recipes in config/ohmworks/recipes instead.",
+  "recipes": [
+    {
+      "id": "steam_cracking",
+      "in": [],
+      "out": [],
+      "ticks": 200,
+      "fluids_in": [
+        "1000x ohmworks_naphtha",
+        "1000x steam"
+      ],
+      "fluids_out": [
+        "600x ethylene",
+        "300x refinery_gas"
+      ]
+    },
+    {
+      "id": "hydrocracking",
+      "in": [],
+      "out": [],
+      "ticks": 300,
+      "fluids_in": [
+        "1000x ohmworks_fuel_oil",
+        "500x hydrogen"
+      ],
+      "fluids_out": [
+        "600x ohmworks_diesel",
+        "300x ohmworks_naphtha"
+      ]
+    },
+    {
+      "id": "tar_cracking",
+      "in": [],
+      "out": [],
+      "ticks": 400,
+      "eut": 64,
+      "fluids_in": [
+        "1000x ohmworks_tar",
+        "1000x hydrogen"
+      ],
+      "fluids_out": [
+        "500x ohmworks_fuel_oil",
+        "300x ohmworks_diesel"
+      ]
+    },
+    {
+      "id": "reforming",
+      "in": [],
+      "out": [],
+      "ticks": 300,
+      "eut": 64,
+      "fluids_in": [
+        "1000x ohmworks_naphtha"
+      ],
+      "fluids_out": [
+        "400x ohmworks_benzene",
+        "400x hydrogen"
+      ]
+    }
+  ]
+}
