@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ohmworks:forge_hammer"
+    },
+    {
+      "tag": "forge:ingots/electrolytic_copper"
+    },
+    {
+      "tag": "forge:ingots/electrolytic_copper"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:plate_electrolytic_copper",
+    "count": 1
+  }
+}

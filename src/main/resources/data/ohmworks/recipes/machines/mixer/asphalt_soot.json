@@ -1,0 +1,24 @@
+{
+  "type": "ohmworks:mixer",
+  "ingredients": [
+    {
+      "item": "ohmworks:bitumen",
+      "count": 1
+    },
+    {
+      "item": "ohmworks:soot",
+      "count": 1
+    },
+    {
+      "tag": "forge:gravel",
+      "count": 6
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:asphalt",
+      "count": 12
+    }
+  ],
+  "time": 200
+}

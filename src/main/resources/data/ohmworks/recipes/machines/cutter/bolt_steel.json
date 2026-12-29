@@ -1,0 +1,16 @@
+{
+  "type": "ohmworks:cutter",
+  "ingredients": [
+    {
+      "tag": "forge:rods/steel",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:bolt_steel",
+      "count": 4
+    }
+  ],
+  "time": 120
+}

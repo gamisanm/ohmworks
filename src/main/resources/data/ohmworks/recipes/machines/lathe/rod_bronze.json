@@ -1,0 +1,21 @@
+{
+  "type": "ohmworks:lathe",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/bronze",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:rod_bronze",
+      "count": 1
+    },
+    {
+      "item": "ohmworks:dust_small_bronze",
+      "count": 1,
+      "chance": 0.5
+    }
+  ],
+  "time": 160
+}

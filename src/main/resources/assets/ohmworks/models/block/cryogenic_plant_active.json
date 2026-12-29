@@ -1,0 +1,13 @@
+{
+  "parent": "ohmworks:block/machine_glow",
+  "textures": {
+    "particle": "ohmworks:block/cryostat_casing",
+    "down": "ohmworks:block/cryostat_casing",
+    "up": "ohmworks:block/cryostat_casing",
+    "north": "ohmworks:block/cryogenic_plant_front_active",
+    "south": "ohmworks:block/cryostat_casing",
+    "east": "ohmworks:block/cryostat_casing",
+    "west": "ohmworks:block/cryostat_casing",
+    "glow": "ohmworks:block/cryogenic_plant_front_glow"
+  }
+}

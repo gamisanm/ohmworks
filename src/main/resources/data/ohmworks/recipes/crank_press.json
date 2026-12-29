@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PRP",
+    "GCG",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/bronze"
+    },
+    "R": {
+      "item": "minecraft:piston"
+    },
+    "G": {
+      "tag": "forge:gears/bronze"
+    },
+    "C": {
+      "item": "ohmworks:bronze_casing"
+    },
+    "B": {
+      "item": "minecraft:anvil"
+    }
+  },
+  "result": {
+    "item": "ohmworks:crank_press",
+    "count": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " W ",
+    "SLS",
+    "PPP"
+  ],
+  "key": {
+    "W": {
+      "tag": "forge:wires/copper"
+    },
+    "S": {
+      "tag": "forge:rods/iron"
+    },
+    "L": {
+      "item": "ohmworks:coil"
+    },
+    "P": {
+      "tag": "forge:plates/iron"
+    }
+  },
+  "result": {
+    "item": "ohmworks:relay",
+    "count": 1
+  }
+}

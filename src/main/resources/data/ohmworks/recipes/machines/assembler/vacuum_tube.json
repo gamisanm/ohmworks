@@ -1,0 +1,25 @@
+{
+  "type": "ohmworks:assembler",
+  "ingredients": [
+    {
+      "item": "ohmworks:glass_bulb",
+      "count": 1
+    },
+    {
+      "tag": "forge:wires/tungsten",
+      "count": 1
+    },
+    {
+      "tag": "forge:wires/nickel",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:unsealed_tube",
+      "count": 1
+    }
+  ],
+  "time": 200,
+  "energy": 128
+}

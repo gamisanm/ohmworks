@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " W ",
+    "RIR",
+    " W "
+  ],
+  "key": {
+    "W": {
+      "item": "ohmworks:copper_cable"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    },
+    "I": {
+      "tag": "forge:rods/iron"
+    }
+  },
+  "result": {
+    "item": "ohmworks:motor",
+    "count": 1
+  }
+}

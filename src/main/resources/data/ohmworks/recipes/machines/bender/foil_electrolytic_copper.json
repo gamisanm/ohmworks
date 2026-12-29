@@ -1,0 +1,16 @@
+{
+  "type": "ohmworks:bender",
+  "ingredients": [
+    {
+      "tag": "forge:plates/electrolytic_copper",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:foil_electrolytic_copper",
+      "count": 2
+    }
+  ],
+  "time": 100
+}

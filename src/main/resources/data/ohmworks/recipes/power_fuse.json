@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C",
+    "W",
+    "C"
+  ],
+  "key": {
+    "C": {
+      "item": "ohmworks:porcelain_insulator"
+    },
+    "W": {
+      "tag": "forge:wires/electrum"
+    }
+  },
+  "result": {
+    "item": "ohmworks:power_fuse",
+    "count": 2
+  }
+}

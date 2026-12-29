@@ -1,0 +1,18 @@
+{
+  "type": "ohmworks:electrolytic_bath",
+  "results": [
+    {
+      "item": "ohmworks:dust_titanium",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:titanium_tetrachloride",
+      "amount": 1000
+    }
+  ],
+  "time": 200,
+  "energy": 1024,
+  "tier": 3
+}

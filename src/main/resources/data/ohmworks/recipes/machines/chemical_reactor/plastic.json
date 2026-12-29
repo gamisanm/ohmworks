@@ -1,0 +1,20 @@
+{
+  "type": "ohmworks:chemical_reactor",
+  "results": [
+    {
+      "item": "ohmworks:plastic_sheet",
+      "count": 2
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:crude_oil",
+      "amount": 500
+    },
+    {
+      "fluid": "ohmworks:chlorine",
+      "amount": 250
+    }
+  ],
+  "time": 300
+}

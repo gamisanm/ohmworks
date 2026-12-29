@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SCS",
+    "KXK",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "item": "ohmworks:superconducting_coil"
+    },
+    "C": {
+      "item": "ohmworks:resonant_circuit"
+    },
+    "K": {
+      "item": "ohmworks:resonance_crystal"
+    },
+    "X": {
+      "item": "ohmworks:cryostat_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:resonance_coil",
+    "count": 1
+  }
+}

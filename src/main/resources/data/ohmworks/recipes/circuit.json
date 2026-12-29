@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RVR",
+    "WPW"
+  ],
+  "key": {
+    "R": {
+      "tag": "forge:dusts/redstone"
+    },
+    "V": {
+      "item": "ohmworks:vacuum_tube"
+    },
+    "W": {
+      "tag": "forge:wires/copper"
+    },
+    "P": {
+      "tag": "forge:plates/tin"
+    }
+  },
+  "result": {
+    "item": "ohmworks:circuit",
+    "count": 1
+  }
+}

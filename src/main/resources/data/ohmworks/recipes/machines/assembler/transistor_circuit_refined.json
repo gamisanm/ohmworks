@@ -1,0 +1,30 @@
+{
+  "type": "ohmworks:assembler",
+  "ingredients": [
+    {
+      "item": "ohmworks:plastic_board",
+      "count": 1
+    },
+    {
+      "item": "ohmworks:transistor",
+      "count": 4
+    },
+    {
+      "tag": "forge:wires/electrolytic_copper",
+      "count": 2
+    },
+    {
+      "tag": "forge:dusts/redstone",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:transistor_circuit",
+      "count": 2
+    }
+  ],
+  "time": 300,
+  "energy": 192,
+  "tier": 2
+}

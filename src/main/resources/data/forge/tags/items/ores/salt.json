@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "ohmworks:deepslate_salt_ore",
+    "ohmworks:salt_ore"
+  ]
+}

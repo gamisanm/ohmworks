@@ -1,0 +1,22 @@
+{
+  "type": "ohmworks:hydroponics",
+  "ingredients": [
+    {
+      "item": "minecraft:potato",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:potato",
+      "count": 2
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "time": 600
+}

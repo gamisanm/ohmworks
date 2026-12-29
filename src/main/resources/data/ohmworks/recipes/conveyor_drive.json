@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PGP",
+    "MCM",
+    "PRP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/iron"
+    },
+    "G": {
+      "tag": "forge:gears/bronze"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "R": {
+      "item": "ohmworks:relay"
+    }
+  },
+  "result": {
+    "item": "ohmworks:conveyor_drive",
+    "count": 1
+  }
+}

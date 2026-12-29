@@ -1,0 +1,23 @@
+{
+  "type": "ohmworks:refinery",
+  "results": [
+    {
+      "item": "ohmworks:dust_sulfur",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:crude_oil",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:transformer_oil",
+      "amount": 500
+    }
+  ],
+  "time": 400,
+  "circuit": 1
+}

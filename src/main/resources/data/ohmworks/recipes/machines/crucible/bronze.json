@@ -1,0 +1,20 @@
+{
+  "type": "ohmworks:crucible",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/copper",
+      "count": 3
+    },
+    {
+      "tag": "forge:ingots/tin",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:ingot_bronze",
+      "count": 4
+    }
+  ],
+  "time": 600
+}

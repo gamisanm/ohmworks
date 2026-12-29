@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:crusher"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.crusher.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.crusher.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ohmworks:crusher"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "ohmworks:generator"
+}

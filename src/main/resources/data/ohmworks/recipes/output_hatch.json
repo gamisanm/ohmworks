@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PCP",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bucket"
+    },
+    "P": {
+      "tag": "forge:plates/tin"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:output_hatch",
+    "count": 1
+  }
+}

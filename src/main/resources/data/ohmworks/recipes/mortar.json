@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  S",
+    "F F",
+    " F "
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:rods/wooden"
+    },
+    "F": {
+      "tag": "forge:stone"
+    }
+  },
+  "result": {
+    "item": "ohmworks:mortar",
+    "count": 1
+  }
+}

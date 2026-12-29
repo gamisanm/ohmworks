@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "forge:storage_blocks/chrome"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:ingot_chrome",
+    "count": 9
+  }
+}

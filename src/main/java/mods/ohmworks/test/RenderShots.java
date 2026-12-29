@@ -1,0 +1,164 @@
+package mods.ohmworks.test;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.stream.Stream;
+
+import mods.ohmworks.ModContent;
+import mods.ohmworks.Ohmworks;
+import mods.ohmworks.block.BlockMachine;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.LevelSettings;
+import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+/**
+ * Dev only, never shipped: when {@code run/shot.txt} exists, the dev client makes a flat creative world, builds a
+ * row of machines, takes screenshots into {@code run/screenshots} and quits. For checking renderers by eye.
+ */
+@Mod.EventBusSubscriber(modid = Ohmworks.MOD_ID, value = Dist.CLIENT)
+public final class RenderShots {
+
+    private static final String WORLD = "ohm_shot";
+    private static boolean started;
+    private static int ticks = -1;
+
+    private RenderShots() {
+    }
+
+    private static boolean wanted() {
+        return Files.exists(Minecraft.getInstance().gameDirectory.toPath().resolve("shot.txt"));
+    }
+
+    @SubscribeEvent
+    public static void onTitle(ScreenEvent.Init.Post event) {
+        if (started || !(event.getScreen() instanceof TitleScreen) || !wanted()) {
+            return;
+        }
+        started = true;
+        Minecraft mc = Minecraft.getInstance();
+        Path dir = mc.gameDirectory.toPath().resolve("saves").resolve(WORLD);
+        if (Files.exists(dir)) {
+            try (Stream<Path> walk = Files.walk(dir)) {
+                for (Path p : walk.sorted(Comparator.reverseOrder()).toList()) {
+                    Files.delete(p);
+                }
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        LevelSettings settings = new LevelSettings(WORLD, GameType.CREATIVE, false, Difficulty.PEACEFUL, true,
+                new GameRules(), WorldDataConfiguration.DEFAULT);
+        mc.createWorldOpenFlows().createFreshLevel(WORLD, settings, new WorldOptions(1L, false, false),
+                access -> access.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT)
+                        .value().createWorldDimensions());
+        ticks = 0;
+    }
+
+    @SubscribeEvent
+    public static void onTick(TickEvent.ClientTickEvent event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (event.phase != TickEvent.Phase.END || ticks < 0 || mc.player == null || mc.level == null) {
+            return;
+        }
+        ticks++;
+        MinecraftServer server = mc.getSingleplayerServer();
+        if (ticks == 40 && server != null) {
+            server.execute(() -> build(server));
+        }
+        if (ticks == 60 && server != null) {
+            server.execute(() -> look(server, 0.5, -57.5, 9.5, 180F, 8F));
+        }
+        if (ticks == 140) {
+            Screenshot.grab(mc.gameDirectory, "shot_front.png", mc.getMainRenderTarget(), m -> { });
+            server.execute(() -> look(server, 9.5, -56.5, 2.5, 90F, 10F));
+        }
+        if (ticks == 200) {
+            Screenshot.grab(mc.gameDirectory, "shot_side.png", mc.getMainRenderTarget(), m -> { });
+            server.execute(() -> openMachine(server));
+        }
+        if (ticks == 230) {
+            BlockPos pos = new BlockPos(7, -57, 2);
+            mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND,
+                    new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos)
+                            .add(0.5, 0, 0), Direction.EAST, pos, false));
+        }
+        if (ticks == 280) {
+            Screenshot.grab(mc.gameDirectory, "shot_gui.png", mc.getMainRenderTarget(), m -> { });
+        }
+        if (ticks == 300) {
+            mc.stop();
+        }
+    }
+
+    /** A row along x at z = 0, every machine facing south (+z), towards the camera. */
+    private static void build(MinecraftServer server) {
+        ServerLevel level = server.overworld();
+        server.getPlayerList().getPlayers().get(0).getInventory().setItem(0, new net.minecraft.world.item.ItemStack(ModContent.WIND_TURBINE));
+        server.getPlayerList().getPlayers().get(0).getInventory().setItem(1, new net.minecraft.world.item.ItemStack(ModContent.DIESEL_GENERATOR));
+        level.setDayTime(6000);
+        level.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false, server);
+        level.getGameRules().getRule(GameRules.RULE_WEATHER_CYCLE).set(false, server);
+        List<Block> row = new ArrayList<>(List.of(ModContent.WIND_TURBINE, ModContent.WIND_TURBINE,
+                ModContent.RIVER_TURBINE));
+        int x = -2;
+        for (int i = 0; i < row.size(); i++, x += 3) {
+            BlockPos base = new BlockPos(x, -60, 0);
+            level.setBlock(base, Blocks.IRON_BLOCK.defaultBlockState(), 3);
+            level.setBlock(base.above(), Blocks.IRON_BLOCK.defaultBlockState(), 3);
+            level.setBlock(base.above(2), row.get(i).defaultBlockState()
+                    .setValue(BlockMachine.FACING, Direction.SOUTH).setValue(BlockMachine.ACTIVE, i != 1), 3);
+        }
+    }
+
+    /** Items whose art is being checked, laid into the player's inventory. */
+    private static final String[] ITEMS = {"plate_iron", "plate_copper", "plate_gold", "plate_steel", "plate_tin",
+            "plate_bronze", "plate_lead", "plate_titanium", "plate_tungsten", "mold_plate", "mold_rod", "mold_gear",
+            "mold_bulb", "injection_mold_panel", "injection_mold_gear", "injection_mold_grate", "injection_mold_board",
+            "extrusion_die_sheet", "extrusion_die_tube", "extrusion_die_coating", "upgrade_base", "upgrade_speed",
+            "upgrade_efficiency", "upgrade_capacity", "upgrade_ejector"};
+
+    /** A crusher by the player, opened as a right click would. */
+    private static void openMachine(MinecraftServer server) {
+        ServerLevel level = server.overworld();
+        ServerPlayer player = server.getPlayerList().getPlayers().get(0);
+        for (int i = 0; i < ITEMS.length; i++) {
+            net.minecraft.world.item.Item item = net.minecraftforge.registries.ForgeRegistries.ITEMS
+                    .getValue(new net.minecraft.resources.ResourceLocation(Ohmworks.MOD_ID, ITEMS[i]));
+            player.getInventory().setItem(2 + i, new net.minecraft.world.item.ItemStack(item));
+        }
+        System.out.println("shots: opening the crusher");
+        level.setBlock(new BlockPos(7, -57, 2), ModContent.CRUSHER.defaultBlockState()
+                .setValue(BlockMachine.FACING, Direction.EAST), 3);
+    }
+
+    private static void look(MinecraftServer server, double x, double y, double z, float yaw, float pitch) {
+        ServerPlayer player = server.getPlayerList().getPlayers().get(0);
+        player.getAbilities().flying = true;
+        player.onUpdateAbilities();
+        player.teleportTo(server.overworld(), x, y, z, yaw, pitch);
+    }
+}

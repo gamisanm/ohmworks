@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "SRS",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "ohmworks:plastic_tube"
+    },
+    "S": {
+      "tag": "forge:slimeballs"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    }
+  },
+  "result": {
+    "item": "ohmworks:gas_pipe",
+    "count": 12
+  }
+}

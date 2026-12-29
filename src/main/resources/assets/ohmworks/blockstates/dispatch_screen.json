@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "ohmworks:block/dispatch_screen"
+    }
+  }
+}

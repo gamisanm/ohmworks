@@ -1,0 +1,13 @@
+{
+  "parent": "ohmworks:block/machine_glow",
+  "textures": {
+    "particle": "ohmworks:block/machine_casing",
+    "down": "ohmworks:block/machine_casing",
+    "up": "ohmworks:block/power_hammer_top",
+    "north": "ohmworks:block/power_hammer_front_active",
+    "south": "ohmworks:block/power_hammer_back",
+    "east": "ohmworks:block/power_hammer_side",
+    "west": "ohmworks:block/power_hammer_side",
+    "glow": "ohmworks:block/power_hammer_front_glow"
+  }
+}

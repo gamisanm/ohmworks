@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PDP",
+    "MCM",
+    "PEP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "D": {
+      "item": "minecraft:diamond_pickaxe"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "E": {
+      "item": "ohmworks:circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:quarry",
+    "count": 1
+  }
+}

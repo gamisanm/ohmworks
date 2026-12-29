@@ -1,0 +1,13 @@
+{
+  "parent": "ohmworks:block/machine_glow",
+  "textures": {
+    "particle": "ohmworks:block/machine_casing",
+    "down": "ohmworks:block/machine_casing",
+    "up": "ohmworks:block/item_sorter_top",
+    "north": "ohmworks:block/item_sorter_front_active",
+    "south": "ohmworks:block/item_sorter_back",
+    "east": "ohmworks:block/item_sorter_side",
+    "west": "ohmworks:block/item_sorter_side",
+    "glow": "ohmworks:block/item_sorter_front_glow"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "ohmworks:hydroponics",
+  "ingredients": [
+    {
+      "item": "minecraft:wheat_seeds",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:wheat",
+      "count": 1
+    },
+    {
+      "item": "minecraft:wheat_seeds",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "time": 600
+}

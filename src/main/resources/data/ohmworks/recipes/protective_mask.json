@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RRR",
+    "G G",
+    "RSR"
+  ],
+  "key": {
+    "R": {
+      "tag": "forge:rubber"
+    },
+    "G": {
+      "tag": "forge:glass_panes"
+    },
+    "S": {
+      "item": "ohmworks:sorbent"
+    }
+  },
+  "result": {
+    "item": "ohmworks:protective_mask",
+    "count": 1
+  }
+}

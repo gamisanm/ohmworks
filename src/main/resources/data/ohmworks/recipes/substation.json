@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "KEK",
+    "RCR",
+    "PEP"
+  ],
+  "key": {
+    "K": {
+      "item": "ohmworks:transformer_core"
+    },
+    "E": {
+      "item": "ohmworks:transistor_circuit"
+    },
+    "R": {
+      "item": "ohmworks:radiator"
+    },
+    "C": {
+      "item": "ohmworks:steel_casing"
+    },
+    "P": {
+      "tag": "forge:plates/silicon_steel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:substation",
+    "count": 1
+  }
+}

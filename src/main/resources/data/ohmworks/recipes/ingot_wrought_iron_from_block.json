@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "forge:storage_blocks/wrought_iron"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:ingot_wrought_iron",
+    "count": 9
+  }
+}

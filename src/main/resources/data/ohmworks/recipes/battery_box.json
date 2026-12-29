@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LWL",
+    "TCT",
+    "LEL"
+  ],
+  "key": {
+    "L": {
+      "tag": "forge:plates/lead"
+    },
+    "W": {
+      "item": "ohmworks:copper_cable"
+    },
+    "T": {
+      "tag": "forge:plates/tin"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "E": {
+      "item": "ohmworks:relay"
+    }
+  },
+  "result": {
+    "item": "ohmworks:battery_box",
+    "count": 1
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PKP",
+    "MCM",
+    "PTP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/stainless_steel"
+    },
+    "K": {
+      "item": "ohmworks:cold_box"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "C": {
+      "item": "ohmworks:cryostat_casing"
+    },
+    "T": {
+      "item": "ohmworks:microcircuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:cryogenic_plant",
+    "count": 1
+  }
+}

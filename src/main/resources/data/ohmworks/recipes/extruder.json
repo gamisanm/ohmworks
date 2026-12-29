@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PHP",
+    "MCM",
+    "PGP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "H": {
+      "item": "ohmworks:heating_coil"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "G": {
+      "tag": "forge:gears/steel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:extruder",
+    "count": 1
+  }
+}

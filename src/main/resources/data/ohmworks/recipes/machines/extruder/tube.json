@@ -1,0 +1,17 @@
+{
+  "type": "ohmworks:extruder",
+  "ingredients": [
+    {
+      "item": "ohmworks:pvc_pellets",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:plastic_tube",
+      "count": 4
+    }
+  ],
+  "time": 100,
+  "circuit": 12
+}

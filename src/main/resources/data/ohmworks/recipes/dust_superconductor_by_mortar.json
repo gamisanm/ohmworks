@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ohmworks:mortar"
+    },
+    {
+      "tag": "forge:ingots/superconductor"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:dust_superconductor",
+    "count": 1
+  }
+}

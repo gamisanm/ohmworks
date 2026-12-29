@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PGP",
+    "GSG",
+    "PGP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/bronze"
+    },
+    "G": {
+      "tag": "forge:gears/bronze"
+    },
+    "S": {
+      "item": "ohmworks:shaft"
+    }
+  },
+  "result": {
+    "item": "ohmworks:gearbox",
+    "count": 1
+  }
+}

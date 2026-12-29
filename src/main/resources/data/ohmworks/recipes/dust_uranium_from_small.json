@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:small_dusts/uranium"
+    }
+  },
+  "result": {
+    "item": "ohmworks:dust_uranium",
+    "count": 1
+  }
+}

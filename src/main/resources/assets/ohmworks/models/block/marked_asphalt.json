@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "top": "ohmworks:block/marked_asphalt",
+    "bottom": "ohmworks:block/asphalt",
+    "side": "ohmworks:block/asphalt"
+  }
+}

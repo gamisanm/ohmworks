@@ -1,0 +1,20 @@
+{
+  "type": "ohmworks:chemical_reactor",
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:hydrogen",
+      "amount": 1000
+    },
+    {
+      "fluid": "ohmworks:chlorine",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:hydrochloric_acid",
+      "amount": 1000
+    }
+  ],
+  "time": 200
+}

@@ -1,0 +1,17 @@
+{
+  "type": "ohmworks:caster",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/stainless_steel",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:rod_stainless_steel",
+      "count": 1
+    }
+  ],
+  "time": 80,
+  "circuit": 2
+}

@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "ohmworks:transformer_oil",
+    "ohmworks:flowing_transformer_oil"
+  ]
+}

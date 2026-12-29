@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "ohmworks:tar",
+    "ohmworks:flowing_tar"
+  ]
+}

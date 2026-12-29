@@ -1,0 +1,17 @@
+{
+  "type": "ohmworks:wire_mill",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/copper",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:wire_copper",
+      "count": 3
+    }
+  ],
+  "time": 150,
+  "circuit": 21
+}

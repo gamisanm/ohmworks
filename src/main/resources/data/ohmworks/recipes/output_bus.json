@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PCP",
+    " H "
+  ],
+  "key": {
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "P": {
+      "tag": "forge:plates/iron"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:output_bus",
+    "count": 1
+  }
+}

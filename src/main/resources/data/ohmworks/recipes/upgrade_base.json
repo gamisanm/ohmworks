@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PWP",
+    "WCW",
+    "PWP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/tin"
+    },
+    "W": {
+      "tag": "forge:wires/copper"
+    },
+    "C": {
+      "item": "ohmworks:circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:upgrade_base",
+    "count": 2
+  }
+}

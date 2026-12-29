@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " W ",
+    "TLT",
+    "TRT"
+  ],
+  "key": {
+    "W": {
+      "item": "ohmworks:copper_cable"
+    },
+    "T": {
+      "tag": "forge:plates/tin"
+    },
+    "L": {
+      "tag": "forge:plates/lead"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    }
+  },
+  "result": {
+    "item": "ohmworks:battery",
+    "count": 1
+  }
+}

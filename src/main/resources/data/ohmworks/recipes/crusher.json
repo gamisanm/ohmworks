@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FFF",
+    "MCM",
+    " E "
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:flint"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "E": {
+      "item": "ohmworks:relay"
+    }
+  },
+  "result": {
+    "item": "ohmworks:crusher",
+    "count": 1
+  }
+}

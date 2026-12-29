@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "forge:storage_blocks/stainless_steel"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:ingot_stainless_steel",
+    "count": 9
+  }
+}

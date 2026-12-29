@@ -1,0 +1,13 @@
+{
+  "parent": "ohmworks:block/machine_glow",
+  "textures": {
+    "particle": "ohmworks:block/heat_casing",
+    "down": "ohmworks:block/heat_casing",
+    "up": "ohmworks:block/heat_casing",
+    "north": "ohmworks:block/heat_exchanger_front_active",
+    "south": "ohmworks:block/heat_casing",
+    "east": "ohmworks:block/heat_casing",
+    "west": "ohmworks:block/heat_casing",
+    "glow": "ohmworks:block/heat_exchanger_front_glow"
+  }
+}

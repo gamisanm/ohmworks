@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ohmworks:forge_hammer"
+    },
+    {
+      "tag": "forge:ingots/wrought_iron"
+    },
+    {
+      "tag": "forge:ingots/wrought_iron"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:plate_wrought_iron",
+    "count": 1
+  }
+}

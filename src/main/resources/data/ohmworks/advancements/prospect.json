@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:seismic_scanner"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.prospect.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.prospect.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:prospect"
+      }
+    }
+  },
+  "parent": "ohmworks:crusher"
+}

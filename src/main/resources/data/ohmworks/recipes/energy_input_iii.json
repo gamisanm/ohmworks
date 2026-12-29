@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WKW",
+    "TCT"
+  ],
+  "key": {
+    "W": {
+      "item": "ohmworks:electrum_cable"
+    },
+    "K": {
+      "item": "ohmworks:transformer_core"
+    },
+    "T": {
+      "item": "ohmworks:energy_input_ii"
+    },
+    "C": {
+      "item": "ohmworks:steel_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:energy_input_iii",
+    "count": 1
+  }
+}

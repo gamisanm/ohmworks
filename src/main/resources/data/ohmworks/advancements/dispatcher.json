@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:dispatcher"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.dispatcher.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.dispatcher.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:dispatcher"
+      }
+    }
+  },
+  "parent": "ohmworks:battery_array"
+}

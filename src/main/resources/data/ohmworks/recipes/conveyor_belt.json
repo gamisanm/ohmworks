@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RRR",
+    "SPS"
+  ],
+  "key": {
+    "R": {
+      "tag": "forge:rubber"
+    },
+    "S": {
+      "tag": "forge:rods/iron"
+    },
+    "P": {
+      "tag": "forge:plates/iron"
+    }
+  },
+  "result": {
+    "item": "ohmworks:conveyor_belt",
+    "count": 6
+  }
+}

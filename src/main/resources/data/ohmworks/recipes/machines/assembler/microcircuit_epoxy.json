@@ -1,0 +1,30 @@
+{
+  "type": "ohmworks:assembler",
+  "ingredients": [
+    {
+      "item": "ohmworks:chip_die",
+      "count": 2
+    },
+    {
+      "item": "ohmworks:epoxy_board",
+      "count": 1
+    },
+    {
+      "tag": "forge:wires/gold",
+      "count": 4
+    },
+    {
+      "tag": "forge:wires/electrolytic_copper",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:microcircuit",
+      "count": 4
+    }
+  ],
+  "time": 400,
+  "energy": 256,
+  "tier": 2
+}

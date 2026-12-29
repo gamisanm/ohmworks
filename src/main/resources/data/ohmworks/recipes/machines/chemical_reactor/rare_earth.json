@@ -1,0 +1,22 @@
+{
+  "type": "ohmworks:chemical_reactor",
+  "ingredients": [
+    {
+      "tag": "forge:dusts/monazite",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:dust_rare_earth",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:sulfuric_acid",
+      "amount": 500
+    }
+  ],
+  "time": 400
+}

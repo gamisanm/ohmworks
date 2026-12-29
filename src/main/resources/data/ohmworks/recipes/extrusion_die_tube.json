@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IPI",
+    "PXP",
+    "IPI"
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:ingots/steel"
+    },
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "X": {
+      "item": "ohmworks:fluid_pipe"
+    }
+  },
+  "result": {
+    "item": "ohmworks:extrusion_die_tube",
+    "count": 1
+  }
+}

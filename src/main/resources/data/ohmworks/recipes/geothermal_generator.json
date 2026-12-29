@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GBG",
+    "GAG",
+    "PWP"
+  ],
+  "key": {
+    "G": {
+      "tag": "forge:glass"
+    },
+    "B": {
+      "item": "minecraft:bucket"
+    },
+    "A": {
+      "item": "ohmworks:generator"
+    },
+    "P": {
+      "tag": "forge:plates/bronze"
+    },
+    "W": {
+      "item": "ohmworks:coil"
+    }
+  },
+  "result": {
+    "item": "ohmworks:geothermal_generator",
+    "count": 1
+  }
+}

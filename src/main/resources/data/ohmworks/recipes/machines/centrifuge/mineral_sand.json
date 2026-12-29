@@ -1,0 +1,21 @@
+{
+  "type": "ohmworks:centrifuge",
+  "ingredients": [
+    {
+      "tag": "forge:sand",
+      "count": 8
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:dust_zircon",
+      "count": 1
+    },
+    {
+      "item": "ohmworks:dust_rutile",
+      "count": 1,
+      "chance": 0.2
+    }
+  ],
+  "time": 400
+}

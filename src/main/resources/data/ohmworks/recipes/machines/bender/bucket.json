@@ -1,0 +1,16 @@
+{
+  "type": "ohmworks:bender",
+  "ingredients": [
+    {
+      "tag": "forge:plates/iron",
+      "count": 3
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:bucket",
+      "count": 1
+    }
+  ],
+  "time": 120
+}

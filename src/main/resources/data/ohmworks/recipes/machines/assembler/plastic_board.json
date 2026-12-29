@@ -1,0 +1,20 @@
+{
+  "type": "ohmworks:assembler",
+  "ingredients": [
+    {
+      "item": "ohmworks:plastic_sheet",
+      "count": 1
+    },
+    {
+      "tag": "forge:foils/copper",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:plastic_board",
+      "count": 2
+    }
+  ],
+  "time": 160
+}

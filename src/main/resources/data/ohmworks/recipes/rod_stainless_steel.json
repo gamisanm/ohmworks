@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I",
+    "I"
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:ingots/stainless_steel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:rod_stainless_steel",
+    "count": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PRP",
+    "CMC",
+    "PRP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/iron"
+    },
+    "R": {
+      "item": "ohmworks:relay"
+    },
+    "C": {
+      "item": "ohmworks:circuit"
+    },
+    "M": {
+      "item": "ohmworks:machine_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:controller",
+    "count": 1
+  }
+}

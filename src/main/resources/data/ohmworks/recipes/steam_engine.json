@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PGP",
+    "SCS",
+    "PRP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/iron"
+    },
+    "G": {
+      "tag": "forge:gears/bronze"
+    },
+    "S": {
+      "item": "ohmworks:shaft"
+    },
+    "C": {
+      "item": "ohmworks:bronze_casing"
+    },
+    "R": {
+      "item": "minecraft:piston"
+    }
+  },
+  "result": {
+    "item": "ohmworks:steam_engine",
+    "count": 1
+  }
+}

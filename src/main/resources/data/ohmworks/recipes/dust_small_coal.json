@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "forge:dusts/coal"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:dust_small_coal",
+    "count": 4
+  }
+}

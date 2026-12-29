@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "BRB",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "item": "ohmworks:spare_blades"
+    },
+    "R": {
+      "tag": "forge:rods/stainless_steel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:turbine_rotor",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "ohmworks:block/machine_casing",
+    "down": "ohmworks:block/machine_casing",
+    "up": "ohmworks:block/geothermal_generator_top",
+    "north": "ohmworks:block/geothermal_generator_front",
+    "south": "ohmworks:block/geothermal_generator_back",
+    "east": "ohmworks:block/geothermal_generator_side",
+    "west": "ohmworks:block/geothermal_generator_side"
+  }
+}

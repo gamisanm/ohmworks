@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "forge:dusts/chrome"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:dust_small_chrome",
+    "count": 4
+  }
+}

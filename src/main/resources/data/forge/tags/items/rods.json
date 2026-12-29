@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:rods/aluminium",
+    "#forge:rods/bronze",
+    "#forge:rods/copper",
+    "#forge:rods/iron",
+    "#forge:rods/stainless_steel",
+    "#forge:rods/steel",
+    "#forge:rods/titanium",
+    "#forge:rods/tungsten",
+    "#forge:rods/wrought_iron",
+    "#forge:rods/zirconium"
+  ]
+}

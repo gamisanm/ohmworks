@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:small_dusts/coal"
+    }
+  },
+  "result": {
+    "item": "ohmworks:dust_coal",
+    "count": 1
+  }
+}

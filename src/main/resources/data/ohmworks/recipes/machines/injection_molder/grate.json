@@ -1,0 +1,17 @@
+{
+  "type": "ohmworks:injection_molder",
+  "ingredients": [
+    {
+      "item": "ohmworks:pvc_pellets",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:plastic_grating",
+      "count": 6
+    }
+  ],
+  "time": 120,
+  "circuit": 34
+}

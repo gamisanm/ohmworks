@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:generator"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.generator.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.generator.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ohmworks:generator"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "ohmworks:dynamo"
+}

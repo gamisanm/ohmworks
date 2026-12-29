@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PTP",
+    "HCH",
+    "PEP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "T": {
+      "item": "ohmworks:fluid_pipe"
+    },
+    "H": {
+      "item": "ohmworks:heating_coil"
+    },
+    "C": {
+      "item": "ohmworks:steel_casing"
+    },
+    "E": {
+      "item": "ohmworks:advanced_circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:distillation_column",
+    "count": 1
+  }
+}

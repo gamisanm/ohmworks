@@ -1,0 +1,28 @@
+{
+  "type": "ohmworks:chemical_reactor",
+  "ingredients": [
+    {
+      "tag": "forge:dusts/fluorite",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:dust_gypsum",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:sulfuric_acid",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:hydrofluoric_acid",
+      "amount": 1000
+    }
+  ],
+  "time": 200
+}

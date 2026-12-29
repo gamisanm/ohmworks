@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ohmworks:forge_hammer"
+    },
+    {
+      "tag": "forge:ingots/superconductor"
+    },
+    {
+      "tag": "forge:ingots/superconductor"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:plate_superconductor",
+    "count": 1
+  }
+}

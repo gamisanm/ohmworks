@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:ingots/aluminium",
+    "#forge:ingots/bronze",
+    "#forge:ingots/chrome",
+    "#forge:ingots/electrolytic_copper",
+    "#forge:ingots/electrum",
+    "#forge:ingots/invar",
+    "#forge:ingots/lead",
+    "#forge:ingots/nichrome",
+    "#forge:ingots/nickel",
+    "#forge:ingots/silicon_steel",
+    "#forge:ingots/silver",
+    "#forge:ingots/stainless_steel",
+    "#forge:ingots/steel",
+    "#forge:ingots/superconductor",
+    "#forge:ingots/tin",
+    "#forge:ingots/titanium",
+    "#forge:ingots/tungsten",
+    "#forge:ingots/uranium",
+    "#forge:ingots/wrought_iron",
+    "#forge:ingots/zirconium"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "ohmworks:chemical_reactor",
+  "results": [
+    {
+      "item": "minecraft:packed_ice",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 1000
+    },
+    {
+      "fluid": "ohmworks:liquid_nitrogen",
+      "amount": 50
+    }
+  ],
+  "time": 60
+}

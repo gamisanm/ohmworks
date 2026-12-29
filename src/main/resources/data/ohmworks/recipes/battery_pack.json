@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LCL",
+    "BWB",
+    "L L"
+  ],
+  "key": {
+    "L": {
+      "tag": "forge:leather"
+    },
+    "C": {
+      "item": "ohmworks:advanced_circuit"
+    },
+    "B": {
+      "item": "ohmworks:battery_box"
+    },
+    "W": {
+      "item": "ohmworks:copper_cable"
+    }
+  },
+  "result": {
+    "item": "ohmworks:battery_pack",
+    "count": 1
+  }
+}

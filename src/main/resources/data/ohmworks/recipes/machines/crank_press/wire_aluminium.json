@@ -1,0 +1,17 @@
+{
+  "type": "ohmworks:crank_press",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/aluminium",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:wire_aluminium",
+      "count": 2
+    }
+  ],
+  "time": 200,
+  "circuit": 2
+}

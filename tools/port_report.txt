@@ -1,0 +1,19 @@
+EU left: EU
+EU left: Joins EU to Forge Energy (FE) of other mods. Front: FE, other sides: EU class II. EU comes out at class II, too much for class I machines without a transformer.
+EU left: Stores a billion EU, class V out (or the circuit's). Drinks 1 mB/t of liquid nitrogen; warm, its coils quench: the charge runs off and the winding wears. Never 
+EU left: Runs up to 32 conveyor belts joined to it, side by side on one level, half an EU per tick each. Without enough energy all its belts stop. Class I
+EU left: The dynamo turns rotation into the first EU. The electric age starts here
+EU left: The superconducting store: a billion EU, as long as it stays cold
+EU left: EU
+EU left: Связывает EU с Forge Energy (FE) других модов. Перед: FE, остальные стороны: EU класса II. EU выходит классом II: машинам класса I нужен трансформатор. Shift+ПК
+EU left: Хранит миллиард EU, выход класса V (или класса схемы). Пьёт 1 mB/т жидкого азота; без него катушки теряют сверхпроводимость: заряд уходит, обмотка изнашивается.
+EU left: Крутит до 32 конвейерных лент, примыкающих к нему и друг к другу на одном уровне, по половине EU/т на ленту. Без энергии все его ленты встают. Класс I
+EU left: На 30%% быстрее, расход EU/т на 60%% выше
+EU left: Динамо-машина превращает вращение в первые EU. Отсюда начинается электричество
+EU left: Сверхпроводящий накопитель: миллиард EU, пока ему хватает холода
+EU left: Why: before electricity everything turns on steam and shafts. The goal of the era is the dynamo, which makes the first EU.
+EU left: Conveyor belts (rubber, iron rods and a plate give 6) carry items, mobs and players the way they face. A conveyor drive (class I) runs up to 32 belts joined to 
+EU left: The electric drill has a 3x3 mode: sneak and right-click in the air. It then digs the eight blocks around the one hit, across the face it hit, each for its own 
+EU left: Зачем: до электричества всё крутят пар и валы. Цель эпохи — динамо-машина, она даёт первые EU.
+EU left: Конвейерные ленты (резина, железные стержни и пластина дают 6) везут предметы, мобов и игроков туда, куда смотрят. Привод конвейера (класс I) крутит до 32 лент,
+EU left: У электробура есть режим 3x3: Shift+ПКМ в воздух. Тогда он копает и восемь блоков вокруг того, по которому бьёт, поперёк задетой грани, за EU каждый, вдвое медл

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I",
+    "I"
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:ingots/tungsten"
+    }
+  },
+  "result": {
+    "item": "ohmworks:rod_tungsten",
+    "count": 1
+  }
+}

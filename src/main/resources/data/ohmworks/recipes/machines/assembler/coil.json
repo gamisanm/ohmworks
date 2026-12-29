@@ -1,0 +1,20 @@
+{
+  "type": "ohmworks:assembler",
+  "ingredients": [
+    {
+      "tag": "forge:wires/copper",
+      "count": 8
+    },
+    {
+      "tag": "forge:ingots/iron",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:coil",
+      "count": 2
+    }
+  ],
+  "time": 160
+}

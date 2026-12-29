@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:nuclear_reactor"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.nuclear_reactor.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.nuclear_reactor.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:nuclear_reactor"
+      }
+    }
+  },
+  "parent": "ohmworks:steam_turbine"
+}

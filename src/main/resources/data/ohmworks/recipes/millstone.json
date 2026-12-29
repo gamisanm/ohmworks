@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "GCG",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:stone"
+    },
+    "G": {
+      "tag": "forge:gears/bronze"
+    },
+    "C": {
+      "item": "ohmworks:bronze_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:millstone",
+    "count": 1
+  }
+}

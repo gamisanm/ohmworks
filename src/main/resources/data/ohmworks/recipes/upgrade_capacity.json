@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    "PBP",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "ohmworks:battery"
+    },
+    "P": {
+      "tag": "forge:plates/lead"
+    },
+    "B": {
+      "item": "ohmworks:upgrade_base"
+    }
+  },
+  "result": {
+    "item": "ohmworks:upgrade_capacity",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "ohmworks:block/plastic_grating"
+  },
+  "render_type": "minecraft:cutout"
+}

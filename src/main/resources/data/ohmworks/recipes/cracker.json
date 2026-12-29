@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PHP",
+    "TCT",
+    "PEP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/invar"
+    },
+    "H": {
+      "item": "ohmworks:heating_coil"
+    },
+    "T": {
+      "item": "ohmworks:fluid_pipe"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "E": {
+      "item": "ohmworks:advanced_circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:cracker",
+    "count": 1
+  }
+}

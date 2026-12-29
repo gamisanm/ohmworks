@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ohmworks:forge_hammer"
+    },
+    {
+      "tag": "forge:ingots/electrum"
+    },
+    {
+      "tag": "forge:ingots/electrum"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:plate_electrum",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PBP",
+    "BLB",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/stainless_steel"
+    },
+    "B": {
+      "item": "ohmworks:spare_blades"
+    },
+    "L": {
+      "item": "ohmworks:coil"
+    }
+  },
+  "result": {
+    "item": "ohmworks:water_turbine",
+    "count": 1
+  }
+}

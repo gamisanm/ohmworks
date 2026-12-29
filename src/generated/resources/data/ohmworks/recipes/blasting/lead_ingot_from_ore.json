@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "ingredient": [
+    {
+      "item": "ohmworks:lead_ore"
+    },
+    {
+      "item": "ohmworks:deepslate_lead_ore"
+    }
+  ],
+  "result": "ohmworks:ingot_lead"
+}

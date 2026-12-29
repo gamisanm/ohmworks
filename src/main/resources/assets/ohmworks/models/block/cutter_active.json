@@ -1,0 +1,13 @@
+{
+  "parent": "ohmworks:block/machine_glow",
+  "textures": {
+    "particle": "ohmworks:block/machine_casing",
+    "down": "ohmworks:block/machine_casing",
+    "up": "ohmworks:block/cutter_top",
+    "north": "ohmworks:block/cutter_front_active",
+    "south": "ohmworks:block/cutter_back",
+    "east": "ohmworks:block/cutter_side",
+    "west": "ohmworks:block/cutter_side",
+    "glow": "ohmworks:block/cutter_front_glow"
+  }
+}

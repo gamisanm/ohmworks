@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "KWK",
+    "CTC",
+    "KEK"
+  ],
+  "key": {
+    "K": {
+      "item": "ohmworks:concrete"
+    },
+    "W": {
+      "item": "ohmworks:water_turbine"
+    },
+    "C": {
+      "item": "ohmworks:microcircuit"
+    },
+    "T": {
+      "item": "ohmworks:transformer_core"
+    },
+    "E": {
+      "item": "ohmworks:insulated_aluminium_cable"
+    }
+  },
+  "result": {
+    "item": "ohmworks:pumped_storage",
+    "count": 1
+  }
+}

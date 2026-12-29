@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PGP",
+    "TCT",
+    "PHP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "G": {
+      "tag": "forge:glass"
+    },
+    "T": {
+      "item": "ohmworks:fluid_pipe"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "H": {
+      "item": "ohmworks:heating_coil"
+    }
+  },
+  "result": {
+    "item": "ohmworks:polymerizer",
+    "count": 1
+  }
+}

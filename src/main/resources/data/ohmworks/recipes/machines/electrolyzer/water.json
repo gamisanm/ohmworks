@@ -1,0 +1,21 @@
+{
+  "type": "ohmworks:electrolyzer",
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:hydrogen",
+      "amount": 1000
+    },
+    {
+      "fluid": "ohmworks:oxygen",
+      "amount": 500
+    }
+  ],
+  "time": 400,
+  "energy": 120
+}

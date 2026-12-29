@@ -1,0 +1,27 @@
+{
+  "type": "ohmworks:ore_washer",
+  "ingredients": [
+    {
+      "tag": "forge:gravel",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:flint",
+      "count": 1
+    },
+    {
+      "item": "minecraft:clay_ball",
+      "count": 1,
+      "chance": 0.25
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "time": 100
+}

@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:hydro_turbine"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.hydro_turbine.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.hydro_turbine.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:hydro_turbine"
+      }
+    }
+  },
+  "parent": "ohmworks:steam_turbine"
+}

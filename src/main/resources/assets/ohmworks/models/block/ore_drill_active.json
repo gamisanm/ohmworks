@@ -1,0 +1,13 @@
+{
+  "parent": "ohmworks:block/machine_glow",
+  "textures": {
+    "particle": "ohmworks:block/steel_casing",
+    "down": "ohmworks:block/steel_casing",
+    "up": "ohmworks:block/steel_casing",
+    "north": "ohmworks:block/ore_drill_front_active",
+    "south": "ohmworks:block/steel_casing",
+    "east": "ohmworks:block/steel_casing",
+    "west": "ohmworks:block/steel_casing",
+    "glow": "ohmworks:block/ore_drill_front_glow"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "ohmworks:refinery",
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 2000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:heavy_water",
+      "amount": 20
+    }
+  ],
+  "time": 400,
+  "circuit": 4
+}

@@ -1,0 +1,22 @@
+{
+  "type": "ohmworks:refinery",
+  "results": [
+    {
+      "item": "ohmworks:bitumen",
+      "count": 4
+    },
+    {
+      "item": "ohmworks:dust_sulfur",
+      "count": 1,
+      "chance": 0.5
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:tar",
+      "amount": 1000
+    }
+  ],
+  "time": 300,
+  "circuit": 2
+}

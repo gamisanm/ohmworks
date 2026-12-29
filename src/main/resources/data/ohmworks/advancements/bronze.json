@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:ingot_bronze"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.bronze.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.bronze.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ohmworks:ingot_bronze"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "ohmworks:forge_hammer"
+}

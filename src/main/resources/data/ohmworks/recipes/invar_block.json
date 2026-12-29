@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "III",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:ingots/invar"
+    }
+  },
+  "result": {
+    "item": "ohmworks:invar_block",
+    "count": 1
+  }
+}

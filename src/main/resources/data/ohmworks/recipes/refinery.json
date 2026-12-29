@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PTP",
+    "HMH",
+    "PEP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "T": {
+      "item": "ohmworks:fluid_pipe"
+    },
+    "H": {
+      "item": "ohmworks:heating_coil"
+    },
+    "M": {
+      "item": "ohmworks:steel_casing"
+    },
+    "E": {
+      "item": "ohmworks:circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:refinery",
+    "count": 1
+  }
+}

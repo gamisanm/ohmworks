@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GLG",
+    "TMT",
+    "PCP"
+  ],
+  "key": {
+    "G": {
+      "tag": "forge:glass"
+    },
+    "L": {
+      "tag": "forge:dusts/glowstone"
+    },
+    "T": {
+      "item": "ohmworks:fluid_pipe"
+    },
+    "M": {
+      "item": "ohmworks:machine_casing"
+    },
+    "P": {
+      "tag": "forge:plates/iron"
+    },
+    "C": {
+      "item": "ohmworks:circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:hydroponics",
+    "count": 1
+  }
+}

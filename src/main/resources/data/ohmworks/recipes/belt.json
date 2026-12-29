@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LL",
+    "LL"
+  ],
+  "key": {
+    "L": {
+      "tag": "forge:leather"
+    }
+  },
+  "result": {
+    "item": "ohmworks:belt",
+    "count": 2
+  }
+}

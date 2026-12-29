@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "forge:dusts/silver"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:dust_small_silver",
+    "count": 4
+  }
+}

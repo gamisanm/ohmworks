@@ -1,0 +1,16 @@
+{
+  "type": "ohmworks:bender",
+  "ingredients": [
+    {
+      "tag": "forge:plates/copper",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:foil_copper",
+      "count": 2
+    }
+  ],
+  "time": 100
+}

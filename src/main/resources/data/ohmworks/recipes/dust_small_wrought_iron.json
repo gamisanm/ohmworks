@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "forge:dusts/wrought_iron"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:dust_small_wrought_iron",
+    "count": 4
+  }
+}

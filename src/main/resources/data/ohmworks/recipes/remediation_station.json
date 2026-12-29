@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SFS",
+    "CMC",
+    "SPS"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:plates/steel"
+    },
+    "F": {
+      "item": "ohmworks:fluid_pipe"
+    },
+    "C": {
+      "item": "ohmworks:transistor_circuit"
+    },
+    "M": {
+      "item": "ohmworks:machine_casing"
+    },
+    "P": {
+      "item": "ohmworks:motor"
+    }
+  },
+  "result": {
+    "item": "ohmworks:remediation_station",
+    "count": 1
+  }
+}

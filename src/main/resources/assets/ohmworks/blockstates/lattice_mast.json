@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "base=false": {
+      "model": "ohmworks:block/lattice_mast"
+    },
+    "base=true": {
+      "model": "ohmworks:block/lattice_mast_base"
+    }
+  }
+}

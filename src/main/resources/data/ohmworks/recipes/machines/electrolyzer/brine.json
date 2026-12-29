@@ -1,0 +1,33 @@
+{
+  "type": "ohmworks:electrolyzer",
+  "ingredients": [
+    {
+      "tag": "forge:dusts/salt",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:caustic_soda",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:chlorine",
+      "amount": 500
+    },
+    {
+      "fluid": "ohmworks:hydrogen",
+      "amount": 500
+    }
+  ],
+  "time": 400,
+  "energy": 120
+}

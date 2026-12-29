@@ -1,0 +1,26 @@
+{
+  "type": "ohmworks:chemical_reactor",
+  "ingredients": [
+    {
+      "tag": "forge:dusts/sulfur",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 1000
+    },
+    {
+      "fluid": "ohmworks:oxygen",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:sulfuric_acid",
+      "amount": 1000
+    }
+  ],
+  "time": 200
+}

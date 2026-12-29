@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:small_dusts/chrome"
+    }
+  },
+  "result": {
+    "item": "ohmworks:dust_chrome",
+    "count": 1
+  }
+}

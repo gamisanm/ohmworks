@@ -1,0 +1,17 @@
+{
+  "type": "ohmworks:wire_mill",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/steel",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:rod_steel",
+      "count": 1
+    }
+  ],
+  "time": 150,
+  "circuit": 2
+}

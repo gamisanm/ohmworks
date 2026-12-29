@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PBP",
+    "MCM",
+    "PFP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "B": {
+      "item": "ohmworks:glass_bulb"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "F": {
+      "item": "ohmworks:fluid_pipe"
+    }
+  },
+  "result": {
+    "item": "ohmworks:vacuum_pump",
+    "count": 1
+  }
+}

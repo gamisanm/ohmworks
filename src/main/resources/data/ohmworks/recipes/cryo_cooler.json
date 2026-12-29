@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PFP",
+    "FCF",
+    "PRP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/aluminium"
+    },
+    "F": {
+      "item": "ohmworks:fluid_pipe"
+    },
+    "C": {
+      "item": "ohmworks:cryostat_casing"
+    },
+    "R": {
+      "item": "ohmworks:radiator"
+    }
+  },
+  "result": {
+    "item": "ohmworks:cryo_cooler",
+    "count": 1
+  }
+}

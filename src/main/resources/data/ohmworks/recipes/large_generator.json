@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PEP",
+    "LGL",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "E": {
+      "item": "ohmworks:advanced_circuit"
+    },
+    "L": {
+      "item": "ohmworks:coil"
+    },
+    "G": {
+      "item": "ohmworks:generator"
+    }
+  },
+  "result": {
+    "item": "ohmworks:large_generator",
+    "count": 1
+  }
+}

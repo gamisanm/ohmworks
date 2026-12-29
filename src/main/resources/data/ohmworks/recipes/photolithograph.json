@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LGL",
+    "MCM",
+    "PTP"
+  ],
+  "key": {
+    "L": {
+      "tag": "forge:dusts/glowstone"
+    },
+    "G": {
+      "tag": "forge:glass"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "C": {
+      "item": "ohmworks:cleanroom_panel"
+    },
+    "P": {
+      "tag": "forge:plates/stainless_steel"
+    },
+    "T": {
+      "item": "ohmworks:transistor_circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:photolithograph",
+    "count": 1
+  }
+}

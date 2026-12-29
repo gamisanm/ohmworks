@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SDS",
+    "DTD",
+    "SGS"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:plates/steel"
+    },
+    "D": {
+      "tag": "forge:gems/diamond"
+    },
+    "T": {
+      "tag": "forge:ingots/tungsten"
+    },
+    "G": {
+      "tag": "forge:gears/steel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:drill_head",
+    "count": 1
+  }
+}

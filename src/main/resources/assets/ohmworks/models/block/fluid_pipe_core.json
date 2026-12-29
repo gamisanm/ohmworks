@@ -1,0 +1,219 @@
+{
+  "parent": "block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "ohmworks:block/fluid_pipe_joint",
+    "pipe": "ohmworks:block/fluid_pipe",
+    "joint": "ohmworks:block/fluid_pipe_joint",
+    "bolt": "ohmworks:block/shape/steel",
+    "insert": "ohmworks:block/pipe_insert",
+    "extract": "ohmworks:block/pipe_extract"
+  },
+  "elements": [
+    {
+      "from": [
+        4.02,
+        5.27,
+        5.27
+      ],
+      "to": [
+        11.98,
+        10.73,
+        10.73
+      ],
+      "faces": {
+        "north": {
+          "texture": "#joint",
+          "uv": [
+            4.02,
+            5.27,
+            11.98,
+            10.73
+          ]
+        },
+        "east": {
+          "texture": "#joint",
+          "uv": [
+            5.27,
+            5.27,
+            10.73,
+            10.73
+          ]
+        },
+        "south": {
+          "texture": "#joint",
+          "uv": [
+            4.02,
+            5.27,
+            11.98,
+            10.73
+          ]
+        },
+        "west": {
+          "texture": "#joint",
+          "uv": [
+            5.27,
+            5.27,
+            10.73,
+            10.73
+          ]
+        },
+        "up": {
+          "texture": "#joint",
+          "uv": [
+            4.02,
+            5.27,
+            11.98,
+            10.73
+          ]
+        },
+        "down": {
+          "texture": "#joint",
+          "uv": [
+            4.02,
+            5.27,
+            11.98,
+            10.73
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.27,
+        4.02,
+        5.27
+      ],
+      "to": [
+        10.73,
+        11.98,
+        10.73
+      ],
+      "faces": {
+        "north": {
+          "texture": "#joint",
+          "uv": [
+            5.27,
+            4.02,
+            10.73,
+            11.98
+          ]
+        },
+        "east": {
+          "texture": "#joint",
+          "uv": [
+            5.27,
+            4.02,
+            10.73,
+            11.98
+          ]
+        },
+        "south": {
+          "texture": "#joint",
+          "uv": [
+            5.27,
+            4.02,
+            10.73,
+            11.98
+          ]
+        },
+        "west": {
+          "texture": "#joint",
+          "uv": [
+            5.27,
+            4.02,
+            10.73,
+            11.98
+          ]
+        },
+        "up": {
+          "texture": "#joint",
+          "uv": [
+            5.27,
+            5.27,
+            10.73,
+            10.73
+          ]
+        },
+        "down": {
+          "texture": "#joint",
+          "uv": [
+            5.27,
+            5.27,
+            10.73,
+            10.73
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.27,
+        5.27,
+        4.02
+      ],
+      "to": [
+        10.73,
+        10.73,
+        11.98
+      ],
+      "faces": {
+        "north": {
+          "texture": "#joint",
+          "uv": [
+            5.27,
+            5.27,
+            10.73,
+            10.73
+          ]
+        },
+        "east": {
+          "texture": "#joint",
+          "uv": [
+            4.02,
+            5.27,
+            11.98,
+            10.73
+          ]
+        },
+        "south": {
+          "texture": "#joint",
+          "uv": [
+            5.27,
+            5.27,
+            10.73,
+            10.73
+          ]
+        },
+        "west": {
+          "texture": "#joint",
+          "uv": [
+            4.02,
+            5.27,
+            11.98,
+            10.73
+          ]
+        },
+        "up": {
+          "texture": "#joint",
+          "uv": [
+            5.27,
+            4.02,
+            10.73,
+            11.98
+          ]
+        },
+        "down": {
+          "texture": "#joint",
+          "uv": [
+            5.27,
+            4.02,
+            10.73,
+            11.98
+          ]
+        }
+      }
+    }
+  ],
+  "_generated": true
+}

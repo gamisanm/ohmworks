@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/nichrome"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:nugget_nichrome",
+    "count": 9
+  }
+}

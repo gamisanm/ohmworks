@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:steam_turbine"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.steam_turbine.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.steam_turbine.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:steam_turbine"
+      }
+    }
+  },
+  "parent": "ohmworks:high_pressure_boiler"
+}

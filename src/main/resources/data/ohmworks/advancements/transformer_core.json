@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:transformer_core"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.transformer_core.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.transformer_core.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ohmworks:transformer_core"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "ohmworks:induction_furnace"
+}

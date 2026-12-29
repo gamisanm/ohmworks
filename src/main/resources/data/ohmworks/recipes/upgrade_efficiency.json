@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SWS",
+    "WBW",
+    "SWS"
+  ],
+  "key": {
+    "S": {
+      "item": "ohmworks:silicon"
+    },
+    "W": {
+      "tag": "forge:wires/electrum"
+    },
+    "B": {
+      "item": "ohmworks:upgrade_base"
+    }
+  },
+  "result": {
+    "item": "ohmworks:upgrade_efficiency",
+    "count": 1
+  }
+}

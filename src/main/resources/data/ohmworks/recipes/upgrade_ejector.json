@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " H ",
+    "PBP",
+    " H "
+  ],
+  "key": {
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "B": {
+      "item": "ohmworks:upgrade_base"
+    }
+  },
+  "result": {
+    "item": "ohmworks:upgrade_ejector",
+    "count": 1
+  }
+}

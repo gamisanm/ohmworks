@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.3,
+  "ingredient": {
+    "item": "ohmworks:crushed_lead"
+  },
+  "result": "ohmworks:ingot_lead"
+}

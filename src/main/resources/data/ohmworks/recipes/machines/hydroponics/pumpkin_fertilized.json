@@ -1,0 +1,30 @@
+{
+  "type": "ohmworks:hydroponics",
+  "ingredients": [
+    {
+      "item": "minecraft:pumpkin_seeds",
+      "count": 1
+    },
+    {
+      "item": "ohmworks:fertilizer",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:pumpkin",
+      "count": 3
+    },
+    {
+      "item": "minecraft:pumpkin_seeds",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "time": 400
+}

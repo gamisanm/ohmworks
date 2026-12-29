@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ohmworks:forge_hammer"
+    },
+    {
+      "tag": "forge:ingots/aluminium"
+    },
+    {
+      "tag": "forge:ingots/aluminium"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:plate_aluminium",
+    "count": 1
+  }
+}

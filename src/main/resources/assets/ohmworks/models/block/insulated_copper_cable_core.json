@@ -1,0 +1,216 @@
+{
+  "parent": "block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "ohmworks:block/insulated_copper_cable_joint",
+    "cable": "ohmworks:block/insulated_copper_cable",
+    "joint": "ohmworks:block/insulated_copper_cable_joint"
+  },
+  "elements": [
+    {
+      "from": [
+        5.02,
+        6.02,
+        6.02
+      ],
+      "to": [
+        10.98,
+        9.98,
+        9.98
+      ],
+      "faces": {
+        "north": {
+          "texture": "#joint",
+          "uv": [
+            5.02,
+            6.02,
+            10.98,
+            9.98
+          ]
+        },
+        "east": {
+          "texture": "#joint",
+          "uv": [
+            6.02,
+            6.02,
+            9.98,
+            9.98
+          ]
+        },
+        "south": {
+          "texture": "#joint",
+          "uv": [
+            5.02,
+            6.02,
+            10.98,
+            9.98
+          ]
+        },
+        "west": {
+          "texture": "#joint",
+          "uv": [
+            6.02,
+            6.02,
+            9.98,
+            9.98
+          ]
+        },
+        "up": {
+          "texture": "#joint",
+          "uv": [
+            5.02,
+            6.02,
+            10.98,
+            9.98
+          ]
+        },
+        "down": {
+          "texture": "#joint",
+          "uv": [
+            5.02,
+            6.02,
+            10.98,
+            9.98
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.02,
+        5.02,
+        6.02
+      ],
+      "to": [
+        9.98,
+        10.98,
+        9.98
+      ],
+      "faces": {
+        "north": {
+          "texture": "#joint",
+          "uv": [
+            6.02,
+            5.02,
+            9.98,
+            10.98
+          ]
+        },
+        "east": {
+          "texture": "#joint",
+          "uv": [
+            6.02,
+            5.02,
+            9.98,
+            10.98
+          ]
+        },
+        "south": {
+          "texture": "#joint",
+          "uv": [
+            6.02,
+            5.02,
+            9.98,
+            10.98
+          ]
+        },
+        "west": {
+          "texture": "#joint",
+          "uv": [
+            6.02,
+            5.02,
+            9.98,
+            10.98
+          ]
+        },
+        "up": {
+          "texture": "#joint",
+          "uv": [
+            6.02,
+            6.02,
+            9.98,
+            9.98
+          ]
+        },
+        "down": {
+          "texture": "#joint",
+          "uv": [
+            6.02,
+            6.02,
+            9.98,
+            9.98
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.02,
+        6.02,
+        5.02
+      ],
+      "to": [
+        9.98,
+        9.98,
+        10.98
+      ],
+      "faces": {
+        "north": {
+          "texture": "#joint",
+          "uv": [
+            6.02,
+            6.02,
+            9.98,
+            9.98
+          ]
+        },
+        "east": {
+          "texture": "#joint",
+          "uv": [
+            5.02,
+            6.02,
+            10.98,
+            9.98
+          ]
+        },
+        "south": {
+          "texture": "#joint",
+          "uv": [
+            6.02,
+            6.02,
+            9.98,
+            9.98
+          ]
+        },
+        "west": {
+          "texture": "#joint",
+          "uv": [
+            5.02,
+            6.02,
+            10.98,
+            9.98
+          ]
+        },
+        "up": {
+          "texture": "#joint",
+          "uv": [
+            6.02,
+            5.02,
+            9.98,
+            10.98
+          ]
+        },
+        "down": {
+          "texture": "#joint",
+          "uv": [
+            6.02,
+            5.02,
+            9.98,
+            10.98
+          ]
+        }
+      }
+    }
+  ],
+  "_generated": true
+}

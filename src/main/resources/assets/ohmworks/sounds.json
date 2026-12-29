@@ -1,0 +1,13 @@
+{
+  "machine.motor": {"category": "block", "subtitle": "subtitles.ohmworks.machine.motor", "sounds": [{"name": "ohmworks:machine/motor", "stream": false}]},
+  "machine.burner": {"category": "block", "subtitle": "subtitles.ohmworks.machine.burner", "sounds": [{"name": "ohmworks:machine/burner", "stream": false}]},
+  "machine.bubble": {"category": "block", "subtitle": "subtitles.ohmworks.machine.bubble", "sounds": [{"name": "ohmworks:machine/bubble", "stream": false}]},
+  "machine.hum": {"category": "block", "subtitle": "subtitles.ohmworks.machine.hum", "sounds": [{"name": "ohmworks:machine/hum", "stream": false}]},
+  "machine.turbine": {"category": "block", "subtitle": "subtitles.ohmworks.machine.turbine", "sounds": [{"name": "ohmworks:machine/turbine", "stream": false}]},
+  "machine.pump": {"category": "block", "subtitle": "subtitles.ohmworks.machine.pump", "sounds": [{"name": "ohmworks:machine/pump", "stream": false}]},
+  "machine.cryo": {"category": "block", "subtitle": "subtitles.ohmworks.machine.cryo", "sounds": [{"name": "ohmworks:machine/cryo", "stream": false}]},
+  "machine.geiger": {"category": "block", "subtitle": "subtitles.ohmworks.machine.geiger", "sounds": [{"name": "ohmworks:machine/geiger", "stream": false}]},
+  "machine.belt": {"category": "block", "subtitle": "subtitles.ohmworks.machine.belt", "sounds": [{"name": "ohmworks:machine/belt", "stream": false}]},
+  "machine.servo": {"category": "block", "subtitle": "subtitles.ohmworks.machine.servo", "sounds": [{"name": "ohmworks:machine/servo", "stream": false}]},
+  "machine.click": {"category": "block", "subtitle": "subtitles.ohmworks.machine.click", "sounds": [{"name": "ohmworks:machine/click", "stream": false}]}
+}

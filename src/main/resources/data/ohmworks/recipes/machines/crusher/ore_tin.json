@@ -1,0 +1,16 @@
+{
+  "type": "ohmworks:crusher",
+  "ingredients": [
+    {
+      "tag": "forge:ores/tin",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:crushed_tin",
+      "count": 2
+    }
+  ],
+  "time": 300
+}

@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:power_hammer"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.power_hammer.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.power_hammer.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ohmworks:power_hammer"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "ohmworks:steam_engine"
+}

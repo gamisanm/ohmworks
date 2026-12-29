@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PIP",
+    "I I",
+    "PTP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "I": {
+      "tag": "forge:plates/iron"
+    },
+    "T": {
+      "item": "ohmworks:gas_pipe"
+    }
+  },
+  "result": {
+    "item": "ohmworks:gas_holder",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "WWW",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "ohmworks:plastic_sheet"
+    },
+    "W": {
+      "tag": "forge:wires/aluminium"
+    }
+  },
+  "result": {
+    "item": "ohmworks:insulated_aluminium_cable",
+    "count": 6
+  }
+}

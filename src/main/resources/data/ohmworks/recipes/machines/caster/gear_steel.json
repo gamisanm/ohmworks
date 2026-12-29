@@ -1,0 +1,17 @@
+{
+  "type": "ohmworks:caster",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/steel",
+      "count": 4
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:gear_steel",
+      "count": 1
+    }
+  ],
+  "time": 200,
+  "circuit": 3
+}

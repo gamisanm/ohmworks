@@ -1,0 +1,22 @@
+{
+  "type": "ohmworks:chemical_reactor",
+  "ingredients": [
+    {
+      "item": "ohmworks:spare_drive",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:spare_drive_steel",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:liquid_nitrogen",
+      "amount": 250
+    }
+  ],
+  "time": 300
+}

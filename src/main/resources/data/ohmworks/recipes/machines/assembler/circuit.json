@@ -1,0 +1,28 @@
+{
+  "type": "ohmworks:assembler",
+  "ingredients": [
+    {
+      "item": "ohmworks:vacuum_tube",
+      "count": 1
+    },
+    {
+      "tag": "forge:wires/copper",
+      "count": 2
+    },
+    {
+      "tag": "forge:plates/tin",
+      "count": 1
+    },
+    {
+      "tag": "forge:dusts/redstone",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:circuit",
+      "count": 2
+    }
+  ],
+  "time": 200
+}

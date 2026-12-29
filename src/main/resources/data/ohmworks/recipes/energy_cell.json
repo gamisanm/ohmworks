@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PAP",
+    "ABA",
+    "PEP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "A": {
+      "item": "ohmworks:battery"
+    },
+    "B": {
+      "item": "ohmworks:battery_box"
+    },
+    "E": {
+      "item": "ohmworks:advanced_circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:energy_cell",
+    "count": 1
+  }
+}

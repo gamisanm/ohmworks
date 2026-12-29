@@ -1,0 +1,258 @@
+{
+  "parent": "block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "ohmworks:block/insulated_gold_cable_joint",
+    "cable": "ohmworks:block/insulated_gold_cable",
+    "joint": "ohmworks:block/insulated_gold_cable_joint"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        6,
+        0.75
+      ],
+      "to": [
+        11,
+        10,
+        8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cable",
+          "uv": [
+            5,
+            0.75,
+            11,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#cable",
+          "uv": [
+            5,
+            0.75,
+            11,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#cable",
+          "uv": [
+            6,
+            0.75,
+            10,
+            8
+          ],
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#cable",
+          "uv": [
+            6,
+            0.75,
+            10,
+            8
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        5,
+        0.75
+      ],
+      "to": [
+        10,
+        11,
+        8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#cable",
+          "uv": [
+            6,
+            0.75,
+            10,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#cable",
+          "uv": [
+            6,
+            0.75,
+            10,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#cable",
+          "uv": [
+            5,
+            0.75,
+            11,
+            8
+          ],
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#cable",
+          "uv": [
+            5,
+            0.75,
+            11,
+            8
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        5.5,
+        0
+      ],
+      "to": [
+        11.5,
+        10.5,
+        0.75
+      ],
+      "faces": {
+        "up": {
+          "texture": "#joint",
+          "uv": [
+            4.5,
+            0,
+            11.5,
+            0.75
+          ]
+        },
+        "down": {
+          "texture": "#joint",
+          "uv": [
+            4.5,
+            0,
+            11.5,
+            0.75
+          ]
+        },
+        "east": {
+          "texture": "#joint",
+          "uv": [
+            5.5,
+            0,
+            10.5,
+            0.75
+          ],
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#joint",
+          "uv": [
+            5.5,
+            0,
+            10.5,
+            0.75
+          ],
+          "rotation": 90
+        },
+        "north": {
+          "texture": "#joint",
+          "uv": [
+            4.5,
+            5.5,
+            11.5,
+            10.5
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#joint",
+          "uv": [
+            4.5,
+            5.5,
+            11.5,
+            10.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        4.5,
+        0
+      ],
+      "to": [
+        10.5,
+        11.5,
+        0.75
+      ],
+      "faces": {
+        "up": {
+          "texture": "#joint",
+          "uv": [
+            5.5,
+            0,
+            10.5,
+            0.75
+          ]
+        },
+        "down": {
+          "texture": "#joint",
+          "uv": [
+            5.5,
+            0,
+            10.5,
+            0.75
+          ]
+        },
+        "east": {
+          "texture": "#joint",
+          "uv": [
+            4.5,
+            0,
+            11.5,
+            0.75
+          ],
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#joint",
+          "uv": [
+            4.5,
+            0,
+            11.5,
+            0.75
+          ],
+          "rotation": 90
+        },
+        "north": {
+          "texture": "#joint",
+          "uv": [
+            5.5,
+            4.5,
+            10.5,
+            11.5
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#joint",
+          "uv": [
+            5.5,
+            4.5,
+            10.5,
+            11.5
+          ]
+        }
+      }
+    }
+  ],
+  "_generated": true
+}

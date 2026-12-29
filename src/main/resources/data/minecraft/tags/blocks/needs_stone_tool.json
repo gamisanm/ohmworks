@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "ohmworks:tin_ore",
+    "ohmworks:bauxite_ore",
+    "ohmworks:salt_ore",
+    "ohmworks:oil_shale_ore",
+    "ohmworks:deepslate_tin_ore",
+    "ohmworks:deepslate_bauxite_ore",
+    "ohmworks:deepslate_salt_ore",
+    "ohmworks:deepslate_oil_shale_ore"
+  ]
+}

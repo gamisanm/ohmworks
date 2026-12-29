@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ohmworks:forge_hammer"
+    },
+    {
+      "tag": "forge:ingots/zirconium"
+    },
+    {
+      "tag": "forge:ingots/zirconium"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:plate_zirconium",
+    "count": 1
+  }
+}

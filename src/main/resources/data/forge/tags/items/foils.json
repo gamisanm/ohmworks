@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:foils/aluminium",
+    "#forge:foils/copper",
+    "#forge:foils/electrolytic_copper",
+    "#forge:foils/tin"
+  ]
+}

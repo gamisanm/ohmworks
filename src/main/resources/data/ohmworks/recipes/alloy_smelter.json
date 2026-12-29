@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PEP",
+    "FCF",
+    "WWW"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/iron"
+    },
+    "E": {
+      "item": "ohmworks:relay"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "W": {
+      "item": "ohmworks:copper_cable"
+    }
+  },
+  "result": {
+    "item": "ohmworks:alloy_smelter",
+    "count": 1
+  }
+}

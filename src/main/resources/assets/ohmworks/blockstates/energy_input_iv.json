@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "ohmworks:block/energy_input_iv"
+    }
+  }
+}

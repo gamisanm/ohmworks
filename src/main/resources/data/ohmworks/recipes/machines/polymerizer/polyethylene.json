@@ -1,0 +1,20 @@
+{
+  "type": "ohmworks:polymerizer",
+  "results": [
+    {
+      "item": "ohmworks:polyethylene_pellets",
+      "count": 12
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:ethylene",
+      "amount": 1000
+    },
+    {
+      "fluid": "ohmworks:oxygen",
+      "amount": 50
+    }
+  ],
+  "time": 200
+}

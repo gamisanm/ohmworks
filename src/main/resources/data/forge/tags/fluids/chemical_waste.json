@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "ohmworks:chemical_waste",
+    "ohmworks:flowing_chemical_waste"
+  ]
+}

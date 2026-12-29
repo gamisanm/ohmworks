@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LPL",
+    "PSP",
+    "LPL"
+  ],
+  "key": {
+    "L": {
+      "item": "ohmworks:coil"
+    },
+    "P": {
+      "tag": "forge:plates/copper"
+    },
+    "S": {
+      "item": "ohmworks:steel_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:induction_coil",
+    "count": 2
+  }
+}

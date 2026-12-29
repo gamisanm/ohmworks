@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GPG",
+    "MCM",
+    " E "
+  ],
+  "key": {
+    "G": {
+      "tag": "forge:gears/bronze"
+    },
+    "P": {
+      "tag": "forge:plates/iron"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "E": {
+      "item": "ohmworks:relay"
+    }
+  },
+  "result": {
+    "item": "ohmworks:wire_mill",
+    "count": 1
+  }
+}

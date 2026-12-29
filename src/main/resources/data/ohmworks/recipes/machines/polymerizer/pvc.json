@@ -1,0 +1,26 @@
+{
+  "type": "ohmworks:polymerizer",
+  "results": [
+    {
+      "item": "ohmworks:pvc_pellets",
+      "count": 8
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:vinyl_chloride",
+      "amount": 1000
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:chemical_waste",
+      "amount": 250
+    }
+  ],
+  "time": 300
+}

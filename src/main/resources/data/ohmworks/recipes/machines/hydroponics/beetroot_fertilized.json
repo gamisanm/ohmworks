@@ -1,0 +1,30 @@
+{
+  "type": "ohmworks:hydroponics",
+  "ingredients": [
+    {
+      "item": "minecraft:beetroot_seeds",
+      "count": 1
+    },
+    {
+      "item": "ohmworks:fertilizer",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:beetroot",
+      "count": 3
+    },
+    {
+      "item": "minecraft:beetroot_seeds",
+      "count": 2
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "time": 400
+}

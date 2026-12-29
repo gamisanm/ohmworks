@@ -1,0 +1,22 @@
+{
+  "type": "ohmworks:electrolytic_bath",
+  "ingredients": [
+    {
+      "tag": "forge:dusts/zircon",
+      "count": 2
+    },
+    {
+      "tag": "forge:dusts/coal",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:ingot_zirconium",
+      "count": 1
+    }
+  ],
+  "time": 400,
+  "energy": 1024,
+  "tier": 3
+}

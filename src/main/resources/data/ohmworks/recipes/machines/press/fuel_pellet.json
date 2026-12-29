@@ -1,0 +1,16 @@
+{
+  "type": "ohmworks:press",
+  "ingredients": [
+    {
+      "tag": "forge:dusts/uranium",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:fuel_pellet",
+      "count": 1
+    }
+  ],
+  "time": 200
+}

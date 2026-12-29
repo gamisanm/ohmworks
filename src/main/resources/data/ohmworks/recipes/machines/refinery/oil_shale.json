@@ -1,0 +1,22 @@
+{
+  "type": "ohmworks:refinery",
+  "ingredients": [
+    {
+      "tag": "forge:ores/oil_shale",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:gravel",
+      "count": 1
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:crude_oil",
+      "amount": 500
+    }
+  ],
+  "time": 300
+}

@@ -1,0 +1,16 @@
+{
+  "type": "ohmworks:crusher",
+  "ingredients": [
+    {
+      "tag": "forge:ores/monazite",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:dust_monazite",
+      "count": 2
+    }
+  ],
+  "time": 300
+}

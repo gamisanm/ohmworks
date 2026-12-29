@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SPS",
+    "WWW",
+    "SPS"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:plates/stainless_steel"
+    },
+    "P": {
+      "item": "ohmworks:fluoroplastic_pellets"
+    },
+    "W": {
+      "tag": "forge:wires/superconductor"
+    }
+  },
+  "result": {
+    "item": "ohmworks:superconducting_cable",
+    "count": 9
+  }
+}

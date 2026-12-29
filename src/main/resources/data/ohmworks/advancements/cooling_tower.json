@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:cooling_tower"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.cooling_tower.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.cooling_tower.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:cooling_tower"
+      }
+    }
+  },
+  "parent": "ohmworks:steam_turbine"
+}

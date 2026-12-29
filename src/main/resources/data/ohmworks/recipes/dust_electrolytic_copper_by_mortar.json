@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ohmworks:mortar"
+    },
+    {
+      "tag": "forge:ingots/electrolytic_copper"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:dust_electrolytic_copper",
+    "count": 1
+  }
+}

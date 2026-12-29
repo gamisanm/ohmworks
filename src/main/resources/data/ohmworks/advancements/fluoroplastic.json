@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:fluoroplastic_pellets"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.fluoroplastic.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.fluoroplastic.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ohmworks:fluoroplastic_pellets"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "ohmworks:polymerizer"
+}

@@ -1,0 +1,25 @@
+{
+  "type": "ohmworks:polymerizer",
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:phenol",
+      "amount": 500
+    },
+    {
+      "fluid": "ohmworks:epichlorohydrin",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:epoxy_resin",
+      "amount": 1000
+    },
+    {
+      "fluid": "ohmworks:chemical_waste",
+      "amount": 250
+    }
+  ],
+  "time": 300,
+  "energy": 256
+}

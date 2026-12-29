@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PFP",
+    "FHF",
+    "PFP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/stainless_steel"
+    },
+    "F": {
+      "item": "ohmworks:fluid_pipe"
+    },
+    "H": {
+      "item": "ohmworks:heat_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:boiler_tubes",
+    "count": 2
+  }
+}

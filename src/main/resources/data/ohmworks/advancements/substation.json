@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:substation"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.substation.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.substation.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:substation"
+      }
+    }
+  },
+  "parent": "ohmworks:transformer_core"
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "ingredient": [
+    {
+      "item": "ohmworks:tin_ore"
+    },
+    {
+      "item": "ohmworks:deepslate_tin_ore"
+    }
+  ],
+  "result": "ohmworks:ingot_tin"
+}

@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RWR",
+    "ICI",
+    "DFD"
+  ],
+  "key": {
+    "R": {
+      "tag": "forge:dusts/redstone"
+    },
+    "W": {
+      "item": "ohmworks:copper_cable"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "D": {
+      "item": "ohmworks:dynamo"
+    }
+  },
+  "result": {
+    "item": "ohmworks:generator",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IPI",
+    "PXP",
+    "IPI"
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:ingots/steel"
+    },
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "X": {
+      "item": "ohmworks:plastic_sheet"
+    }
+  },
+  "result": {
+    "item": "ohmworks:extrusion_die_sheet",
+    "count": 1
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " W ",
+    "TDT",
+    "MBM"
+  ],
+  "key": {
+    "W": {
+      "tag": "forge:ingots/tungsten"
+    },
+    "T": {
+      "tag": "forge:plates/titanium"
+    },
+    "D": {
+      "item": "ohmworks:electric_drill"
+    },
+    "M": {
+      "item": "ohmworks:microcircuit"
+    },
+    "B": {
+      "item": "ohmworks:battery"
+    }
+  },
+  "result": {
+    "item": "ohmworks:advanced_drill",
+    "count": 1
+  }
+}

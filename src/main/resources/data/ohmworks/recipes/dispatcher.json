@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "MCM",
+    "PRP"
+  ],
+  "key": {
+    "S": {
+      "item": "ohmworks:dispatch_screen"
+    },
+    "M": {
+      "item": "ohmworks:microcircuit"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "P": {
+      "tag": "forge:plates/aluminium"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    }
+  },
+  "result": {
+    "item": "ohmworks:dispatcher",
+    "count": 1
+  }
+}

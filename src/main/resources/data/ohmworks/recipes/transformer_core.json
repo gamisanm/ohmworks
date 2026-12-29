@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "LIL",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/silicon_steel"
+    },
+    "L": {
+      "item": "ohmworks:coil"
+    },
+    "I": {
+      "tag": "forge:ingots/silicon_steel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:transformer_core",
+    "count": 1
+  }
+}

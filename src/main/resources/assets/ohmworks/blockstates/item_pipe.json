@@ -1,0 +1,168 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "ohmworks:block/item_pipe_core"
+      }
+    },
+    {
+      "when": {
+        "north": "pipe"
+      },
+      "apply": {
+        "model": "ohmworks:block/item_pipe_arm"
+      }
+    },
+    {
+      "when": {
+        "north": "insert"
+      },
+      "apply": {
+        "model": "ohmworks:block/item_pipe_insert"
+      }
+    },
+    {
+      "when": {
+        "north": "extract"
+      },
+      "apply": {
+        "model": "ohmworks:block/item_pipe_extract"
+      }
+    },
+    {
+      "when": {
+        "east": "pipe"
+      },
+      "apply": {
+        "model": "ohmworks:block/item_pipe_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "insert"
+      },
+      "apply": {
+        "model": "ohmworks:block/item_pipe_insert",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "extract"
+      },
+      "apply": {
+        "model": "ohmworks:block/item_pipe_extract",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "pipe"
+      },
+      "apply": {
+        "model": "ohmworks:block/item_pipe_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "insert"
+      },
+      "apply": {
+        "model": "ohmworks:block/item_pipe_insert",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "extract"
+      },
+      "apply": {
+        "model": "ohmworks:block/item_pipe_extract",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "pipe"
+      },
+      "apply": {
+        "model": "ohmworks:block/item_pipe_arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "insert"
+      },
+      "apply": {
+        "model": "ohmworks:block/item_pipe_insert",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "extract"
+      },
+      "apply": {
+        "model": "ohmworks:block/item_pipe_extract",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "pipe"
+      },
+      "apply": {
+        "model": "ohmworks:block/item_pipe_arm",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "up": "insert"
+      },
+      "apply": {
+        "model": "ohmworks:block/item_pipe_insert",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "up": "extract"
+      },
+      "apply": {
+        "model": "ohmworks:block/item_pipe_extract",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "down": "pipe"
+      },
+      "apply": {
+        "model": "ohmworks:block/item_pipe_arm",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "insert"
+      },
+      "apply": {
+        "model": "ohmworks:block/item_pipe_insert",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "extract"
+      },
+      "apply": {
+        "model": "ohmworks:block/item_pipe_extract",
+        "x": 90
+      }
+    }
+  ]
+}

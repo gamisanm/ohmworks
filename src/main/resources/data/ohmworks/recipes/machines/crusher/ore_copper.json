@@ -1,0 +1,16 @@
+{
+  "type": "ohmworks:crusher",
+  "ingredients": [
+    {
+      "tag": "forge:ores/copper",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:crushed_copper",
+      "count": 2
+    }
+  ],
+  "time": 300
+}

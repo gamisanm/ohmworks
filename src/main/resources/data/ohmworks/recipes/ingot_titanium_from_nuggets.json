@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NNN",
+    "NNN",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "tag": "forge:nuggets/titanium"
+    }
+  },
+  "result": {
+    "item": "ohmworks:ingot_titanium",
+    "count": 1
+  }
+}

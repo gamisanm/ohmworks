@@ -1,0 +1,17 @@
+{
+  "type": "ohmworks:wire_mill",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/zirconium",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:rod_zirconium",
+      "count": 1
+    }
+  ],
+  "time": 150,
+  "circuit": 2
+}

@@ -1,0 +1,22 @@
+{
+  "type": "ohmworks:chemical_reactor",
+  "ingredients": [
+    {
+      "tag": "forge:silicon",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:pure_silicon",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:hydrochloric_acid",
+      "amount": 250
+    }
+  ],
+  "time": 300
+}

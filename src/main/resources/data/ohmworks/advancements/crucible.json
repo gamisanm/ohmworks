@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:crucible"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.crucible.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.crucible.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:crucible"
+      }
+    }
+  },
+  "parent": "ohmworks:steam_engine"
+}

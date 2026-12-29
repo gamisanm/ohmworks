@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GPG",
+    "LCL",
+    "GDG"
+  ],
+  "key": {
+    "G": {
+      "tag": "forge:gears/steel"
+    },
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "L": {
+      "item": "ohmworks:coil"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "D": {
+      "item": "ohmworks:dynamo"
+    }
+  },
+  "result": {
+    "item": "ohmworks:river_turbine",
+    "count": 1
+  }
+}

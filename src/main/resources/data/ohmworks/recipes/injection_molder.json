@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PHP",
+    "TCT",
+    "PMP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "H": {
+      "item": "ohmworks:heating_coil"
+    },
+    "T": {
+      "item": "minecraft:piston"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    }
+  },
+  "result": {
+    "item": "ohmworks:injection_molder",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ZPZ",
+    "P P",
+    "ZPZ"
+  ],
+  "key": {
+    "Z": {
+      "tag": "forge:plates/zirconium"
+    },
+    "P": {
+      "tag": "forge:plates/stainless_steel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:spare_vessel",
+    "count": 1
+  }
+}

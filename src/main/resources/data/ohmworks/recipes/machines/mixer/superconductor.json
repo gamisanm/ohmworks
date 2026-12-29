@@ -1,0 +1,26 @@
+{
+  "type": "ohmworks:mixer",
+  "ingredients": [
+    {
+      "tag": "forge:dusts/rare_earth",
+      "count": 2
+    },
+    {
+      "tag": "forge:dusts/electrolytic_copper",
+      "count": 3
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:dust_superconductor",
+      "count": 4
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:oxygen",
+      "amount": 1000
+    }
+  ],
+  "time": 300
+}

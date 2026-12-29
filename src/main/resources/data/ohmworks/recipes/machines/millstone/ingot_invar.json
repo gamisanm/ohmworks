@@ -1,0 +1,16 @@
+{
+  "type": "ohmworks:millstone",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/invar",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:dust_invar",
+      "count": 1
+    }
+  ],
+  "time": 120
+}

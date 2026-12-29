@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "LML",
+    "DCD"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/iron"
+    },
+    "L": {
+      "item": "ohmworks:coil"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "D": {
+      "item": "ohmworks:dynamo"
+    }
+  },
+  "result": {
+    "item": "ohmworks:wind_turbine",
+    "count": 1
+  }
+}

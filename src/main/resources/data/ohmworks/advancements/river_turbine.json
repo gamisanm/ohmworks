@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:river_turbine"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.river_turbine.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.river_turbine.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ohmworks:river_turbine"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "ohmworks:generator"
+}

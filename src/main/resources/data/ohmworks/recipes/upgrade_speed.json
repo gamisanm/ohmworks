@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RGR",
+    "MBM",
+    "RGR"
+  ],
+  "key": {
+    "R": {
+      "tag": "forge:dusts/redstone"
+    },
+    "G": {
+      "tag": "forge:plates/gold"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "B": {
+      "item": "ohmworks:upgrade_base"
+    }
+  },
+  "result": {
+    "item": "ohmworks:upgrade_speed",
+    "count": 1
+  }
+}

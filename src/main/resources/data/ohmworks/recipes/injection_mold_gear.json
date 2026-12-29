@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "PXP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "X": {
+      "tag": "forge:gears/steel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:injection_mold_gear",
+    "count": 1
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "ohmworks:chemical_reactor",
+  "ingredients": [
+    {
+      "item": "ohmworks:ash",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:dust_gypsum",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:chemical_waste",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "time": 200
+}

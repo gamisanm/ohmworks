@@ -1,0 +1,17 @@
+{
+  "type": "ohmworks:injection_molder",
+  "ingredients": [
+    {
+      "item": "ohmworks:polyethylene_pellets",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:plastic_panel_white",
+      "count": 8
+    }
+  ],
+  "time": 120,
+  "circuit": 33
+}

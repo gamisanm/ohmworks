@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "ohmworks:refinery_gas",
+    "ohmworks:flowing_refinery_gas"
+  ]
+}

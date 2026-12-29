@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "ohmworks:block/machine_casing",
+    "down": "ohmworks:block/machine_casing",
+    "up": "ohmworks:block/cryo_cooler_top",
+    "north": "ohmworks:block/cryo_cooler_front",
+    "south": "ohmworks:block/cryo_cooler_back",
+    "east": "ohmworks:block/cryo_cooler_side",
+    "west": "ohmworks:block/cryo_cooler_side"
+  }
+}

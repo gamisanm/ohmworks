@@ -1,0 +1,24 @@
+{
+  "type": "ohmworks:chemical_reactor",
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:ethylene",
+      "amount": 500
+    },
+    {
+      "fluid": "ohmworks:chlorine",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:vinyl_chloride",
+      "amount": 500
+    },
+    {
+      "fluid": "ohmworks:hydrochloric_acid",
+      "amount": 500
+    }
+  ],
+  "time": 200
+}

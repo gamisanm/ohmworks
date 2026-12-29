@@ -1,0 +1,13 @@
+{
+  "parent": "ohmworks:block/machine_glow",
+  "textures": {
+    "particle": "ohmworks:block/concrete",
+    "down": "ohmworks:block/concrete",
+    "up": "ohmworks:block/concrete",
+    "north": "ohmworks:block/hydro_turbine_front_active",
+    "south": "ohmworks:block/concrete",
+    "east": "ohmworks:block/concrete",
+    "west": "ohmworks:block/concrete",
+    "glow": "ohmworks:block/hydro_turbine_front_glow"
+  }
+}

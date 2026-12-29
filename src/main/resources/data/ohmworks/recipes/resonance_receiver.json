@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ICI",
+    "KMK",
+    "ICI"
+  ],
+  "key": {
+    "I": {
+      "item": "ohmworks:porcelain_insulator"
+    },
+    "C": {
+      "item": "ohmworks:resonant_circuit"
+    },
+    "K": {
+      "item": "ohmworks:resonance_crystal"
+    },
+    "M": {
+      "item": "ohmworks:machine_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:resonance_receiver",
+    "count": 1
+  }
+}

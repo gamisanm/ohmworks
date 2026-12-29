@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PFP",
+    "WMW",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "F": {
+      "item": "ohmworks:fluid_pipe"
+    },
+    "W": {
+      "item": "ohmworks:coil"
+    },
+    "M": {
+      "item": "ohmworks:chimney"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:flue_scrubber",
+    "count": 1
+  }
+}

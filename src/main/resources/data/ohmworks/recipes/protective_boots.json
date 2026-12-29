@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P P",
+    "R R"
+  ],
+  "key": {
+    "R": {
+      "tag": "forge:rubber"
+    },
+    "P": {
+      "item": "ohmworks:pvc_pellets"
+    }
+  },
+  "result": {
+    "item": "ohmworks:protective_boots",
+    "count": 1
+  }
+}

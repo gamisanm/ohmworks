@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PWP",
+    "SLS",
+    "PWP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/wrought_iron"
+    },
+    "W": {
+      "tag": "forge:wires/copper"
+    },
+    "S": {
+      "item": "ohmworks:shaft"
+    },
+    "L": {
+      "item": "ohmworks:coil"
+    }
+  },
+  "result": {
+    "item": "ohmworks:dynamo",
+    "count": 1
+  }
+}

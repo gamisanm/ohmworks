@@ -1,0 +1,28 @@
+{
+  "type": "ohmworks:photolithograph",
+  "ingredients": [
+    {
+      "item": "ohmworks:microcircuit",
+      "count": 1
+    },
+    {
+      "item": "ohmworks:resonance_crystal",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:resonant_circuit",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:liquid_nitrogen",
+      "amount": 250
+    }
+  ],
+  "time": 600,
+  "energy": 16384,
+  "tier": 5
+}

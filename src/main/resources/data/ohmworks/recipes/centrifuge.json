@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GLG",
+    "MCM",
+    "PEP"
+  ],
+  "key": {
+    "G": {
+      "tag": "forge:gears/bronze"
+    },
+    "L": {
+      "item": "ohmworks:coil"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "P": {
+      "tag": "forge:plates/bronze"
+    },
+    "E": {
+      "item": "ohmworks:circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:centrifuge",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "ohmworks:chemical_reactor",
+  "results": [
+    {
+      "item": "ohmworks:plastic_sheet",
+      "count": 4
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:ethylene",
+      "amount": 500
+    }
+  ],
+  "time": 200
+}

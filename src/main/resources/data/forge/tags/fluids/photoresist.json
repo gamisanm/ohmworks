@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "ohmworks:photoresist",
+    "ohmworks:flowing_photoresist"
+  ]
+}

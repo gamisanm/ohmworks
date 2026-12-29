@@ -1,0 +1,17 @@
+{
+  "type": "ohmworks:caster",
+  "ingredients": [
+    {
+      "tag": "forge:glass",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:glass_bulb",
+      "count": 2
+    }
+  ],
+  "time": 100,
+  "circuit": 4
+}

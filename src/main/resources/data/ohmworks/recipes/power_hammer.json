@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PHP",
+    "GCG",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/iron"
+    },
+    "H": {
+      "item": "ohmworks:forge_hammer"
+    },
+    "G": {
+      "tag": "forge:gears/bronze"
+    },
+    "C": {
+      "item": "ohmworks:bronze_casing"
+    },
+    "B": {
+      "item": "minecraft:anvil"
+    }
+  },
+  "result": {
+    "item": "ohmworks:power_hammer",
+    "count": 1
+  }
+}

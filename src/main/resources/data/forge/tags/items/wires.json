@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:wires/aluminium",
+    "#forge:wires/copper",
+    "#forge:wires/electrolytic_copper",
+    "#forge:wires/electrum",
+    "#forge:wires/gold",
+    "#forge:wires/nichrome",
+    "#forge:wires/nickel",
+    "#forge:wires/superconductor",
+    "#forge:wires/tungsten"
+  ]
+}

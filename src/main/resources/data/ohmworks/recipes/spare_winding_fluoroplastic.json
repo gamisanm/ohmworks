@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "forge:wires/copper"
+    },
+    {
+      "tag": "forge:wires/copper"
+    },
+    {
+      "tag": "forge:wires/copper"
+    },
+    {
+      "tag": "forge:plates/iron"
+    },
+    {
+      "tag": "forge:dusts/redstone"
+    },
+    {
+      "item": "ohmworks:fluoroplastic_pellets"
+    },
+    {
+      "item": "ohmworks:fluoroplastic_pellets"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:spare_winding_fluoroplastic",
+    "count": 1
+  }
+}

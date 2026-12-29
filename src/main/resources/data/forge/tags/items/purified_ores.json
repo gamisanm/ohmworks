@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:purified_ores/copper",
+    "#forge:purified_ores/gold",
+    "#forge:purified_ores/iron",
+    "#forge:purified_ores/lead",
+    "#forge:purified_ores/nickel",
+    "#forge:purified_ores/silver",
+    "#forge:purified_ores/tin",
+    "#forge:purified_ores/tungsten",
+    "#forge:purified_ores/uranium"
+  ]
+}

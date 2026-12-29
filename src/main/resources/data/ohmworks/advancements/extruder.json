@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:extruder"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.extruder.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.extruder.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ohmworks:extruder"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "ohmworks:polymerizer"
+}

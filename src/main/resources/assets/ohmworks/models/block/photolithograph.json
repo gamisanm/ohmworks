@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "ohmworks:block/cleanroom_panel",
+    "down": "ohmworks:block/cleanroom_panel",
+    "up": "ohmworks:block/cleanroom_panel",
+    "north": "ohmworks:block/photolithograph_front",
+    "south": "ohmworks:block/cleanroom_panel",
+    "east": "ohmworks:block/cleanroom_panel",
+    "west": "ohmworks:block/cleanroom_panel"
+  }
+}

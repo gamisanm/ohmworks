@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WKW",
+    "TCT"
+  ],
+  "key": {
+    "W": {
+      "item": "ohmworks:superconducting_cable"
+    },
+    "K": {
+      "item": "ohmworks:microcircuit"
+    },
+    "T": {
+      "item": "ohmworks:energy_input_iv"
+    },
+    "C": {
+      "item": "ohmworks:cryostat_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:energy_input_v",
+    "count": 1
+  }
+}

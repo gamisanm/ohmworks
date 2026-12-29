@@ -1,0 +1,31 @@
+{
+  "type": "ohmworks:chemical_reactor",
+  "ingredients": [
+    {
+      "tag": "forge:dusts/bauxite",
+      "count": 2
+    },
+    {
+      "item": "ohmworks:caustic_soda",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:dust_alumina",
+      "count": 1
+    },
+    {
+      "item": "ohmworks:dust_iron",
+      "count": 1,
+      "chance": 0.3
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "time": 300
+}

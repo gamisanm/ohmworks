@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:greenhouse"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.greenhouse.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.greenhouse.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:greenhouse"
+      }
+    }
+  },
+  "parent": "ohmworks:generator"
+}

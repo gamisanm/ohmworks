@@ -1,0 +1,17 @@
+{
+  "type": "ohmworks:chemical_reactor",
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:hydrogen",
+      "amount": 2000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:ammonia",
+      "amount": 1000
+    }
+  ],
+  "time": 200,
+  "energy": 192
+}

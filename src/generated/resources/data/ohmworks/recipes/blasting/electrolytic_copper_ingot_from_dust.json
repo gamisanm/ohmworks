@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 0.3,
+  "ingredient": {
+    "item": "ohmworks:dust_electrolytic_copper"
+  },
+  "result": "ohmworks:ingot_electrolytic_copper"
+}

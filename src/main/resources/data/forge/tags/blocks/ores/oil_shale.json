@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "ohmworks:deepslate_oil_shale_ore",
+    "ohmworks:oil_shale_ore"
+  ]
+}

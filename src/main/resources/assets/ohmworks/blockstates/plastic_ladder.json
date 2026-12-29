@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ohmworks:block/plastic_ladder"
+    },
+    "facing=east": {
+      "model": "ohmworks:block/plastic_ladder",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "ohmworks:block/plastic_ladder",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ohmworks:block/plastic_ladder",
+      "y": 270
+    }
+  }
+}

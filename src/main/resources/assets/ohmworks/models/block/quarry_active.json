@@ -1,0 +1,13 @@
+{
+  "parent": "ohmworks:block/machine_glow",
+  "textures": {
+    "particle": "ohmworks:block/machine_casing",
+    "down": "ohmworks:block/machine_casing",
+    "up": "ohmworks:block/quarry_top",
+    "north": "ohmworks:block/quarry_front_active",
+    "south": "ohmworks:block/quarry_back",
+    "east": "ohmworks:block/quarry_side",
+    "west": "ohmworks:block/quarry_side",
+    "glow": "ohmworks:block/quarry_front_glow"
+  }
+}

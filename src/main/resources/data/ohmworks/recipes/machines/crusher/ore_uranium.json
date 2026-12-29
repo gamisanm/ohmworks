@@ -1,0 +1,16 @@
+{
+  "type": "ohmworks:crusher",
+  "ingredients": [
+    {
+      "tag": "forge:ores/uranium",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:crushed_uranium",
+      "count": 2
+    }
+  ],
+  "time": 300
+}

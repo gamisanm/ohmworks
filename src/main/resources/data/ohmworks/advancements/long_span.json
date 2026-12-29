@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:lattice_mast"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.long_span.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.long_span.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:long_span"
+      }
+    }
+  },
+  "parent": "ohmworks:pylon"
+}

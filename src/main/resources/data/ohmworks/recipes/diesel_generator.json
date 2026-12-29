@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PTP",
+    "MGM",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "T": {
+      "item": "ohmworks:fluid_pipe"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "G": {
+      "item": "ohmworks:generator"
+    },
+    "C": {
+      "item": "ohmworks:circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:diesel_generator",
+    "count": 1
+  }
+}

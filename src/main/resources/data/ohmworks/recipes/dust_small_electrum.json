@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "forge:dusts/electrum"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:dust_small_electrum",
+    "count": 4
+  }
+}

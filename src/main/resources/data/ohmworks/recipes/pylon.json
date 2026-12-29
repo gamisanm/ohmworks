@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " I ",
+    "SPS",
+    " S "
+  ],
+  "key": {
+    "I": {
+      "item": "ohmworks:porcelain_insulator"
+    },
+    "S": {
+      "tag": "forge:rods/steel"
+    },
+    "P": {
+      "tag": "forge:plates/steel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:pylon",
+    "count": 2
+  }
+}

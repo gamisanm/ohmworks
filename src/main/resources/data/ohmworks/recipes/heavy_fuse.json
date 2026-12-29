@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "G",
+    "W",
+    "G"
+  ],
+  "key": {
+    "G": {
+      "tag": "forge:glass_panes"
+    },
+    "W": {
+      "tag": "forge:wires/gold"
+    }
+  },
+  "result": {
+    "item": "ohmworks:heavy_fuse",
+    "count": 4
+  }
+}

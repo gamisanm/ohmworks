@@ -1,0 +1,30 @@
+{
+  "type": "ohmworks:assembler",
+  "ingredients": [
+    {
+      "item": "ohmworks:epoxy_board",
+      "count": 1
+    },
+    {
+      "item": "ohmworks:transistor",
+      "count": 8
+    },
+    {
+      "tag": "forge:wires/copper",
+      "count": 4
+    },
+    {
+      "tag": "forge:dusts/redstone",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:transistor_circuit",
+      "count": 2
+    }
+  ],
+  "time": 400,
+  "energy": 192,
+  "tier": 2
+}

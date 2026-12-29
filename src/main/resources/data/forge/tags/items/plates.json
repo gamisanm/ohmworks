@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:plates/aluminium",
+    "#forge:plates/bronze",
+    "#forge:plates/chrome",
+    "#forge:plates/copper",
+    "#forge:plates/electrolytic_copper",
+    "#forge:plates/electrum",
+    "#forge:plates/gold",
+    "#forge:plates/invar",
+    "#forge:plates/iron",
+    "#forge:plates/lead",
+    "#forge:plates/nichrome",
+    "#forge:plates/silicon_steel",
+    "#forge:plates/stainless_steel",
+    "#forge:plates/steel",
+    "#forge:plates/superconductor",
+    "#forge:plates/tin",
+    "#forge:plates/titanium",
+    "#forge:plates/tungsten",
+    "#forge:plates/wrought_iron",
+    "#forge:plates/zirconium"
+  ]
+}

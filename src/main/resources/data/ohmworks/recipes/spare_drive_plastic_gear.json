@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SGS"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:rods/iron"
+    },
+    "G": {
+      "item": "ohmworks:plastic_gear"
+    }
+  },
+  "result": {
+    "item": "ohmworks:spare_drive",
+    "count": 1
+  }
+}

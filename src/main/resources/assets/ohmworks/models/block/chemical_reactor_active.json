@@ -1,0 +1,13 @@
+{
+  "parent": "ohmworks:block/machine_glow",
+  "textures": {
+    "particle": "ohmworks:block/machine_casing",
+    "down": "ohmworks:block/machine_casing",
+    "up": "ohmworks:block/chemical_reactor_top",
+    "north": "ohmworks:block/chemical_reactor_front_active",
+    "south": "ohmworks:block/chemical_reactor_back",
+    "east": "ohmworks:block/chemical_reactor_side",
+    "west": "ohmworks:block/chemical_reactor_side",
+    "glow": "ohmworks:block/chemical_reactor_front_glow"
+  }
+}

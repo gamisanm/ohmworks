@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "ohmworks:block/shaft"
+    },
+    "axis=y": {
+      "model": "ohmworks:block/shaft"
+    },
+    "axis=z": {
+      "model": "ohmworks:block/shaft"
+    }
+  }
+}

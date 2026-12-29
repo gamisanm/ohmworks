@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:gears/bronze",
+    "#forge:gears/plastic",
+    "#forge:gears/stainless_steel",
+    "#forge:gears/steel",
+    "#forge:gears/titanium"
+  ]
+}

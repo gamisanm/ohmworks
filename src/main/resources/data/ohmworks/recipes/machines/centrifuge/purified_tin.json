@@ -1,0 +1,21 @@
+{
+  "type": "ohmworks:centrifuge",
+  "ingredients": [
+    {
+      "tag": "forge:purified_ores/tin",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:dust_tin",
+      "count": 1
+    },
+    {
+      "item": "ohmworks:dust_iron",
+      "count": 1,
+      "chance": 0.25
+    }
+  ],
+  "time": 300
+}

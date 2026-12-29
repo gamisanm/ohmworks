@@ -1,0 +1,17 @@
+{
+  "type": "ohmworks:caster",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/gold",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:plate_gold",
+      "count": 1
+    }
+  ],
+  "time": 80,
+  "circuit": 1
+}

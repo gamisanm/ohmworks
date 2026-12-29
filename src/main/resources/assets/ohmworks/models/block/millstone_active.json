@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "ohmworks:block/machine_casing",
+    "down": "ohmworks:block/machine_casing",
+    "up": "ohmworks:block/millstone_top",
+    "north": "ohmworks:block/millstone_front_active",
+    "south": "ohmworks:block/millstone_back",
+    "east": "ohmworks:block/millstone_side",
+    "west": "ohmworks:block/millstone_side"
+  }
+}

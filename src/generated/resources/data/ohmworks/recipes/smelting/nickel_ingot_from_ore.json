@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.9,
+  "ingredient": [
+    {
+      "item": "ohmworks:nickel_ore"
+    },
+    {
+      "item": "ohmworks:deepslate_nickel_ore"
+    }
+  ],
+  "result": "ohmworks:ingot_nickel"
+}

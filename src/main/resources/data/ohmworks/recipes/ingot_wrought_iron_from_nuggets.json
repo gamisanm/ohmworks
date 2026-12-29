@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NNN",
+    "NNN",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "tag": "forge:nuggets/wrought_iron"
+    }
+  },
+  "result": {
+    "item": "ohmworks:ingot_wrought_iron",
+    "count": 1
+  }
+}

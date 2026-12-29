@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PEP",
+    "GMG",
+    "PHP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "E": {
+      "item": "ohmworks:circuit"
+    },
+    "G": {
+      "tag": "forge:gears/steel"
+    },
+    "M": {
+      "item": "ohmworks:machine_casing"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    }
+  },
+  "result": {
+    "item": "ohmworks:repair_manipulator",
+    "count": 1
+  }
+}

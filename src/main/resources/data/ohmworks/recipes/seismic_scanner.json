@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " D ",
+    "PCP",
+    "PBP"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:compass"
+    },
+    "P": {
+      "tag": "forge:plates/iron"
+    },
+    "C": {
+      "item": "ohmworks:circuit"
+    },
+    "B": {
+      "item": "ohmworks:battery"
+    }
+  },
+  "result": {
+    "item": "ohmworks:seismic_scanner",
+    "count": 1
+  }
+}

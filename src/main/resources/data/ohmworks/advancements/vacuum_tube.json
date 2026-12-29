@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:vacuum_tube"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.vacuum_tube.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.vacuum_tube.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ohmworks:vacuum_tube"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "ohmworks:generator"
+}

@@ -1,0 +1,28 @@
+{
+  "type": "ohmworks:assembler",
+  "ingredients": [
+    {
+      "tag": "forge:wires/copper",
+      "count": 2
+    },
+    {
+      "tag": "forge:rods/iron",
+      "count": 1
+    },
+    {
+      "tag": "forge:plates/iron",
+      "count": 2
+    },
+    {
+      "tag": "forge:dusts/redstone",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:motor",
+      "count": 2
+    }
+  ],
+  "time": 200
+}

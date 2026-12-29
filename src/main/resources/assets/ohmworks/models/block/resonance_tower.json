@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "ohmworks:block/tower_frame",
+    "down": "ohmworks:block/tower_frame",
+    "up": "ohmworks:block/tower_frame",
+    "north": "ohmworks:block/resonance_tower_front",
+    "south": "ohmworks:block/tower_frame",
+    "east": "ohmworks:block/tower_frame",
+    "west": "ohmworks:block/tower_frame"
+  }
+}

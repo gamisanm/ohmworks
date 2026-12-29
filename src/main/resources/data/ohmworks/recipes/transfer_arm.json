@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SMS",
+    "GRG",
+    "PCP"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:rods/iron"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "G": {
+      "tag": "forge:gears/bronze"
+    },
+    "R": {
+      "item": "ohmworks:relay"
+    },
+    "P": {
+      "tag": "forge:plates/iron"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:transfer_arm",
+    "count": 1
+  }
+}

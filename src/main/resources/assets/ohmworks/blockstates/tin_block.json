@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "ohmworks:block/tin_block"
+    }
+  }
+}

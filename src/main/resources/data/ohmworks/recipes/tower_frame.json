@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TST",
+    "S S",
+    "TST"
+  ],
+  "key": {
+    "T": {
+      "tag": "forge:plates/titanium"
+    },
+    "S": {
+      "tag": "forge:plates/stainless_steel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:tower_frame",
+    "count": 4
+  }
+}

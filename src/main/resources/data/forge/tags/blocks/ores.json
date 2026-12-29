@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:ores/bauxite",
+    "#forge:ores/fluorite",
+    "#forge:ores/lead",
+    "#forge:ores/monazite",
+    "#forge:ores/nickel",
+    "#forge:ores/oil_shale",
+    "#forge:ores/rutile",
+    "#forge:ores/salt",
+    "#forge:ores/silver",
+    "#forge:ores/tin",
+    "#forge:ores/tungsten",
+    "#forge:ores/uranium"
+  ]
+}

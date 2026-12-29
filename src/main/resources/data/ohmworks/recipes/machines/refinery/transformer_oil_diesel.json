@@ -1,0 +1,17 @@
+{
+  "type": "ohmworks:refinery",
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:diesel",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:transformer_oil",
+      "amount": 900
+    }
+  ],
+  "time": 300,
+  "circuit": 1
+}

@@ -1,0 +1,13 @@
+{
+  "parent": "ohmworks:block/machine_glow",
+  "textures": {
+    "particle": "ohmworks:block/machine_casing",
+    "down": "ohmworks:block/machine_casing",
+    "up": "ohmworks:block/electric_furnace_top",
+    "north": "ohmworks:block/electric_furnace_front_active",
+    "south": "ohmworks:block/electric_furnace_back",
+    "east": "ohmworks:block/electric_furnace_side",
+    "west": "ohmworks:block/electric_furnace_side",
+    "glow": "ohmworks:block/electric_furnace_front_glow"
+  }
+}

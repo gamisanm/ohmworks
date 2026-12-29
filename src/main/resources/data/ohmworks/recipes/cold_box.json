@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AFA",
+    "FRF",
+    "AFA"
+  ],
+  "key": {
+    "A": {
+      "tag": "forge:plates/aluminium"
+    },
+    "F": {
+      "item": "ohmworks:fluid_pipe"
+    },
+    "R": {
+      "item": "ohmworks:radiator"
+    }
+  },
+  "result": {
+    "item": "ohmworks:cold_box",
+    "count": 1
+  }
+}

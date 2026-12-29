@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "ohmworks:plastic_panel_black",
+    "ohmworks:plastic_panel_blue",
+    "ohmworks:plastic_panel_brown",
+    "ohmworks:plastic_panel_cyan",
+    "ohmworks:plastic_panel_gray",
+    "ohmworks:plastic_panel_green",
+    "ohmworks:plastic_panel_light_blue",
+    "ohmworks:plastic_panel_lime",
+    "ohmworks:plastic_panel_magenta",
+    "ohmworks:plastic_panel_orange",
+    "ohmworks:plastic_panel_pink",
+    "ohmworks:plastic_panel_purple",
+    "ohmworks:plastic_panel_red",
+    "ohmworks:plastic_panel_silver",
+    "ohmworks:plastic_panel_white",
+    "ohmworks:plastic_panel_yellow"
+  ]
+}

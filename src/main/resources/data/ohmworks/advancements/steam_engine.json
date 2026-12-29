@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:steam_engine"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.steam_engine.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.steam_engine.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:steam_engine"
+      }
+    }
+  },
+  "parent": "ohmworks:boiler"
+}

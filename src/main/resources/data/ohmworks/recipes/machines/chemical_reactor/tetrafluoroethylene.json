@@ -1,0 +1,26 @@
+{
+  "type": "ohmworks:chemical_reactor",
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:hydrofluoric_acid",
+      "amount": 1000
+    },
+    {
+      "fluid": "ohmworks:chloroform",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:tetrafluoroethylene",
+      "amount": 500
+    },
+    {
+      "fluid": "ohmworks:chemical_waste",
+      "amount": 500
+    }
+  ],
+  "time": 300,
+  "energy": 480,
+  "tier": 2
+}

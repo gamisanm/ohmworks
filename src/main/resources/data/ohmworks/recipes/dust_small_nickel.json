@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "forge:dusts/nickel"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:dust_small_nickel",
+    "count": 4
+  }
+}

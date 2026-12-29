@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.9,
+  "ingredient": [
+    {
+      "item": "ohmworks:silver_ore"
+    },
+    {
+      "item": "ohmworks:deepslate_silver_ore"
+    }
+  ],
+  "result": "ohmworks:ingot_silver"
+}

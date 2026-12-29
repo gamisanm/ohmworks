@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:small_dusts/gold"
+    }
+  },
+  "result": {
+    "item": "ohmworks:dust_gold",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "ohmworks:hydroponics",
+  "ingredients": [
+    {
+      "item": "minecraft:melon_seeds",
+      "count": 1
+    },
+    {
+      "item": "ohmworks:fertilizer",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:melon",
+      "count": 9
+    },
+    {
+      "item": "minecraft:melon_seeds",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "time": 400
+}

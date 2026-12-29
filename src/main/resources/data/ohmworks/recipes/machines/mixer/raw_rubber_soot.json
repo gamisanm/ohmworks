@@ -1,0 +1,22 @@
+{
+  "type": "ohmworks:mixer",
+  "ingredients": [
+    {
+      "item": "ohmworks:soot",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:raw_rubber",
+      "count": 3
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:plant_oil",
+      "amount": 250
+    }
+  ],
+  "time": 200
+}

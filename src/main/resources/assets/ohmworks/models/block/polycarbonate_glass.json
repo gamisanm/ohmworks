@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "ohmworks:block/polycarbonate_glass"
+  },
+  "render_type": "minecraft:translucent"
+}

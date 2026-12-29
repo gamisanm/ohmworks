@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "formed=false": {
+      "model": "ohmworks:block/heat_casing"
+    },
+    "formed=true": {
+      "model": "ohmworks:block/heat_casing"
+    }
+  }
+}

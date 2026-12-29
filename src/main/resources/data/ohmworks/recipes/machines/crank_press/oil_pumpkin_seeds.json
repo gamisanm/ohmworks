@@ -1,0 +1,16 @@
+{
+  "type": "ohmworks:crank_press",
+  "ingredients": [
+    {
+      "item": "minecraft:pumpkin_seeds",
+      "count": 1
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:plant_oil",
+      "amount": 100
+    }
+  ],
+  "time": 80
+}

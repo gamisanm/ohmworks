@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ZPZ",
+    "PMP",
+    "ZPZ"
+  ],
+  "key": {
+    "Z": {
+      "tag": "forge:plates/zirconium"
+    },
+    "P": {
+      "tag": "forge:plates/stainless_steel"
+    },
+    "M": {
+      "item": "ohmworks:microcircuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:reactor_core",
+    "count": 1
+  }
+}

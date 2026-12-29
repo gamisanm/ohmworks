@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:cryogenic_plant"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.cryogenic_plant.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.cryogenic_plant.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:cryogenic_plant"
+      }
+    }
+  },
+  "parent": "ohmworks:microcircuit"
+}

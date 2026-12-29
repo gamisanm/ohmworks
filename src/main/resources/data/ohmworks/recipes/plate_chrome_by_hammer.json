@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ohmworks:forge_hammer"
+    },
+    {
+      "tag": "forge:ingots/chrome"
+    },
+    {
+      "tag": "forge:ingots/chrome"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:plate_chrome",
+    "count": 1
+  }
+}

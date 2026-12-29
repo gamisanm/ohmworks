@@ -1,0 +1,20 @@
+{
+  "type": "ohmworks:mixer",
+  "ingredients": [
+    {
+      "tag": "forge:dusts/gold",
+      "count": 1
+    },
+    {
+      "tag": "forge:dusts/silver",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:dust_electrum",
+      "count": 2
+    }
+  ],
+  "time": 100
+}

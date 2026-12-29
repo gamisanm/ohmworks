@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WPW",
+    "WWW"
+  ],
+  "key": {
+    "W": {
+      "tag": "forge:wires/nickel"
+    },
+    "P": {
+      "tag": "forge:plates/invar"
+    }
+  },
+  "result": {
+    "item": "ohmworks:heating_coil",
+    "count": 1
+  }
+}

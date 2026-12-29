@@ -1,0 +1,21 @@
+{
+  "type": "ohmworks:cracker",
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:naphtha",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:benzene",
+      "amount": 400
+    },
+    {
+      "fluid": "ohmworks:hydrogen",
+      "amount": 400
+    }
+  ],
+  "time": 300,
+  "energy": 256
+}

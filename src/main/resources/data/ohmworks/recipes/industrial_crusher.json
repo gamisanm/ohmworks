@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GEG",
+    "MCM",
+    "GDG"
+  ],
+  "key": {
+    "G": {
+      "tag": "forge:gears/steel"
+    },
+    "E": {
+      "item": "ohmworks:advanced_circuit"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "C": {
+      "item": "ohmworks:crusher"
+    },
+    "D": {
+      "tag": "forge:gems/diamond"
+    }
+  },
+  "result": {
+    "item": "ohmworks:industrial_crusher",
+    "count": 1
+  }
+}

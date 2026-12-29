@@ -1,0 +1,25 @@
+{
+  "type": "ohmworks:cracker",
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:tar",
+      "amount": 1000
+    },
+    {
+      "fluid": "ohmworks:hydrogen",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:fuel_oil",
+      "amount": 500
+    },
+    {
+      "fluid": "ohmworks:diesel",
+      "amount": 300
+    }
+  ],
+  "time": 400,
+  "energy": 256
+}

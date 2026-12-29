@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "forge:wires/nichrome"
+    },
+    {
+      "tag": "forge:wires/nichrome"
+    },
+    {
+      "tag": "forge:plates/iron"
+    },
+    {
+      "item": "ohmworks:firebrick"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:spare_heater_nichrome",
+    "count": 1
+  }
+}

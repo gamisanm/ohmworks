@@ -1,0 +1,22 @@
+{
+  "type": "ohmworks:induction_furnace",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/steel",
+      "count": 3
+    },
+    {
+      "tag": "forge:silicon",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:ingot_silicon_steel",
+      "count": 3
+    }
+  ],
+  "time": 300,
+  "energy": 384,
+  "tier": 2
+}

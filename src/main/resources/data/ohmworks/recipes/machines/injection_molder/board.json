@@ -1,0 +1,21 @@
+{
+  "type": "ohmworks:injection_molder",
+  "ingredients": [
+    {
+      "item": "ohmworks:pvc_pellets",
+      "count": 1
+    },
+    {
+      "tag": "forge:foils/copper",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:plastic_board",
+      "count": 3
+    }
+  ],
+  "time": 160,
+  "circuit": 32
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ohmworks:gold_cable"
+    },
+    {
+      "item": "ohmworks:gold_cable"
+    },
+    {
+      "item": "ohmworks:gold_cable"
+    },
+    {
+      "item": "ohmworks:gold_cable"
+    },
+    {
+      "tag": "forge:rubber"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:insulated_gold_cable",
+    "count": 4
+  }
+}

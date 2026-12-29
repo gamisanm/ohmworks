@@ -1,0 +1,13 @@
+{
+  "parent": "ohmworks:block/machine_glow",
+  "textures": {
+    "particle": "ohmworks:block/machine_casing",
+    "down": "ohmworks:block/machine_casing",
+    "up": "ohmworks:block/controller_top",
+    "north": "ohmworks:block/controller_front_active",
+    "south": "ohmworks:block/controller_back",
+    "east": "ohmworks:block/controller_side",
+    "west": "ohmworks:block/controller_side",
+    "glow": "ohmworks:block/controller_front_glow"
+  }
+}

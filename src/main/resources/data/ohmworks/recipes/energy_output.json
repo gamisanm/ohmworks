@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LCL",
+    "W W"
+  ],
+  "key": {
+    "W": {
+      "item": "ohmworks:gold_cable"
+    },
+    "L": {
+      "item": "ohmworks:coil"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:energy_output",
+    "count": 1
+  }
+}

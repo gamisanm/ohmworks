@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:nuggets/aluminium",
+    "#forge:nuggets/bronze",
+    "#forge:nuggets/chrome",
+    "#forge:nuggets/copper",
+    "#forge:nuggets/electrum",
+    "#forge:nuggets/invar",
+    "#forge:nuggets/lead",
+    "#forge:nuggets/nichrome",
+    "#forge:nuggets/nickel",
+    "#forge:nuggets/silver",
+    "#forge:nuggets/steel",
+    "#forge:nuggets/tin",
+    "#forge:nuggets/titanium",
+    "#forge:nuggets/tungsten",
+    "#forge:nuggets/wrought_iron"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PTP",
+    "CMC",
+    "PWP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/iron"
+    },
+    "T": {
+      "item": "ohmworks:gas_pipe"
+    },
+    "C": {
+      "item": "ohmworks:circuit"
+    },
+    "M": {
+      "item": "ohmworks:machine_casing"
+    },
+    "W": {
+      "tag": "forge:wires/gold"
+    }
+  },
+  "result": {
+    "item": "ohmworks:fuel_cell",
+    "count": 1
+  }
+}

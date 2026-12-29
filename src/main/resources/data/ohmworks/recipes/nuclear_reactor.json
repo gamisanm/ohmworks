@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ZMZ",
+    "KCK",
+    "ZMZ"
+  ],
+  "key": {
+    "Z": {
+      "tag": "forge:plates/zirconium"
+    },
+    "M": {
+      "item": "ohmworks:microcircuit"
+    },
+    "K": {
+      "item": "ohmworks:concrete"
+    },
+    "C": {
+      "item": "ohmworks:reactor_core"
+    }
+  },
+  "result": {
+    "item": "ohmworks:nuclear_reactor",
+    "count": 1
+  }
+}

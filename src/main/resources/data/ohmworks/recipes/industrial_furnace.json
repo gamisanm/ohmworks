@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "KEK",
+    "KFK",
+    "PPP"
+  ],
+  "key": {
+    "K": {
+      "item": "ohmworks:heating_coil"
+    },
+    "E": {
+      "item": "ohmworks:advanced_circuit"
+    },
+    "F": {
+      "item": "ohmworks:electric_furnace"
+    },
+    "P": {
+      "tag": "forge:plates/steel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:industrial_furnace",
+    "count": 1
+  }
+}

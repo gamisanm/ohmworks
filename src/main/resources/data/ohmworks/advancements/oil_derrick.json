@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:oil_derrick"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.oil_derrick.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.oil_derrick.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:oil_derrick"
+      }
+    }
+  },
+  "parent": "ohmworks:prospect"
+}

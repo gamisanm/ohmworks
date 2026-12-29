@@ -1,0 +1,24 @@
+{
+  "type": "ohmworks:electrolytic_bath",
+  "ingredients": [
+    {
+      "tag": "forge:purified_ores/copper",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:ingot_electrolytic_copper",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:sulfuric_acid",
+      "amount": 100
+    }
+  ],
+  "time": 300,
+  "energy": 256,
+  "tier": 2
+}

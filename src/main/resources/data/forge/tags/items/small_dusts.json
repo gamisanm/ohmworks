@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:small_dusts/aluminium",
+    "#forge:small_dusts/bronze",
+    "#forge:small_dusts/chrome",
+    "#forge:small_dusts/coal",
+    "#forge:small_dusts/copper",
+    "#forge:small_dusts/electrum",
+    "#forge:small_dusts/gold",
+    "#forge:small_dusts/invar",
+    "#forge:small_dusts/iron",
+    "#forge:small_dusts/lead",
+    "#forge:small_dusts/nichrome",
+    "#forge:small_dusts/nickel",
+    "#forge:small_dusts/silver",
+    "#forge:small_dusts/steel",
+    "#forge:small_dusts/tin",
+    "#forge:small_dusts/titanium",
+    "#forge:small_dusts/tungsten",
+    "#forge:small_dusts/uranium",
+    "#forge:small_dusts/wrought_iron"
+  ]
+}

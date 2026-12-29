@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "PMP",
+    "WWW"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:white_wool"
+    },
+    "P": {
+      "tag": "forge:plates/aluminium"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    }
+  },
+  "result": {
+    "item": "ohmworks:cleanroom_filter",
+    "count": 2
+  }
+}

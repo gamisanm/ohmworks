@@ -1,0 +1,20 @@
+{
+  "type": "ohmworks:alloy_smelter",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/gold",
+      "count": 1
+    },
+    {
+      "tag": "forge:ingots/silver",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:ingot_electrum",
+      "count": 2
+    }
+  ],
+  "time": 300
+}

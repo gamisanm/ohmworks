@@ -1,0 +1,21 @@
+{
+  "type": "ohmworks:millstone",
+  "ingredients": [
+    {
+      "tag": "forge:ores/silver",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:crushed_silver",
+      "count": 1
+    },
+    {
+      "item": "ohmworks:crushed_silver",
+      "count": 1,
+      "chance": 0.5
+    }
+  ],
+  "time": 200
+}

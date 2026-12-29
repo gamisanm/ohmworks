@@ -1,0 +1,22 @@
+{
+  "type": "ohmworks:chemical_reactor",
+  "ingredients": [
+    {
+      "tag": "forge:dusts/salt",
+      "count": 4
+    },
+    {
+      "tag": "forge:dusts/coal",
+      "count": 1
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:liquid_sodium",
+      "amount": 500
+    }
+  ],
+  "time": 300,
+  "energy": 1024,
+  "tier": 3
+}

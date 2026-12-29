@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "KWK",
+    "CTC",
+    "KEK"
+  ],
+  "key": {
+    "K": {
+      "item": "ohmworks:concrete"
+    },
+    "W": {
+      "item": "ohmworks:water_turbine"
+    },
+    "C": {
+      "item": "ohmworks:transistor_circuit"
+    },
+    "T": {
+      "item": "ohmworks:turbine_casing"
+    },
+    "E": {
+      "item": "ohmworks:insulated_aluminium_cable"
+    }
+  },
+  "result": {
+    "item": "ohmworks:hydro_turbine",
+    "count": 1
+  }
+}

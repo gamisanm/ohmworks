@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RRR",
+    "GCG",
+    "PPP"
+  ],
+  "key": {
+    "R": {
+      "tag": "forge:rods/wrought_iron"
+    },
+    "G": {
+      "tag": "forge:gears/bronze"
+    },
+    "C": {
+      "item": "ohmworks:bronze_casing"
+    },
+    "P": {
+      "tag": "forge:plates/bronze"
+    }
+  },
+  "result": {
+    "item": "ohmworks:lathe",
+    "count": 1
+  }
+}
