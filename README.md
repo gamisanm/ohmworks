@@ -6,6 +6,8 @@
 
 Ohmworks is a standalone industrial tech mod for Minecraft 1.12.2 (Forge). It has its own energy (EU), five **voltage classes (I–V)**, 64 machines, multiblock power stations, real ore deposits, oil and plastics, farming, logistics, and a final goal to work towards. It needs no other mods.
 
+> **Minecraft 1.20.1 (Forge):** the 1.20.1 version (2.x) is in the [`1.20.1` branch](https://github.com/gamisanm/ohmworks/tree/1.20.1). This branch (`main`) is the 1.12.2 version.
+
 Every stage has a reason to exist. Small generators stop being enough, so you build stations. Stations are far from your factory, so you string up power lines. The grid grows past what one substation can handle, so you balance load and heat. At the end, you cut the cables entirely.
 
 ---
