@@ -153,7 +153,36 @@ public class JeiPlugin implements IModPlugin {
                 }
                 return areas;
             }
+
+            /** The progress arrow (or flame) opens the recipes of the machine whose window it is. */
+            @Override
+            public java.util.Collection<mezz.jei.api.gui.handlers.IGuiClickableArea> getGuiClickableAreas(GuiMachine gui,
+                    double mouseX, double mouseY) {
+                Rectangle mark = gui.getMenu().layout.mark;
+                RecipeType<?> type = recipesOf(gui.getMenu().tile);
+                if (mark == null || type == null) {
+                    return List.of();
+                }
+                int width = gui.getMenu().layout.arrow ? 24 : 14;
+                int height = gui.getMenu().layout.arrow ? 16 : 14;
+                return List.of(mezz.jei.api.gui.handlers.IGuiClickableArea.createBasic(mark.x, mark.y, width, height, type));
+            }
         });
+    }
+
+    /** The JEI recipe list a machine works from, or null if it has none to show. */
+    @javax.annotation.Nullable
+    private static RecipeType<?> recipesOf(mods.ohmworks.tile.TileEnergy tile) {
+        if (tile instanceof mods.ohmworks.tile.TileProcessor processor) {
+            if (processor.map == RecipeMap.ELECTRIC_FURNACE) {
+                return RecipeTypes.SMELTING;
+            }
+            return shown(processor.map) ? type(processor.map) : null;
+        }
+        if (tile instanceof mods.ohmworks.tile.TileGenerator) {
+            return RecipeTypes.FUELING;
+        }
+        return null;
     }
 
     private static int cellX(int cell, int columns) {
@@ -285,6 +314,24 @@ public class JeiPlugin implements IModPlugin {
                         mods.ohmworks.energy.PowerClass.values()[Math.min(4, recipe.tier - 1)].translationKey()));
                 g.drawString(font, tier, 150 - font.width(tier), 32, 0xA04020, false);
             }
+        }
+
+        /** Hovering the class says what it asks of the machine. */
+        @Override
+        public List<Component> getTooltipStrings(Wrapper wrapper, IRecipeSlotsView slots, double mouseX, double mouseY) {
+            Recipe recipe = wrapper.recipe;
+            if (recipe.tier <= 1) {
+                return List.of();
+            }
+            String name = I18n.get(mods.ohmworks.energy.PowerClass.values()[Math.min(4, recipe.tier - 1)].translationKey());
+            int width = Minecraft.getInstance().font.width(I18n.get("jei.ohmworks.tier", name));
+            if (mouseX < 150 - width || mouseX > 150 || mouseY < 31 || mouseY > 41) {
+                return List.of();
+            }
+            return List.of(Component.translatable("jei.ohmworks.tier", name).withStyle(net.minecraft.ChatFormatting.GOLD),
+                    Component.translatable("jei.ohmworks.tier_tip.1", name),
+                    Component.translatable("jei.ohmworks.tier_tip.2").withStyle(net.minecraft.ChatFormatting.GRAY),
+                    Component.translatable("jei.ohmworks.tier_tip.3").withStyle(net.minecraft.ChatFormatting.GRAY));
         }
     }
 

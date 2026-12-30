@@ -289,7 +289,7 @@ public class GuiMachine extends LegacyScreen<ContainerMachine> {
         sides.translate(leftPos, topPos);
         parts.translate(leftPos, topPos);
         if (dispatcher() || controller()) {
-            Rectangle control = new Rectangle(dispatcher() ? CONTROL : ControllerPanel.AREA);
+            Rectangle control = new Rectangle(dispatcher() ? CONTROL : ControllerPanel.area());
             control.translate(leftPos, topPos);
             return Arrays.asList(sides, parts, control);
         }
@@ -389,9 +389,11 @@ public class GuiMachine extends LegacyScreen<ContainerMachine> {
         MachineSide side = sideAt(mouseX, mouseY);
         int control = controlAt(mouseX, mouseY);
         int rule = controller() ? ControllerPanel.button(mouseX - leftPos, mouseY - topPos, button, isShiftKeyDown()) : -1;
-        if (rule >= 0) {
+        if (controller() && ControllerPanel.overToggle(mouseX - leftPos, mouseY - topPos)) {
+            ControllerPanel.open = !ControllerPanel.open;
+        } else if (rule >= 0) {
             sendButton(rule);
-        } else if (controller() && isOver(ControllerPanel.AREA, mouseX, mouseY)) {
+        } else if (controller() && isOver(ControllerPanel.area(), mouseX, mouseY)) {
             return true;
         } else if (dispatcher() && rowCount() > VISIBLE && (isOver(control(ARROW_X, ROW_TOP - 13, 10, 10), mouseX, mouseY)
                 || isOver(control(PLUS_X, ROW_TOP - 13, 10, 10), mouseX, mouseY))) {
@@ -472,7 +474,13 @@ public class GuiMachine extends LegacyScreen<ContainerMachine> {
             }
             String name = I18n.get(parts[i].translationKey());
             String percent = condition * 100 / TileEnergy.INTEGRITY + "%";
-            fontRenderer.drawString(name, bx, by - 9, 0x404040);
+            // the name gives way to the percentage: squeezed into what is left of the line
+            int room = width - fontRenderer.getStringWidth(percent) - 3;
+            if (fontRenderer.getStringWidth(name) > room) {
+                fontRenderer.drawStringSqueezed(name, bx, by - 9, 0x404040, room);
+            } else {
+                fontRenderer.drawString(name, bx, by - 9, 0x404040);
+            }
             fontRenderer.drawString(percent, bx + width - fontRenderer.getStringWidth(percent), by - 9,
                     condition < TileEnergy.WORN ? partColor(condition) & 0xFFFFFF : 0x404040);
         }
@@ -552,6 +560,9 @@ public class GuiMachine extends LegacyScreen<ContainerMachine> {
         int progress = data(ContainerMachine.PROGRESS);
         int max = Math.max(1, data(ContainerMachine.PROGRESS_MAX));
         java.awt.Rectangle mark = container.layout.mark;
+        if (container.tile instanceof mods.ohmworks.tile.TileRemediation) {
+            mark = null; // it shows no progress, and its text runs across where the flame would be
+        }
         if (mark != null && container.layout.arrow) {
             drawTexturedModalRect(leftPos + mark.x, topPos + mark.y, 176, 72, 24, 16);
             drawTexturedModalRect(leftPos + mark.x, topPos + mark.y, 200, 72, Math.min(24, 24 * progress / max), 16);
@@ -827,7 +838,7 @@ public class GuiMachine extends LegacyScreen<ContainerMachine> {
     /** Lines in the space between the energy bar and a grid of slots, wrapped to fit, from the top down. */
     private void left(String text, int y) {
         int to = imageWidth - 8;
-        for (java.awt.Rectangle box : container.layout.boxes()) {
+        for (java.awt.Rectangle box : boxes()) {
             if (box.x > 26) {
                 to = Math.min(to, box.x - 2);
             }
@@ -858,10 +869,19 @@ public class GuiMachine extends LegacyScreen<ContainerMachine> {
         centered(options[options.length - 1], y);
     }
 
+    /** What text keeps clear of: the layout's boxes, less a progress mark the window does not draw. */
+    private java.util.List<java.awt.Rectangle> boxes() {
+        java.util.List<java.awt.Rectangle> boxes = container.layout.boxes();
+        if (container.tile instanceof mods.ohmworks.tile.TileRemediation) {
+            boxes.remove(container.layout.mark);
+        }
+        return boxes;
+    }
+
     /** From where to where a line of text at this height is clear of slots and tanks. */
     private int[] gap(int y) {
         int from = 8, to = imageWidth - 8;
-        for (java.awt.Rectangle box : container.layout.boxes()) {
+        for (java.awt.Rectangle box : boxes()) {
             if (box.y < y + 9 && box.y + box.height > y - 1) {
                 if (box.x + box.width / 2 < imageWidth / 2) {
                     from = Math.max(from, box.x + box.width + 2);
@@ -876,7 +896,7 @@ public class GuiMachine extends LegacyScreen<ContainerMachine> {
     /** Centred in the window, or in the gap the slots and tanks leave on this line when they are in the way. */
     private void centered(String text, int y, int color) {
         int width = fontRenderer.getStringWidth(text), from = 8, to = imageWidth - 8;
-        for (java.awt.Rectangle box : container.layout.boxes()) {
+        for (java.awt.Rectangle box : boxes()) {
             if (box.y < y + 9 && box.y + box.height > y - 1) {
                 if (box.x + box.width / 2 < imageWidth / 2) {
                     from = Math.max(from, box.x + box.width + 2);
@@ -884,6 +904,19 @@ public class GuiMachine extends LegacyScreen<ContainerMachine> {
                     to = Math.min(to, box.x - 2);
                 }
             }
+        }
+        if (width > to - from) {
+            // wider than the clear gap on this line: squeezed into it, or into the window if the gap is too narrow
+            if (width <= imageWidth - 16 && to - from < 60) {
+                text(text, (imageWidth - width) / 2, y, color);
+                return;
+            }
+            int left = to - from >= 60 ? from : 8, room = to - from >= 60 ? to - from : imageWidth - 16;
+            fontRenderer.drawStringSqueezed(text, left, y, color, room);
+            if (audit != null) {
+                audit.add(new java.awt.Rectangle(left, y, room, 8));
+            }
+            return;
         }
         int x = to - from >= width ? (from + to - width) / 2 : (imageWidth - width) / 2;
         text(text, x, y, color);
@@ -904,7 +937,7 @@ public class GuiMachine extends LegacyScreen<ContainerMachine> {
     /** For the self test: what in the open window's text collides with its slots or tanks, or sticks out. */
     public java.util.List<String> textProblems() {
         java.util.List<String> found = new java.util.ArrayList<>();
-        java.util.List<java.awt.Rectangle> boxes = container.layout.boxes();
+        java.util.List<java.awt.Rectangle> boxes = boxes();
         for (java.awt.Rectangle r : audit) {
             if (r.x < 7 || r.x + r.width > imageWidth - 7) {
                 found.add("text at " + r.x + "," + r.y + " width " + r.width + " sticks out");

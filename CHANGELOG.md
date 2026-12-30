@@ -1,5 +1,35 @@
 # Changelog
 
+## [2.5.0] — Minecraft 1.20.1
+Shafts and belts get a real look, and a round of fixes found while playing.
+
+**Note for existing worlds:** the resonance tower now has a pane of polycarbonate glass in front of each insulator
+stack (24 blocks in all). A tower built before this version stops being formed until the glass is added.
+
+**Shafts and belts**
+- Shafts are round, with a keyway that shows them turning, a joint where two shafts meet and a collar at each end.
+- A shaft linked by a belt carries a spoked pulley, and the belt is a leather band that wraps both pulleys and
+  runs while they turn.
+
+**Windows and JEI**
+- Clicking the progress arrow of a machine opens its recipes in JEI (furnace recipes for the electric and
+  industrial furnaces, fuels for the generators).
+- Hovering the class of a recipe in JEI explains it: only a machine of that class or higher makes it, a multiblock
+  takes its class from its best energy input hatch, and each class above the recipe doubles how many it makes at
+  once.
+- The rules panel of the controller can be folded away and opened again; it stays as you left it.
+- Text no longer runs over energy bars, tanks or other text: lines that do not fit between them are narrowed to the
+  room there is (the controller's hint, the remediation station, long part names in the parts panel), and lines
+  wider than the window (such as the average output of the distribution board and the substation) no longer run
+  past its border.
+
+**Models**
+- The transfer arm's boom and gripper stay inside its own block instead of reaching into the next one.
+- The gas holder's top no longer flickers when you move.
+
+**Fixes**
+- Fixed an error in the client log when a multiblock port received an empty update.
+
 ## [2.4.0] — Minecraft 1.20.1
 A graphics update: machines, items and windows have a new look. Nothing changes in how the mod plays, and worlds
 from 2.0.x load as they are.

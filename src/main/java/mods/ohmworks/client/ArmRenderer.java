@@ -41,10 +41,10 @@ public class ArmRenderer extends SideRenderer<TileTransferArm> {
 
         box(buffer, dark, pivot, d, up, s, -2.5, 2.5, 6, 8, -2.5, 2.5, sky, block);     // the turret
         box(buffer, orange, pivot, d, up, s, -1, 1, 8, 13, -1, 1, sky, block);          // the upright
-        box(buffer, orange, pivot, d, up, s, -1.5, 9, 12, 14, -1, 1, sky, block);       // the boom
-        box(buffer, steel, pivot, d, up, s, 7.5, 9.5, 9, 12, -1.5, 1.5, sky, block);    // the wrist
-        box(buffer, steel, pivot, d, up, s, 7, 10, 7, 9, -2, -1.2, sky, block);         // the fingers
-        box(buffer, steel, pivot, d, up, s, 7, 10, 7, 9, 1.2, 2, sky, block);
+        box(buffer, orange, pivot, d, up, s, -1.5, 7, 12, 14, -1, 1, sky, block);       // the boom, inside the block: a neighbour is never cut into
+        box(buffer, steel, pivot, d, up, s, 5.5, 7.5, 9, 12, -1.5, 1.5, sky, block);    // the wrist
+        box(buffer, steel, pivot, d, up, s, 5, 7.8, 7, 9, -2, -1.2, sky, block);        // the fingers
+        box(buffer, steel, pivot, d, up, s, 5, 7.8, 7, 9, 1.2, 2, sky, block);
     }
 
 

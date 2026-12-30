@@ -168,7 +168,8 @@ public class TilePort extends BlockEntity implements IEuHandler, mods.ohmworks.s
 
     @Override
     public void onDataPacket(Connection network, ClientboundBlockEntityDataPacket packet) {
-        load(packet.getTag());
+        // the packet carries no tag when there was nothing to send (a port of no structure)
+        load(packet.getTag() != null ? packet.getTag() : new CompoundTag());
         mods.ohmworks.client.ClientHooks.redraw(worldPosition, 1);
     }
 

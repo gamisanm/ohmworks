@@ -76,14 +76,22 @@ def electrolyzer():
 def gas_holder():
     return {'side': 'gas_holder_side', 'top': 'gas_holder_top', 'dark': 'steel_casing', 'metal': 'machine_casing'}, [
         box((0, 0, 0), (16, 1, 16), '#dark'),
-        front_panel((3, 1, 1), (13, 15, 15), '#side'),
+        # The body is a cross: a wide box and, in front and behind it, a strip each. Two whole boxes crossing
+        # would share their top in one plane and flicker against each other.
         box((1, 1, 3), (15, 15, 13), '#side', up='#top', down='#side'),
+        box((3, 1, 1), (13, 15, 3), '#side', north=('#front', FULL), south=None),
+        box((3, 1, 13), (13, 15, 15), '#side', north=None),
         box((4, 15, 4), (12, 16, 12), '#metal'),
-        box((2.5, 2, 0.5), (13.5, 3, 15.5), '#dark'),
-        box((0.5, 2, 2.5), (15.5, 3, 13.5), '#dark'),
-        box((2.5, 13, 0.5), (13.5, 14, 15.5), '#dark'),
-        box((0.5, 13, 2.5), (15.5, 14, 13.5), '#dark'),
+        *band(2, 3),
+        *band(13, 14),
     ]
+
+
+def band(y1, y2):
+    """A steel band round the gas holder's cross-shaped body, in three pieces that do not overlap."""
+    return [box((0.5, y1, 2.5), (15.5, y2, 13.5), '#dark'),
+            box((2.5, y1, 0.5), (13.5, y2, 2.5), '#dark', south=None),
+            box((2.5, y1, 13.5), (13.5, y2, 15.5), '#dark', north=None)]
 
 
 def transformer(name, big):

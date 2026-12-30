@@ -300,10 +300,11 @@ public final class Pattern {
 
     /**
      * The resonance tower: a concrete foundation 5 by 5, two rings of tower frame, a column six high of frame corners
-     * and insulator stacks round a resonance coil, a cap, and the resonator on top.
+     * and insulator stacks round a resonance coil, each stack behind a pane of polycarbonate glass, a cap, and the
+     * resonator on top.
      */
     public static Pattern resonanceTower() {
-        String[] column = {"     ", " #I# ", " IRI ", " #I# ", "     "};
+        String[] column = {"  G  ", " #I# ", "GIRIG", " #I# ", "  G  "};
         return new Pattern(ModContent.TOWER_FRAME,
                 new String[] {"KKKKK", "KKKKK", "KKKKK", "KKKKK", "KKKKK"},
                 new String[] {"##C##", "#   #", "#   #", "#   #", "#####"},
@@ -312,7 +313,8 @@ public final class Pattern {
                 new String[] {"     ", " ### ", " #R# ", " ### ", "     "},
                 new String[] {"     ", "     ", "  E  ", "     ", "     "})
                 .with('K', ModContent.CONCRETE).with('I', ModContent.INSULATOR_STACK)
-                .with('R', ModContent.RESONANCE_COIL).with('E', ModContent.RESONATOR);
+                .with('R', ModContent.RESONANCE_COIL).with('E', ModContent.RESONATOR)
+                .with('G', ModContent.POLYCARBONATE_GLASS);
     }
 
     /** The heat exchanger: heat-resistant casings four deep around two bundles of boiler tubes lying in a row. */

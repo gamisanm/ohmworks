@@ -21,6 +21,22 @@ import net.minecraft.ChatFormatting;
 final class ControllerPanel {
 
     static final Rectangle AREA = new Rectangle(174, 4, 124, 162);
+    /** The panel folded away: a tab at its top left corner. */
+    static final Rectangle TAB = new Rectangle(174, 4, 18, 20);
+    /** The fold button in the panel's title line. */
+    static final Rectangle FOLD = new Rectangle(AREA.x + AREA.width - 16, AREA.y + 4, 11, 11);
+    /** Stays as the player left it while going from controller to controller. */
+    static boolean open = true;
+
+    /** What the panel takes of the screen right of the window now, open or folded. */
+    static Rectangle area() {
+        return open ? AREA : TAB;
+    }
+
+    /** Whether a click there folds or unfolds the panel. */
+    static boolean overToggle(int x, int y) {
+        return (open ? FOLD : TAB).contains(x, y);
+    }
     private static final int TOP = 16, RULE = 36, LINE = 12, BOX = 11;
     /** Boxes: field, line, x, width. */
     private static final int[][] BOXES = {
@@ -56,6 +72,9 @@ final class ControllerPanel {
 
     /** The rule and box under the mouse, as {rule, field}, or null. */
     private static int[] at(int x, int y) {
+        if (!open) {
+            return null;
+        }
         for (int rule = 0; rule < TileController.RULES; rule++) {
             for (int[] b : BOXES) {
                 if (box(rule, b).contains(x, y)) {
@@ -117,12 +136,16 @@ final class ControllerPanel {
     }
 
     void draw(int mouseX, int mouseY) {
-        Rectangle c = AREA;
-        font.drawRect(c.x, c.y, c.x + c.width, c.y + c.height, 0xFF000000);
-        font.drawRect(c.x + 1, c.y + 1, c.x + c.width - 1, c.y + c.height - 1, 0xFFFFFFFF);
-        font.drawRect(c.x + 2, c.y + 2, c.x + c.width - 1, c.y + c.height - 1, 0xFF555555);
-        font.drawRect(c.x + 2, c.y + 2, c.x + c.width - 2, c.y + c.height - 2, 0xFFC6C6C6);
+        Rectangle c = area();
+        boolean overToggle = overToggle(mouseX, mouseY);
+        if (!open) {
+            frame(c);
+            button(c.x + 4, c.y + 5, "<", overToggle);
+            return;
+        }
+        frame(c);
         font.drawString(I18n.get("gui.ohmworks.ctrl.title"), c.x + 6, c.y + 6, 0x404040);
+        button(FOLD.x, FOLD.y, ">", overToggle);
         int[] hover = at(mouseX, mouseY);
         for (int rule = 0; rule < TileController.RULES; rule++) {
             int top = c.y + TOP + RULE * rule;
@@ -154,6 +177,20 @@ final class ControllerPanel {
         }
     }
 
+    private void frame(Rectangle c) {
+        font.drawRect(c.x, c.y, c.x + c.width, c.y + c.height, 0xFF000000);
+        font.drawRect(c.x + 1, c.y + 1, c.x + c.width - 1, c.y + c.height - 1, 0xFFFFFFFF);
+        font.drawRect(c.x + 2, c.y + 2, c.x + c.width - 1, c.y + c.height - 1, 0xFF555555);
+        font.drawRect(c.x + 2, c.y + 2, c.x + c.width - 2, c.y + c.height - 2, 0xFFC6C6C6);
+    }
+
+    /** A small square button with a sign on it, like the rule boxes. */
+    private void button(int x, int y, String sign, boolean lit) {
+        font.drawRect(x, y, x + BOX, y + BOX, 0xFF373737);
+        font.drawRect(x + 1, y + 1, x + BOX - 1, y + BOX - 1, lit ? 0xFFA8B8E0 : 0xFF8B8B8B);
+        font.drawString(sign, x + (BOX - font.getStringWidth(sign)) / 2 + 1, y + 2, 0xFFFFFF);
+    }
+
     private String fit(String text, int width) {
         return font.trimStringToWidth(text, width);
     }
@@ -161,6 +198,10 @@ final class ControllerPanel {
     List<String> tooltip(int mouseX, int mouseY) {
         int[] hit = at(mouseX, mouseY);
         List<String> lines = new ArrayList<>();
+        if (overToggle(mouseX, mouseY)) {
+            lines.add(I18n.get(open ? "gui.ohmworks.ctrl.fold" : "gui.ohmworks.ctrl.unfold"));
+            return lines;
+        }
         if (hit == null) {
             return lines;
         }
