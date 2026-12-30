@@ -83,7 +83,7 @@ def hexrgb(h):
 
 def render(text, top, bottom, side, cell=12, depth=None, seed=7, bolts=None):
     """One blocky title: RGBA image of the text, the face shading from `top` to `bottom`, extruded in `side`."""
-    g = grid(text)
+    g = text if isinstance(text, np.ndarray) else grid(text)
     rows, cols = g.shape
     depth = depth or max(3, int(cell * 1.5))
     outline = max(2, cell // 3)
