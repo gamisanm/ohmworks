@@ -80,6 +80,12 @@ public class TileTransformer extends TileSource {
         return new SideMode[] {SideMode.BOTH, SideMode.OFF};
     }
 
+    /** A store or a link in the grid: standing still is no fault. (The solar panel tells its weather itself.) */
+    @Override
+    public Idle idle() {
+        return frame != null && !frame.isFormed() ? Idle.NOT_FORMED : Idle.NONE;
+    }
+
     @Override
     protected boolean work() {
         int before = energy;

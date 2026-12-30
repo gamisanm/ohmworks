@@ -190,6 +190,12 @@ public class TileQuarry extends TileEnergy {
         return false;
     }
 
+    /** Without an area or when done its own window says so; else the usual reasons. */
+    @Override
+    public Idle idle() {
+        return min == null || done ? Idle.NONE : super.idle(); // its window already says it has no area or is done
+    }
+
     @Override
     protected boolean work() {
         digging = false;

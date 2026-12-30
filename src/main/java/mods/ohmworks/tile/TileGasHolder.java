@@ -19,6 +19,12 @@ public class TileGasHolder extends TileEnergy {
         super(pos, state, 0, new Slots(0, 0, 0, 0), Tanks.store(SIZE, ModFluids::isGas), null);
     }
 
+    /** A store or a link in the grid: standing still is no fault. (The solar panel tells its weather itself.) */
+    @Override
+    public Idle idle() {
+        return frame != null && !frame.isFormed() ? Idle.NOT_FORMED : Idle.NONE;
+    }
+
     @Override
     protected boolean work() {
         return false;

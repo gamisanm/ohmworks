@@ -520,11 +520,62 @@ public class GuiMachine extends LegacyScreen<ContainerMachine> {
         return I18n.get(container.tile.rateKey(), FE_KEYS.contains(container.tile.rateKey()) ? rate * mods.ohmworks.ModSettings.FE_PER_UNIT : rate);
     }
 
+    /** Why the machine stands still, as the server says, or null when it works or has nothing to tell. */
+    @Nullable
+    private String idleText() {
+        int code = data(ContainerMachine.IDLE);
+        mods.ohmworks.tile.Idle[] all = mods.ohmworks.tile.Idle.values();
+        int index = code & 0xFF;
+        if (index <= 0 || index >= all.length) {
+            return null;
+        }
+        Fluid fluid = Tanks.fluidById((code >> 8) - 1);
+        String name = fluid == null ? "?" : new FluidStack(fluid, 1).getDisplayName().getString();
+        return I18n.get(all[index].translationKey(), name);
+    }
+
     @Nullable
     private FluidStack fluid(int tank) {
         int amount = data(ContainerMachine.TANKS + 2 * tank);
         Fluid fluid = Tanks.fluidById(data(ContainerMachine.TANKS + 2 * tank + 1));
         return fluid == null || amount <= 0 ? null : new FluidStack(fluid, amount);
+    }
+
+    /** For an empty tank: the one fluid it takes, if it takes only one; looked up once per window. */
+    @Nullable
+    private FluidStack[] onlyFluid;
+
+    /**
+     * For JEI: the fluid in the tank under the mouse and the tank's area on screen, or null. An empty tank that takes
+     * only one fluid (diesel, lava) gives that fluid, so its recipes can be looked up before there is any.
+     */
+    @Nullable
+    public java.util.Map.Entry<FluidStack, Rectangle> tankUnderMouse(double mouseX, double mouseY) {
+        for (int i = 0; i < container.tile.tanks.size(); i++) {
+            Rectangle area = new Rectangle(leftPos + tankX(i), topPos + BAR_Y, container.layout.tankWidth, BAR_HEIGHT);
+            if (!area.contains(mouseX, mouseY)) {
+                continue;
+            }
+            FluidStack fluid = fluid(i);
+            if (fluid == null) {
+                if (onlyFluid == null) {
+                    onlyFluid = new FluidStack[1];
+                    Fluid found = null;
+                    int count = 0;
+                    for (Fluid f : net.minecraftforge.registries.ForgeRegistries.FLUIDS.getValues()) {
+                        if (f != net.minecraft.world.level.material.Fluids.EMPTY && f.isSource(f.defaultFluidState())
+                                && container.tile.tanks.accepts(f)) {
+                            found = f;
+                            count++;
+                        }
+                    }
+                    onlyFluid[0] = count == 1 ? new FluidStack(found, 1000) : null;
+                }
+                fluid = onlyFluid[0];
+            }
+            return fluid == null ? null : new java.util.AbstractMap.SimpleEntry<>(fluid, area);
+        }
+        return null;
     }
 
     /**
@@ -650,6 +701,17 @@ public class GuiMachine extends LegacyScreen<ContainerMachine> {
             text(fontRenderer.trimStringToWidth(I18n.get("gui.ohmworks.held"), warningsEnd - 8), 8, 72, 0x2050C0);
         } else if (data(container.extra()) != 0) {
             text(fontRenderer.trimStringToWidth(I18n.get("gui.ohmworks.sag"), warningsEnd - 8), 8, 72, 0xC07010);
+        } else if (idleText() != null) {
+            String text = idleText();
+            int room = warningsEnd - 8;
+            if (fontRenderer.getStringWidth(text) > room) {
+                fontRenderer.drawStringSqueezed(text, 8, 72, 0x9A5A20, room);
+                if (audit != null) {
+                    audit.add(new java.awt.Rectangle(8, 72, room, 8));
+                }
+            } else {
+                text(text, 8, 72, 0x9A5A20);
+            }
         }
         if (container.tile instanceof mods.ohmworks.tile.TileTransferArm) {
             int head = container.extra();

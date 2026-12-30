@@ -125,6 +125,13 @@ public class TileScrubber extends TileEnergy {
         return caught;
     }
 
+    /** It washes only the smoke of a working chimney under it. */
+    @Override
+    public Idle idle() {
+        Idle base = super.idle();
+        return base == Idle.NONE || base == Idle.NO_POWER ? Idle.NO_CHIMNEY : base;
+    }
+
     @Override
     protected boolean work() {
         return isWashing(); // the work itself comes from the chimney under it

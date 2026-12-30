@@ -83,6 +83,12 @@ public class TileCooler extends TileEnergy {
         }
     }
 
+    /** It cools pylons and radiators next to it. */
+    @Override
+    public Idle idle() {
+        return pylons + radiators == 0 ? Idle.NO_TARGETS : super.idle();
+    }
+
     @Override
     protected boolean work() {
         if (level.getGameTime() % 20 == 0 || !cooling && pylons + radiators == 0) {

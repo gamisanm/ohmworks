@@ -1,7 +1,8 @@
 # Changelog
 
 ## [2.5.0] — Minecraft 1.20.1
-Shafts and belts get a real look, and a round of fixes found while playing.
+Shafts and belts get a real look, machines say why they stand still, assembled turbines and reactors show
+their insides, and a round of fixes found while playing.
 
 **Note for existing worlds:** the resonance tower now has a pane of polycarbonate glass in front of each insulator
 stack (24 blocks in all). A tower built before this version stops being formed until the glass is added.
@@ -17,18 +18,37 @@ stack (24 blocks in all). A tower built before this version stops being formed u
 - Hovering the class of a recipe in JEI explains it: only a machine of that class or higher makes it, a multiblock
   takes its class from its best energy input hatch, and each class above the recipe doubles how many it makes at
   once.
+- Clicking the arrow of a multiblock without recipes of its own (a turbine, a battery array and the like) opens
+  its structure page in JEI.
+- Pointing at a fluid in a machine's tank and pressing R or U looks it up in JEI, as for an item.
+- A machine that stands still says why under its progress bar: no power, nothing to work on, a recipe that needs a
+  higher class, a full output, which fluid it lacks, no rotation, no wind, not formed and so on.
+- The structure page of a multiblock in JEI has a "Show hologram" button: it closes JEI and shows the structure as
+  a ghost where you look, turned to face you; placing the controller there switches to the usual hologram, which
+  then shows what is still missing.
+- Layer labels on JEI structure pages no longer overlap on narrow structures.
 - The rules panel of the controller can be folded away and opened again; it stays as you left it.
 - Text no longer runs over energy bars, tanks or other text: lines that do not fit between them are narrowed to the
   room there is (the controller's hint, the remediation station, long part names in the parts panel), and lines
   wider than the window (such as the average output of the distribution board and the substation) no longer run
   past its border.
 
+**Sounds**
+- The hum of a working machine follows its load: a little higher and louder while it makes several things at once
+  or runs on speed upgrades, lower and dragging while the grid sags or one of its parts is worn.
+- A part that breaks snaps audibly, as well as hissing and smoking as before.
+
 **Models**
+- An assembled steam turbine has sight glasses along both sides, where the blade rows stream past, and a porthole
+  at the back with the rotor turning in it; the rotor spins up and coasts down with the turbine.
+- An assembled nuclear reactor has portholes on the top, the sides and the back of the core, which glow and breathe
+  blue while it runs.
 - The transfer arm's boom and gripper stay inside its own block instead of reaching into the next one.
 - The gas holder's top no longer flickers when you move.
 
 **Fixes**
 - Fixed an error in the client log when a multiblock port received an empty update.
+- Deepslate ores had no names (`block.ohmworks.deepslate_..._ore`); all twelve are named now, in English and Russian.
 
 ## [2.4.0] — Minecraft 1.20.1
 A graphics update: machines, items and windows have a new look. Nothing changes in how the mod plays, and worlds

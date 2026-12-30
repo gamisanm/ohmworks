@@ -55,6 +55,8 @@ public class JeiPlugin implements IModPlugin {
     public static IJeiRuntime runtime;
     private static final Map<RecipeMap, RecipeType<Wrapper>> TYPES = new LinkedHashMap<>();
     private static final int ARROW_X = 58;
+    /** The building pages, for opening one from a multiblock's window. */
+    private static JeiStructures.Category structures;
 
     @Override
     public ResourceLocation getPluginUid() {
@@ -105,7 +107,8 @@ public class JeiPlugin implements IModPlugin {
                 registry.addRecipeCategories(new Category(helper, map));
             }
         }
-        registry.addRecipeCategories(new JeiStructures.Category(helper));
+        structures = new JeiStructures.Category(helper);
+        registry.addRecipeCategories(structures);
     }
 
     @Override
@@ -154,18 +157,55 @@ public class JeiPlugin implements IModPlugin {
                 return areas;
             }
 
-            /** The progress arrow (or flame) opens the recipes of the machine whose window it is. */
+            /** A tank: its fluid, for looking up recipes (click, or the R and U keys). */
+            @Override
+            public java.util.Optional<mezz.jei.api.runtime.IClickableIngredient<?>> getClickableIngredientUnderMouse(
+                    GuiMachine gui, double mouseX, double mouseY) {
+                var tank = gui.tankUnderMouse(mouseX, mouseY);
+                if (tank == null || runtime == null) {
+                    return java.util.Optional.empty();
+                }
+                Rectangle r = tank.getValue();
+                return runtime.getIngredientManager().createClickableIngredient(ForgeTypes.FLUID_STACK, tank.getKey(),
+                        new Rect2i(r.x, r.y, r.width, r.height), false).map(c -> c);
+            }
+
+            /**
+             * The progress arrow (or flame) opens the recipes of the machine whose window it is; a multiblock with no
+             * recipes of its own opens its building page instead.
+             */
             @Override
             public java.util.Collection<mezz.jei.api.gui.handlers.IGuiClickableArea> getGuiClickableAreas(GuiMachine gui,
                     double mouseX, double mouseY) {
                 Rectangle mark = gui.getMenu().layout.mark;
-                RecipeType<?> type = recipesOf(gui.getMenu().tile);
-                if (mark == null || type == null) {
+                if (mark == null) {
                     return List.of();
                 }
                 int width = gui.getMenu().layout.arrow ? 24 : 14;
                 int height = gui.getMenu().layout.arrow ? 16 : 14;
-                return List.of(mezz.jei.api.gui.handlers.IGuiClickableArea.createBasic(mark.x, mark.y, width, height, type));
+                mods.ohmworks.tile.TileEnergy tile = gui.getMenu().tile;
+                RecipeType<?> type = recipesOf(tile);
+                if (type != null) {
+                    return List.of(mezz.jei.api.gui.handlers.IGuiClickableArea.createBasic(mark.x, mark.y, width, height, type));
+                }
+                if (tile.frame != null && structures != null) {
+                    Block block = tile.getBlockState().getBlock();
+                    List<JeiStructures.Wrapper> pages = JeiStructures.all().stream().filter(w -> w.controller == block).toList();
+                    if (!pages.isEmpty()) {
+                        return List.of(new mezz.jei.api.gui.handlers.IGuiClickableArea() {
+                            @Override
+                            public Rect2i getArea() {
+                                return new Rect2i(mark.x, mark.y, width, height);
+                            }
+
+                            @Override
+                            public void onClick(mezz.jei.api.recipe.IFocusFactory focuses, mezz.jei.api.runtime.IRecipesGui recipes) {
+                                recipes.showRecipes(structures, pages, List.of());
+                            }
+                        });
+                    }
+                }
+                return List.of();
             }
         });
     }
@@ -179,8 +219,9 @@ public class JeiPlugin implements IModPlugin {
             }
             return shown(processor.map) ? type(processor.map) : null;
         }
-        if (tile instanceof mods.ohmworks.tile.TileGenerator) {
-            return RecipeTypes.FUELING;
+        if (tile instanceof mods.ohmworks.tile.TileGenerator || tile instanceof mods.ohmworks.tile.TileBoiler
+                || tile instanceof mods.ohmworks.tile.TileHpBoiler) {
+            return RecipeTypes.FUELING; // the flame: what burns in it
         }
         return null;
     }

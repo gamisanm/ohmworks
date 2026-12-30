@@ -68,6 +68,12 @@ public class TileSorter extends TileEnergy {
         return state.getBlock() instanceof BlockMachine ? state.getValue(BlockMachine.FACING) : Direction.NORTH;
     }
 
+    /** It works when items come in. */
+    @Override
+    public Idle idle() {
+        return energy > 0 ? Idle.WAITS_FOR_ITEMS : super.idle();
+    }
+
     @Override
     protected boolean work() {
         return false; // it works when items come, not on its own

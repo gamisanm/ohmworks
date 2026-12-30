@@ -33,8 +33,10 @@ public class ContainerMachine extends AbstractContainerMenu {
     public static final int PARTS = 7;
     /** Oil in the machine's lubricant reserve, in mB. */
     public static final int LUBE = 8;
+    /** Why it stands still: see {@link TileEnergy#idleCode}. */
+    public static final int IDLE = 9;
     /** Then two values per tank: the amount and the fluid's id (-1 when empty). */
-    public static final int TANKS = 9;
+    public static final int TANKS = 10;
 
     public final TileEnergy tile;
     public final Slots slotSet;
@@ -208,6 +210,7 @@ public class ContainerMachine extends AbstractContainerMenu {
         data[ENERGY] = tile.barValue();
         data[CAPACITY] = tile.barMax();
         data[LUBE] = tile.getLubricant();
+        data[IDLE] = tile.idleCode();
         data[PROGRESS] = tile.getProgress();
         data[PROGRESS_MAX] = tile.getProgressMax();
         data[FLUID] = tile.tanks.size() > 0 ? tile.tanks.get(0).getFluidAmount() : 0;

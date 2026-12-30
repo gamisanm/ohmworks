@@ -82,6 +82,12 @@ public class TileSolar extends TileSource {
         rate = output * sun * w * (1 - DUST_LOSS * dust / DUST_MAX);
     }
 
+    /** A store or a link in the grid: standing still is no fault. (The solar panel tells its weather itself.) */
+    @Override
+    public Idle idle() {
+        return frame != null && !frame.isFormed() ? Idle.NOT_FORMED : Idle.NONE;
+    }
+
     @Override
     protected boolean work() {
         if (level.getGameTime() % 20 == 0) {

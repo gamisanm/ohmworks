@@ -56,6 +56,117 @@ public final class Hologram {
     private Hologram() {
     }
 
+    // ---------------------------------------------------------------- planning: a building not started yet
+
+    /** The multiblock being planned from its JEI page, or null. */
+    @Nullable
+    private static net.minecraft.world.level.block.Block planBlock;
+    @Nullable
+    private static Pattern planPattern;
+    private static long planUntil;
+    /** Where the planned controller goes now and which way its front looks; null while the player looks at no block. */
+    @Nullable
+    private static BlockPos planAt;
+    private static Direction planFront = Direction.NORTH;
+
+    /**
+     * Client side, from the JEI page: the whole building follows the player's look, its front row on the block looked
+     * at and facing the player. Placing the controller there turns this into the usual preview of that controller.
+     */
+    public static void plan(net.minecraft.world.level.block.Block block, Pattern pattern) {
+        Minecraft mc = Minecraft.getInstance();
+        boolean same = block == planBlock;
+        planBlock = same ? null : block;
+        planPattern = same ? null : pattern;
+        planAt = null;
+        if (mc.level != null) {
+            planUntil = mc.level.getGameTime() + DURATION;
+        }
+        if (mc.player != null) {
+            mc.player.displayClientMessage(Component.translatable(same ? "message.ohmworks.hologram_off"
+                    : "message.ohmworks.hologram_plan"), true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void tick(net.minecraftforge.event.TickEvent.ClientTickEvent event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END || planBlock == null) {
+            return;
+        }
+        if (mc.level == null || mc.player == null || mc.level.getGameTime() > planUntil) {
+            planBlock = null;
+            planPattern = null;
+            return;
+        }
+        // the controller went in where it was planned: from now on the usual preview checks the real building
+        if (planAt != null && mc.level.getBlockState(planAt).getBlock() == planBlock) {
+            BlockPos at = planAt;
+            planBlock = null;
+            planPattern = null;
+            planAt = null;
+            controller = null;
+            toggle(mc.level, at);
+            return;
+        }
+        planAt = null;
+        if (mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit
+                && hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK) {
+            BlockPos base = hit.getBlockPos();
+            if (!mc.level.getBlockState(base).canBeReplaced()) {
+                base = base.relative(hit.getDirection());
+            }
+            planFront = mc.player.getDirection().getOpposite();
+            int lowest = 0;
+            for (Pattern.Entry e : planPattern.place(BlockPos.ZERO, planFront)) {
+                lowest = Math.min(lowest, e.pos.getY());
+            }
+            planAt = base.above(-lowest); // the bottom layer stands where the player looks
+        }
+    }
+
+    private static void renderPlan(RenderLevelStageEvent event, Minecraft mc, Level level) {
+        if (planAt == null || planPattern == null) {
+            return;
+        }
+        Vec3 camera = event.getCamera().getPosition();
+        PoseStack pose = event.getPoseStack();
+        MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
+        pose.pushPose();
+        pose.translate(-camera.x, -camera.y, -camera.z);
+        VertexConsumer ghosts = buffers.getBuffer(RenderType.translucent());
+        RandomSource random = RandomSource.create();
+        float pulse = 0.85F + 0.15F * (float) Math.sin(level.getGameTime() * 0.15 + event.getPartialTick() * 0.15);
+        for (Pattern.Entry entry : planPattern.place(planAt, planFront)) {
+            if (entry.kind == Pattern.AIR) {
+                continue;
+            }
+            boolean isController = entry.kind == Pattern.CONTROLLER;
+            BlockState ghost = isController && planBlock.defaultBlockState().hasProperty(BlockMachine.FACING)
+                    ? planBlock.defaultBlockState().setValue(BlockMachine.FACING, planFront) : isController ? planBlock.defaultBlockState()
+                    : planPattern.expected(entry.kind);
+            BakedModel model = mc.getBlockRenderer().getBlockModel(ghost);
+            pose.pushPose();
+            pose.translate(entry.pos.getX() + 0.5, entry.pos.getY() + 0.5, entry.pos.getZ() + 0.5);
+            pose.scale(0.8F, 0.8F, 0.8F);
+            pose.translate(-0.5, -0.5, -0.5);
+            for (Direction side : SIDES) {
+                random.setSeed(42L);
+                for (var quad : model.getQuads(ghost, side, random, ModelData.EMPTY, null)) {
+                    // the controller in green: it goes in first, right here
+                    ghosts.putBulkData(pose.last(), quad, isController ? 0.5F : pulse, isController ? 1F : pulse,
+                            isController ? 0.5F : 1F, GHOST_ALPHA, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, true);
+                }
+            }
+            pose.popPose();
+        }
+        buffers.endBatch(RenderType.translucent());
+        VertexConsumer lines = buffers.getBuffer(Xray.LINES);
+        LevelRenderer.renderLineBox(pose, lines, new AABB(planAt).inflate(0.01), 0.3F, 1F, 0.3F, 1F);
+        buffers.endBatch(Xray.LINES);
+        pose.popPose();
+    }
+
     /** Client side. */
     public static void toggle(Level level, BlockPos pos) {
         boolean same = pos.equals(controller) && level.dimension().equals(dimension);
@@ -82,6 +193,9 @@ public final class Hologram {
         }
         Minecraft mc = Minecraft.getInstance();
         Level level = mc.level;
+        if (level != null && planBlock != null) {
+            renderPlan(event, mc, level);
+        }
         if (controller == null || level == null) {
             return;
         }

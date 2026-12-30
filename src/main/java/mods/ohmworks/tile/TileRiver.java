@@ -30,6 +30,12 @@ public class TileRiver extends TileSource {
         return PARTS;
     }
 
+    /** It needs moving water around it. */
+    @Override
+    public Idle idle() {
+        return output == 0 ? Idle.NO_FLOWING_WATER : super.idle();
+    }
+
     @Override
     protected boolean work() {
         if (level.getGameTime() % 20 == 0 || age() < 2) {

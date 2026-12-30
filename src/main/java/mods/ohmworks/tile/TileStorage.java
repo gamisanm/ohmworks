@@ -64,6 +64,12 @@ public abstract class TileStorage extends TileSource {
     @Override
     protected void wearFromWork() {}
 
+    /** A store: standing still is no fault. */
+    @Override
+    public Idle idle() {
+        return frame != null && !frame.isFormed() ? Idle.NOT_FORMED : Idle.NONE;
+    }
+
     @Override
     protected boolean work() {
         int before = energy;

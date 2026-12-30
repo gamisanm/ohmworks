@@ -71,6 +71,26 @@ public final class MachineSounds {
                 SoundSource.BLOCKS, volume, pitch, false);
     }
 
+    /** A part of the machine just broke: a sharp snap, heard even with machine sounds off. */
+    public static void snap(BlockPos pos) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) {
+            return;
+        }
+        double x = pos.getX() + 0.5, y = pos.getY() + 0.5, z = pos.getZ() + 0.5;
+        mc.level.playLocalSound(x, y, z, net.minecraft.sounds.SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.9F, 0.55F, false);
+        mc.level.playLocalSound(x, y, z, net.minecraft.sounds.SoundEvents.CHAIN_BREAK, SoundSource.BLOCKS, 1F, 0.7F, false);
+    }
+
+    /** Pitch and loudness of a strain from the server: 0 plain, 1 heavy load (busier), 2 strained (droning low). */
+    static float strainPitch(int strain) {
+        return strain == 1 ? 1.12F : strain == 2 ? 0.84F : 1F;
+    }
+
+    static float strainVolume(int strain) {
+        return strain == 1 ? 1.15F : 1F;
+    }
+
     /** The sound kind a block makes, or null. */
     public static String kindOf(BlockState state) {
         if (!(state.getBlock() instanceof BlockMachine)) {
@@ -181,6 +201,8 @@ public final class MachineSounds {
         boolean fading;
         int started;
         private float fade;
+        private final float basePitch;
+        private float shift = 1F;
 
         Loop(BlockPos pos, String kind) {
             super(ModSounds.get(kind), SoundSource.BLOCKS, RandomSource.create());
@@ -193,7 +215,8 @@ public final class MachineSounds {
             this.z = pos.getZ() + 0.5;
             this.volume = 0.01F;
             // Small pitch spread so a row of the same machines does not sound like one.
-            this.pitch = 0.94F + (Math.floorMod(pos.hashCode(), 13)) * 0.01F;
+            this.basePitch = 0.94F + (Math.floorMod(pos.hashCode(), 13)) * 0.01F;
+            this.pitch = basePitch;
         }
 
         void end() {
@@ -218,8 +241,13 @@ public final class MachineSounds {
                 stop();
                 return;
             }
+            int strain = level.getBlockEntity(pos) instanceof mods.ohmworks.tile.TileEnergy te ? te.soundStrain : 0;
+            // Glide to the new pitch over about a second, as a motor speeding up or bogging down.
+            shift += (strainPitch(strain) - shift) * 0.05F;
+            pitch = basePitch * shift;
             // Volume above 1 widens the range in place of raising loudness; keep it at most 1.
-            volume = Math.max(0.01F, fade * loudness(kind) * (float) ModSettings.machineSoundLoudness);
+            volume = Math.max(0.01F, Math.min(1F, fade * loudness(kind) * strainVolume(strain)
+                    * (float) ModSettings.machineSoundLoudness));
         }
     }
 }

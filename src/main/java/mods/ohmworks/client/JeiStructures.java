@@ -31,7 +31,9 @@ import net.minecraft.world.level.block.Block;
 final class JeiStructures {
 
     static final RecipeType<Wrapper> TYPE = RecipeType.create(Ohmworks.MOD_ID, "structure", Wrapper.class);
-    private static final int WIDTH = 160, HEIGHT = 118;
+    private static final int WIDTH = 160, HEIGHT = 132;
+    /** The button under the page that shows the building as a hologram where the player looks. */
+    private static final int BUTTON_Y = 120, BUTTON_H = 12;
     private static final int CELL = 10, LAYER_GAP = 8, TOP = 11, SLOTS_Y = 98;
 
     private JeiStructures() {
@@ -133,6 +135,23 @@ final class JeiStructures {
         @Override
         public void draw(Wrapper wrapper, IRecipeSlotsView slots, GuiGraphics g, double mouseX, double mouseY) {
             wrapper.draw(g);
+            boolean over = mouseY >= BUTTON_Y && mouseY < BUTTON_Y + BUTTON_H && mouseX >= 0 && mouseX < WIDTH;
+            g.fill(0, BUTTON_Y, WIDTH, BUTTON_Y + BUTTON_H, 0xFF373737);
+            g.fill(1, BUTTON_Y + 1, WIDTH - 1, BUTTON_Y + BUTTON_H - 1, over ? 0xFFA8B8E0 : 0xFF8B8B8B);
+            Font font = Minecraft.getInstance().font;
+            String text = I18n.get("jei.ohmworks.show_hologram");
+            g.drawString(font, text, (WIDTH - font.width(text)) / 2, BUTTON_Y + 2, 0xFFFFFF, false);
+        }
+
+        @Override
+        public boolean handleInput(Wrapper wrapper, double mouseX, double mouseY, com.mojang.blaze3d.platform.InputConstants.Key key) {
+            if (key.getType() != com.mojang.blaze3d.platform.InputConstants.Type.MOUSE || key.getValue() != 0
+                    || mouseY < BUTTON_Y || mouseY >= BUTTON_Y + BUTTON_H || mouseX < 0 || mouseX >= WIDTH) {
+                return false;
+            }
+            Minecraft.getInstance().setScreen(null);
+            Hologram.plan(wrapper.controller, wrapper.pattern);
+            return true;
         }
 
         @Override
@@ -230,7 +249,12 @@ final class JeiStructures {
             for (int l = 0; l < pattern.height(); l++) {
                 String[] layer = pattern.layer(l);
                 int left = layerX(l);
-                g.drawString(font, I18n.get("jei.ohmworks.layer", l + 1), left, 0, 0x404040, false);
+                // the label over its own layer: just the number when the layer is too narrow for the word
+                String label = I18n.get("jei.ohmworks.layer", l + 1);
+                if (font.width(label) > columns() * CELL + LAYER_GAP - 2) {
+                    label = String.valueOf(l + 1);
+                }
+                g.drawString(font, label, left, 0, 0x404040, false);
                 for (int r = 0; r < layer.length; r++) {
                     for (int c = 0; c < layer[r].length(); c++) {
                         int x = left + c * CELL, y = TOP + (rows - 1 - r) * CELL;

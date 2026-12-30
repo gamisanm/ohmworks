@@ -20,6 +20,12 @@ public class TileWind extends TileSource {
         super(pos, state, 4000, LOW_VOLTAGE, new Slots(0, 0, 0, 0), null, null);
     }
 
+    /** It needs open sky and height: the wind starts above Y 72. */
+    @Override
+    public Idle idle() {
+        return !level.canSeeSky(worldPosition.above()) ? Idle.NO_SKY : output == 0 ? Idle.NO_WIND : super.idle();
+    }
+
     @Override
     protected boolean work() {
         if (level.getGameTime() % 20 == 0) {

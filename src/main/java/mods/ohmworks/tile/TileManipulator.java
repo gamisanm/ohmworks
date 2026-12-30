@@ -34,6 +34,12 @@ public class TileManipulator extends TileEnergy {
         return swaps;
     }
 
+    /** Powered, it waits for a worn part next to it. */
+    @Override
+    public Idle idle() {
+        return energy >= COST ? Idle.NOTHING_TO_REPAIR : super.idle();
+    }
+
     @Override
     protected boolean work() {
         if (age() % INTERVAL != 0 || energy < COST) {

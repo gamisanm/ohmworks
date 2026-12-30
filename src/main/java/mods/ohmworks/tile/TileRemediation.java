@@ -54,6 +54,12 @@ public class TileRemediation extends TileEnergy {
         return worldPosition.offset(x - RADIUS, y - HEIGHT, z - RADIUS);
     }
 
+    /** Powered, it finds nothing to clean around it. */
+    @Override
+    public Idle idle() {
+        return poisoned == 0 && energy > 0 ? Idle.NOTHING_TO_CLEAN : super.idle();
+    }
+
     @Override
     protected boolean work() {
         if (level.isClientSide || age() % PERIOD != 0) {

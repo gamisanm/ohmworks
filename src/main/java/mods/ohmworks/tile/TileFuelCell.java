@@ -33,6 +33,19 @@ public class TileFuelCell extends TileSource {
         return -1;
     }
 
+    /** It burns hydrogen. */
+    @Override
+    public Idle idle() {
+        return super.idle();
+    }
+
+    /** Hydrogen is what it must have; oxygen only helps. */
+    @Override
+    @javax.annotation.Nullable
+    public net.minecraft.world.level.material.Fluid neededFluid() {
+        return tanks.inputContents().isEmpty() ? mods.ohmworks.fluid.ModFluids.hydrogen : null;
+    }
+
     @Override
     protected boolean work() {
         making = 0;

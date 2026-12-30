@@ -58,6 +58,12 @@ public class TileDynamo extends TileSource implements IShaftConsumer {
         return lastIn > 0 && level.getGameTime() - lastTick <= 1;
     }
 
+    /** It needs a turning shaft. */
+    @Override
+    public Idle idle() {
+        return !turning() ? Idle.NO_ROTATION : super.idle();
+    }
+
     @Override
     protected boolean work() {
         push();

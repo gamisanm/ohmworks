@@ -43,6 +43,12 @@ public class TileConveyorDrive extends TileEnergy {
         return powered;
     }
 
+    /** It needs conveyor belts in front of it. */
+    @Override
+    public Idle idle() {
+        return belts == 0 && energy > 0 ? Idle.NO_BELTS : super.idle();
+    }
+
     @Override
     protected boolean work() {
         if (age() % PERIOD == 0) {

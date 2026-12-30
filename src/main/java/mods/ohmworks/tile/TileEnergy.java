@@ -78,6 +78,14 @@ public abstract class TileEnergy extends BlockEntity implements IEuHandler, Tick
     private long lastWear = -1;
     private int idleTicks;
     private int age;
+    /** How hard the machine sounds it works, as last sent to clients: see {@link #strain()}. */
+    private int strain;
+    /** On the client: the strain the server last sent, for the pitch of the machine's sound. */
+    public int soundStrain;
+    /** Block event that carries the strain to clients. */
+    public static final int STRAIN_EVENT = 3;
+    /** Block event for a part that just broke: a snap on the client. */
+    public static final int BREAK_EVENT = 4;
 
     protected final int age() {
         return age;
@@ -240,6 +248,54 @@ public abstract class TileEnergy extends BlockEntity implements IEuHandler, Tick
     /** Translation key for the rate line, formatted with the rate. */
     public String rateKey() {
         return "gui.ohmworks.rate";
+    }
+
+    // ------------------------------------------------------------------ why it stands still
+
+    /**
+     * Why the machine stands still, asked while it is not working. The usual reasons are found here: an unbuilt
+     * multiblock, no energy, a full buffer with nothing taking from it, an empty tank for its one fluid. Machines
+     * with reasons of their own say them first and come here for the rest.
+     */
+    public Idle idle() {
+        if (frame != null && !frame.isFormed()) {
+            return Idle.NOT_FORMED;
+        }
+        if (neededFluid() != null) {
+            return Idle.NEEDS_FLUID;
+        }
+        if (this instanceof TileSource) {
+            return energy >= getCapacity() && getCapacity() > 0 ? Idle.BUFFER_FULL : Idle.NONE;
+        }
+        return usesEu() && energy <= 0 ? Idle.NO_POWER : Idle.NONE;
+    }
+
+    /** The one fluid its input tanks take, when they are all empty and take only that one; else null. */
+    @Nullable
+    public net.minecraft.world.level.material.Fluid neededFluid() {
+        if (tanks.inputs == 0 || !tanks.inputContents().isEmpty()) {
+            return null;
+        }
+        net.minecraft.world.level.material.Fluid found = null;
+        for (net.minecraft.world.level.material.Fluid f : net.minecraftforge.registries.ForgeRegistries.FLUIDS.getValues()) {
+            if (f != net.minecraft.world.level.material.Fluids.EMPTY && f.isSource(f.defaultFluidState()) && tanks.accepts(f)) {
+                if (found != null) {
+                    return null;
+                }
+                found = f;
+            }
+        }
+        return found;
+    }
+
+    /** For the window: the reason as its number and, above that, the needed fluid's id plus one. */
+    public int idleCode() {
+        if (level == null || getBlockState().getValue(BlockMachine.ACTIVE) || isBroken()) {
+            return 0;
+        }
+        Idle why = idle();
+        net.minecraft.world.level.material.Fluid fluid = why == Idle.NEEDS_FLUID ? neededFluid() : null;
+        return why.ordinal() | (fluid == null ? 0 : Tanks.fluidId(fluid) + 1) << 8;
     }
 
     /** Whether the machine is on the electric grid at all: shows its voltage class. */
@@ -478,6 +534,13 @@ public abstract class TileEnergy extends BlockEntity implements IEuHandler, Tick
             eject();
         }
         idleTicks = worked ? 0 : Math.min(idleTicks + 1, IDLE_DELAY);
+        if (age % 20 == 0) {
+            int now = worked ? strain() : 0;
+            if (now != strain) {
+                strain = now;
+                level.blockEvent(worldPosition, getBlockState().getBlock(), STRAIN_EVENT, now);
+            }
+        }
         BlockState state = level.getBlockState(worldPosition);
         if (state.getBlock() instanceof BlockMachine) {
             boolean active = worked || state.getValue(BlockMachine.ACTIVE) && idleTicks < IDLE_DELAY;
@@ -674,6 +737,42 @@ public abstract class TileEnergy extends BlockEntity implements IEuHandler, Tick
         return least;
     }
 
+    /**
+     * How the running machine should sound: 2 strained (the grid sags or a part is worn, so it drones lower),
+     * 1 under heavy load (a higher, busier sound), 0 plain.
+     */
+    protected int strain() {
+        if (isSagging()) {
+            return 2;
+        }
+        for (Part part : Part.values()) {
+            if (isWorn(part)) {
+                return 2;
+            }
+        }
+        return heavyLoad() ? 1 : 0;
+    }
+
+    /** Whether the machine works harder than usual, as a batch of several recipes at once. */
+    protected boolean heavyLoad() {
+        return false;
+    }
+
+    @Override
+    public boolean triggerEvent(int id, int param) {
+        if (id == STRAIN_EVENT) {
+            soundStrain = param;
+            return true;
+        }
+        if (id == BREAK_EVENT) {
+            if (level.isClientSide) {
+                mods.ohmworks.client.MachineSounds.snap(worldPosition); // client only: level.isClientSide
+            }
+            return true;
+        }
+        return super.triggerEvent(id, param);
+    }
+
     public boolean isBroken() {
         return brokenPart() != null;
     }
@@ -733,6 +832,7 @@ public abstract class TileEnergy extends BlockEntity implements IEuHandler, Tick
         condition[index] = Math.max(0, condition[index] - amount);
         if (condition[index] <= 0) {
             level.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1F, 0.6F);
+            level.blockEvent(worldPosition, getBlockState().getBlock(), BREAK_EVENT, part.ordinal());
             if (level instanceof ServerLevel) {
                 ((ServerLevel) level).sendParticles(ParticleTypes.LARGE_SMOKE, worldPosition.getX() + 0.5, worldPosition.getY() + 1,
                         worldPosition.getZ() + 0.5, 8, 0.3, 0.2, 0.3, 0.01);

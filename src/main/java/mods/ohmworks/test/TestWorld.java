@@ -136,17 +136,49 @@ public final class TestWorld {
         }
         // a look at the resonance tower, then back to the spawn before saving
         if (ticks == 440 && TOWER != null) {
+            server.execute(() -> {
+                net.minecraft.server.level.ServerPlayer p = server.getPlayerList().getPlayers().get(0);
+                p.getAbilities().flying = true; // hold still in the air for the shots
+                p.onUpdateAbilities();
+            });
             server.execute(() -> server.getPlayerList().getPlayers().get(0).teleportTo(server.overworld(),
                     TOWER.getX() + 0.5, TOWER.getY() + 3, TOWER.getZ() - 9.5, 0F, -12F));
         }
         if (ticks == 500) {
             net.minecraft.client.Screenshot.grab(mc.gameDirectory, "testworld_tower.png", mc.getMainRenderTarget(), m -> { });
         }
-        if (ticks == 510) {
+        // steam for the turbine until its shot, which burns 16 buckets in seconds at full speed
+        if (ticks >= 440 && ticks <= 540 && ticks % 5 == 0 && TURBINE != null) {
+            server.execute(() -> {
+                if (server.overworld().getBlockEntity(TURBINE) instanceof mods.ohmworks.tile.TileTurbine.Steam t) {
+                    t.tanks.view(true, false).fill(new FluidStack(mods.ohmworks.fluid.ModFluids.superheatedSteam, 16000),
+                            IFluidHandler.FluidAction.EXECUTE);
+                }
+            });
+        }
+        // the formed steam turbine and reactor from behind a corner: sight glasses, portholes
+        if (ticks == 505 && TURBINE != null) {
+            server.execute(() -> server.getPlayerList().getPlayers().get(0).teleportTo(server.overworld(),
+                    TURBINE.getX() + 3.4, TURBINE.getY() - 0.2, TURBINE.getZ() - 5.6, 40F, 14F));
+        }
+        if (ticks == 540) {
+            net.minecraft.client.Screenshot.grab(mc.gameDirectory, "testworld_turbine.png", mc.getMainRenderTarget(), m -> { });
+        }
+        if (ticks == 537) {
+            net.minecraft.client.Screenshot.grab(mc.gameDirectory, "testworld_turbine_b.png", mc.getMainRenderTarget(), m -> { });
+        }
+        if (ticks == 545 && REACTOR != null) {
+            server.execute(() -> server.getPlayerList().getPlayers().get(0).teleportTo(server.overworld(),
+                    REACTOR.getX() + 2.9, REACTOR.getY() + 0.8, REACTOR.getZ() - 4.4, 40F, 32F));
+        }
+        if (ticks == 580) {
+            net.minecraft.client.Screenshot.grab(mc.gameDirectory, "testworld_reactor.png", mc.getMainRenderTarget(), m -> { });
+        }
+        if (ticks == 590) {
             server.execute(() -> server.getPlayerList().getPlayers().get(0).teleportTo(server.overworld(),
                     20.5, Y, -8.5, 0F, 20F));
         }
-        if (ticks == 540) {
+        if (ticks == 620) {
             mc.stop();
         }
     }
@@ -167,7 +199,7 @@ public final class TestWorld {
     // ------------------------------------------------------------------ building
 
     private static final List<BlockPos> CHECK = new ArrayList<>();
-    private static BlockPos TOWER;
+    private static BlockPos TOWER, TURBINE, REACTOR;
 
     private static void build(MinecraftServer server) {
         ServerLevel w = server.overworld();
@@ -307,6 +339,12 @@ public final class TestWorld {
             if (block == ModContent.RESONANCE_TOWER) {
                 TOWER = controller;
             }
+            if (sample instanceof mods.ohmworks.tile.TileTurbine.Steam) {
+                TURBINE = controller;
+            }
+            if (sample instanceof mods.ohmworks.tile.TileReactor) {
+                REACTOR = controller;
+            }
         }
         log("done, depth to z " + (z + rowDepth));
 
@@ -444,6 +482,18 @@ public final class TestWorld {
             }
         }
         te.frame.validate(w, controller);
+        // the steam turbine and the reactor run, to show their windows lit and turning
+        if (te instanceof mods.ohmworks.tile.TileTurbine.Steam) {
+            tank(te, new FluidStack(mods.ohmworks.fluid.ModFluids.superheatedSteam, 16000));
+        }
+        if (te instanceof mods.ohmworks.tile.TileReactor) {
+            net.minecraft.world.item.Item rod = ForgeRegistries.ITEMS.getValue(new ResourceLocation(Ohmworks.MOD_ID, "fuel_rod"));
+            for (int i = 0; i < 2; i++) {
+                te.getInventory().insertItem(i, new net.minecraft.world.item.ItemStack(rod), false);
+            }
+            tank(te, new FluidStack(mods.ohmworks.fluid.ModFluids.heavyWater, 16000));
+            tank(te, new FluidStack(Fluids.WATER, 16000));
+        }
         if (!te.frame.isFormed()) {
             log("multiblock " + name + " NOT FORMED: " + te.frame.getProblem() + " needs " + te.frame.getProblemNeed());
         }
@@ -545,7 +595,7 @@ public final class TestWorld {
             String name = ModContent.name(w.getBlockState(p).getBlock());
             boolean active = w.getBlockState(p).hasProperty(BlockMachine.ACTIVE) && w.getBlockState(p).getValue(BlockMachine.ACTIVE);
             working += active ? 1 : 0;
-            log((active ? "ON   " : "off  ") + name + " at " + p.toShortString() + " energy " + te.getEnergy() + "/"
+            log((active ? "ON   " : "off  ") + name + (active ? "" : " [" + te.idle() + (te.neededFluid() != null ? " " + te.neededFluid().getFluidType().getDescriptionId() : "") + "]") + " at " + p.toShortString() + " energy " + te.getEnergy() + "/"
                     + te.getCapacity() + " progress " + te.getProgress() + "/" + te.getProgressMax()
                     + (te.frame != null ? " formed " + te.frame.isFormed() + (te.frame.isFormed() ? "" : " problem " + te.frame.getProblem() + " needs " + te.frame.getProblemNeed() + " found " + w.getBlockState(te.frame.getProblem() == null ? p : te.frame.getProblem()).getBlock()) : ""));
             if (te instanceof mods.ohmworks.tile.TileBattery || te instanceof mods.ohmworks.tile.TileTransformer) {

@@ -57,6 +57,12 @@ public class TileGenerator extends TileSource {
         return net.minecraftforge.common.ForgeHooks.getBurnTime(stack, null) >= fuelDivider && !stack.hasCraftingRemainingItem();
     }
 
+    /** A full buffer pauses the fire; else it wants fuel. */
+    @Override
+    public Idle idle() {
+        return energy + output > getCapacity() ? Idle.BUFFER_FULL : inventory.getStackInSlot(0).isEmpty() ? Idle.NO_FUEL : super.idle();
+    }
+
     @Override
     protected boolean work() {
         burning = false;

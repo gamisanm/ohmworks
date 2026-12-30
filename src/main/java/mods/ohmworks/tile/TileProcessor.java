@@ -200,6 +200,44 @@ public abstract class TileProcessor extends TileEnergy {
         return recipe;
     }
 
+    /** Several recipes at once, or pushed by speed upgrades: the motor sounds busier. */
+    @Override
+    protected boolean heavyLoad() {
+        return batch > 1 || upgrades(ItemUpgrade.Type.SPEED) > 0;
+    }
+
+    /** What keeps it from its recipe: nothing to work on, the wrong things, a low class, a full output, no power. */
+    @Override
+    public Idle idle() {
+        if (frame != null && !frame.isFormed()) {
+            return Idle.NOT_FORMED;
+        }
+        if (recipe == null) {
+            boolean empty = tanks.inputContents().isEmpty();
+            for (int slot = 0; slot < slots.inputs && empty; slot++) {
+                empty = inventory.getStackInSlot(slot).isEmpty();
+            }
+            if (empty) {
+                return map.fuel ? Idle.NO_FUEL : neededFluid() != null && slots.inputs == 0 ? Idle.NEEDS_FLUID : Idle.NO_INPUT;
+            }
+            return map.find(inventory, tanks.inputContents(), circuit(), 99) != null ? Idle.LOW_CLASS : Idle.NO_RECIPE;
+        }
+        if (possibleOperations() == 0) {
+            boolean enough = recipe.match(inventory, map.itemInputs) != null;
+            for (FluidStack fluid : recipe.fluidInputs) {
+                enough &= tanks.amountOf(fluid) >= fluid.getAmount();
+            }
+            return enough ? Idle.OUTPUT_FULL : Idle.NO_INPUT;
+        }
+        if (map.unit == RecipeMap.Unit.RU) {
+            return Idle.NO_ROTATION;
+        }
+        if (map.fuel) {
+            return Idle.NO_FUEL;
+        }
+        return map.unit == RecipeMap.Unit.EU ? Idle.NO_POWER : Idle.NONE;
+    }
+
     @Override
     protected boolean work() {
         if (recipeStale) {

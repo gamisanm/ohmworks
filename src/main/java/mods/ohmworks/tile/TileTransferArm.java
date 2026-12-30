@@ -75,6 +75,12 @@ public class TileTransferArm extends TileEnergy {
                 * Math.pow(ItemUpgrade.EFFICIENCY, upgrades(ItemUpgrade.Type.EFFICIENCY)));
     }
 
+    /** Powered, it waits for something to move. */
+    @Override
+    public Idle idle() {
+        return energy >= cost() ? Idle.NOTHING_TO_MOVE : super.idle();
+    }
+
     @Override
     protected boolean work() {
         if (wait > 0) {

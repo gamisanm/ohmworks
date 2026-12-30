@@ -48,6 +48,12 @@ public class TileReceiver extends TileSource {
         return linked;
     }
 
+    /** It needs a resonating tower. */
+    @Override
+    public Idle idle() {
+        return !linked ? Idle.NO_TOWER : Idle.NONE;
+    }
+
     @Override
     protected boolean work() {
         int got = 0;
