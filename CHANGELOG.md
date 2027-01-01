@@ -1,6 +1,9 @@
 # Changelog
 
-## [3.0.0] — Minecraft 1.20.1 (in progress)
+## [3.0.0] — Minecraft 1.20.1
+Oil comes in grades and travels by tank farm and pipeline, steel is made the real way from coke to rolled coil, the
+tokamak burns plasma that has to be held, and the handbook teaches: guides that tick themselves, pages on how things
+work and why a machine stands, calculators.
 
 **Oil grades**
 - Oil fields now hold one of four grades of crude: plain, light, heavy or sour. The scanner names the grade.
@@ -83,7 +86,7 @@
 
 **Fusion**
 - Tokamak (class V multiblock, a cryostat cube 5×5×5): a power plant you have to run.
-  - To start it needs cold magnets (liquid helium), deuterium and 20M EU in its buffer. A weak grid can still start
+  - To start it needs cold magnets (liquid helium), deuterium and 80M FE in its buffer. A weak grid can still start
     it by filling the buffer first.
   - Past 100 MK the plasma heats itself and keeps climbing; past 200 MK it disrupts. Nothing explodes, but the
     divertor wears hard and the start is lost.
@@ -122,7 +125,6 @@
 - The handbook key, H by default: over an item in any inventory or in JEI it opens that item's page and comes back to
   the screen on close; looking at a block it opens the block's page. Jade names the key under a machine.
 - Fixed: the machine pages of the book showed a raw key instead of the machine's description (since 2.4.0).
-- The tokamak and the helium liquefier moved to the eras of their class in the book: Grid and Power Plant.
 
 ## [2.5.0] — Minecraft 1.20.1
 Shafts and belts get a real look, machines say why they stand still, assembled turbines and reactors show
