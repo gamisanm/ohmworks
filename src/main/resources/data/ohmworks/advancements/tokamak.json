@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:tokamak"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.tokamak.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.tokamak.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:tokamak"
+      }
+    }
+  },
+  "parent": "ohmworks:helium"
+}

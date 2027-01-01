@@ -62,6 +62,10 @@ public class TileFusion extends TileEnergy {
     private double temperature = AMBIENT, density, power;
     private double fuelCarry, breedCarry, ashCarry, pebble;
     private int made;
+    /** Ticks the plasma has burnt above ignition since it was lit, for the advancements. */
+    private int burnt;
+    /** A minute above ignition without a disruption holds the plasma, for the advancement. */
+    public static final int HELD_TICKS = 1200;
 
     public TileFusion(BlockPos pos, BlockState state) {
         super(pos, state, CAPACITY, new Slots(1, 0, 0, 0),
@@ -132,6 +136,7 @@ public class TileFusion extends TileEnergy {
             if (cold && amount(ModFluids.deuterium) > 0 && energy >= START && powerClass() == PowerClass.V) {
                 running = true;
                 disrupted = false;
+                burnt = 0;
                 level.playSound(null, worldPosition, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.5F, 0.6F);
                 setChanged();
             }
@@ -159,7 +164,15 @@ public class TileFusion extends TileEnergy {
             energy -= draw;
             heat = HEAT * draw / HEATER_DRAW;
         }
+        double before = temperature;
         temperature += heat + SELF * power - LOSS * temperature;
+        if (before < IGNITION && temperature >= IGNITION) {
+            grant("ignition");
+        }
+        burnt = temperature >= IGNITION ? burnt + 1 : 0;
+        if (burnt == HELD_TICKS) {
+            grant("plasma_held");
+        }
 
         burn(tritium);
         breed(reactions);
@@ -240,6 +253,10 @@ public class TileFusion extends TileEnergy {
             wear(Part.DIVERTOR, DRY_WEAR * dry);
             smoke(20);
         }
+    }
+
+    private void grant(String what) {
+        TileTower.grant(level, new net.minecraft.resources.ResourceLocation(mods.ohmworks.Ohmworks.MOD_ID, what), worldPosition, 24);
     }
 
     private void output(Fluid fluid, int amount) {

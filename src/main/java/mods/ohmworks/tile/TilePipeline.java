@@ -99,6 +99,9 @@ public abstract class TilePipeline extends TileEnergy {
             pumped = 0;
             if (age() % 40 == 1 || age() < 2) {
                 survey();
+                if (!terminals.isEmpty()) {
+                    TileTower.grant(level, new net.minecraft.resources.ResourceLocation(mods.ohmworks.Ohmworks.MOD_ID, "pipeline"), worldPosition, 16);
+                }
             }
             FluidStack fluid = tanks.get(0).getFluid();
             if (fluid.isEmpty() || terminals.isEmpty() || isBroken()) {

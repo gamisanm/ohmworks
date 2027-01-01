@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:capacitor_bank"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.clean_grid.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.clean_grid.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:clean_grid"
+      }
+    }
+  },
+  "parent": "ohmworks:arc_furnace"
+}

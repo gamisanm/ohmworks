@@ -187,6 +187,7 @@ public class TileTankValve extends BlockEntity implements Ticking {
         min = new BlockPos(x0, y0, z0);
         max = new BlockPos(x1, y1, z1);
         problem = null;
+        TileTower.grant(level, new net.minecraft.resources.ResourceLocation(mods.ohmworks.Ohmworks.MOD_ID, "tank_farm"), worldPosition, 16);
         if (worldPosition.equals(master)) {
             store.setCapacity(Math.max(store.getFluidAmount(), (dx - 2) * (dy - 2) * (dz - 2) * PER_BLOCK));
         }

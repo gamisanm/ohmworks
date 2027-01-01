@@ -1028,4 +1028,41 @@ public final class OhmworksTests {
             helper.assertTrue(t.condition(mods.ohmworks.tile.Part.WINDING) < TileEnergy.INTEGRITY, "winding untouched");
         });
     }
+
+    // ------------------------------------------------------------------ handbook guides
+
+    /** Every step of every guide ticks by an advancement the server knows, shows an item that exists, and both languages agree. */
+    @GameTest(template = EMPTY)
+    public static void guidesValid(GameTestHelper helper) {
+        java.util.Map<String, List<String>> byLang = new java.util.HashMap<>();
+        for (String lang : new String[] {"en_us", "ru_ru"}) {
+            try (java.io.InputStream in = OhmworksTests.class.getResourceAsStream("/assets/ohmworks/handbook/" + lang + ".json")) {
+                helper.assertTrue(in != null, "no handbook " + lang);
+                var root = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in,
+                        java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+                helper.assertTrue(root.has("guides"), lang + " has no guides");
+                List<String> shape = new ArrayList<>();
+                for (var g : root.getAsJsonArray("guides")) {
+                    var guide = g.getAsJsonObject();
+                    StringBuilder s = new StringBuilder(guide.get("id").getAsString());
+                    for (var st : guide.getAsJsonArray("steps")) {
+                        var step = st.getAsJsonObject();
+                        var check = new net.minecraft.resources.ResourceLocation(step.get("check").getAsString());
+                        helper.assertTrue(helper.getLevel().getServer().getAdvancements().getAdvancement(check) != null,
+                                lang + ": no advancement " + check);
+                        var icon = new net.minecraft.resources.ResourceLocation(step.get("icon").getAsString());
+                        helper.assertTrue(net.minecraftforge.registries.ForgeRegistries.ITEMS.containsKey(icon),
+                                lang + ": no item " + icon);
+                        s.append(' ').append(check);
+                    }
+                    shape.add(s.toString());
+                }
+                byLang.put(lang, shape);
+            } catch (java.io.IOException e) {
+                helper.fail(e.toString());
+            }
+        }
+        helper.assertTrue(byLang.get("en_us").equals(byLang.get("ru_ru")), "guides differ: " + byLang);
+        helper.succeed();
+    }
 }

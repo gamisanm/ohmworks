@@ -964,5 +964,271 @@
         }
       ]
     }
+  ],
+  "guides": [
+    {
+      "id": "first_power",
+      "icon": "ohmworks:dynamo",
+      "title": "First Power Plant",
+      "text": [
+        "From a hammer to the first current. Each step unlocks the next; a step ticks itself when you reach it."
+      ],
+      "steps": [
+        {
+          "check": "ohmworks:forge_hammer",
+          "icon": "ohmworks:forge_hammer",
+          "title": "A forge hammer",
+          "text": "Hammer ingots into plates at the crafting table. Without plates there are no machines at all."
+        },
+        {
+          "check": "ohmworks:bronze",
+          "icon": "ohmworks:ingot_bronze",
+          "title": "Bronze",
+          "text": "Copper and tin into bronze: the metal of the steam age. Iron alone wears out too fast."
+        },
+        {
+          "check": "ohmworks:boiler",
+          "icon": "ohmworks:boiler",
+          "title": "A boiler",
+          "text": "Burns fuel and boils water into steam. Keep it fed with water: run dry, its tubes burn out."
+        },
+        {
+          "check": "ohmworks:steam_engine",
+          "icon": "ohmworks:steam_engine",
+          "title": "A steam engine",
+          "text": "Steam turns a shaft. Belts carry the rotation to the machines of the workshop."
+        },
+        {
+          "check": "ohmworks:power_hammer",
+          "icon": "ohmworks:power_hammer",
+          "title": "A power hammer",
+          "text": "Plates by the stack from the shaft, instead of by hand."
+        },
+        {
+          "check": "ohmworks:dynamo",
+          "icon": "ohmworks:dynamo",
+          "title": "A dynamo",
+          "text": "The shaft into electricity, class I. From here machines run on cables."
+        },
+        {
+          "check": "ohmworks:generator",
+          "icon": "ohmworks:generator",
+          "title": "A generator",
+          "text": "Burns fuel straight into EU: no boiler, no shaft. Now the shop era begins."
+        }
+      ]
+    },
+    {
+      "id": "first_line",
+      "icon": "ohmworks:lattice_mast",
+      "title": "First Power Line",
+      "text": [
+        "Class III and energy carried over long distances. Cables lose energy along their length; a line on masts loses far less."
+      ],
+      "steps": [
+        {
+          "check": "ohmworks:vacuum_tube",
+          "icon": "ohmworks:vacuum_tube",
+          "title": "Vacuum tubes",
+          "text": "The second generation of circuits. The transformers and the induction furnace need them."
+        },
+        {
+          "check": "ohmworks:induction_furnace",
+          "icon": "ohmworks:induction_furnace",
+          "title": "An induction furnace",
+          "text": "Melts what the old furnaces cannot: transformer steel among it."
+        },
+        {
+          "check": "ohmworks:transformer_core",
+          "icon": "ohmworks:transformer_core",
+          "title": "Transformer steel",
+          "text": "The core of every transformer. Without it the voltage cannot be raised."
+        },
+        {
+          "check": "ohmworks:substation",
+          "icon": "ohmworks:substation",
+          "title": "A substation",
+          "text": "Raises the class to III and sends it out on a line. It heats with load: an overloaded one sags its grid."
+        },
+        {
+          "check": "ohmworks:pylon",
+          "icon": "ohmworks:lattice_mast",
+          "title": "A power line",
+          "text": "Masts and line wire between substations. Fewer losses than any cable over the same distance."
+        },
+        {
+          "check": "ohmworks:long_span",
+          "icon": "ohmworks:lattice_mast",
+          "title": "A long span",
+          "text": "A span near the longest the wire allows. Taller masts carry longer spans."
+        }
+      ]
+    },
+    {
+      "id": "steady_grid",
+      "icon": "ohmworks:capacitor_bank",
+      "title": "A Grid Without Sags",
+      "text": [
+        "A sag is a grid asked for more than it can give: every machine on it slows down. Here is how to keep the voltage steady."
+      ],
+      "steps": [
+        {
+          "check": "ohmworks:distribution_board",
+          "icon": "ohmworks:distribution_board",
+          "title": "A distribution board",
+          "text": "Splits a feed between machines and shows the load. A board near its limit is the first sign of trouble."
+        },
+        {
+          "check": "ohmworks:substation",
+          "icon": "ohmworks:substation",
+          "title": "Enough substations",
+          "text": "A substation past 95% load sags its whole grid. Split the load between two before it comes to that."
+        },
+        {
+          "check": "ohmworks:battery_array",
+          "icon": "ohmworks:battery_array",
+          "title": "A battery array",
+          "text": "Stores energy for the hours the plant cannot keep up: a sudden load takes from it, not from the voltage."
+        },
+        {
+          "check": "ohmworks:arc_furnace",
+          "icon": "ohmworks:arc_furnace",
+          "title": "The arc furnace",
+          "text": "The hardest load there is: it pulls in jolts. Give it a grid of its own, or catch the jolts."
+        },
+        {
+          "check": "ohmworks:clean_grid",
+          "icon": "ohmworks:capacitor_bank",
+          "title": "A capacitor bank",
+          "text": "Catches each sag while it holds charge, paying a little for each tick. The machines never notice."
+        }
+      ]
+    },
+    {
+      "id": "refinery",
+      "icon": "ohmworks:distillation_column",
+      "title": "Refinery, Turnkey",
+      "text": [
+        "From a field of crude to fuels, stored and carried. Pick the field by its grade: light crude gives more gas and naphtha, heavy more fuel oil."
+      ],
+      "steps": [
+        {
+          "check": "ohmworks:prospect",
+          "icon": "ohmworks:seismic_scanner",
+          "title": "Find a field",
+          "text": "The seismic scanner names the grade of the crude under you."
+        },
+        {
+          "check": "ohmworks:oil_derrick",
+          "icon": "ohmworks:oil_derrick",
+          "title": "An oil derrick",
+          "text": "Pumps its own field's grade. A full tank stops it: keep the crude moving."
+        },
+        {
+          "check": "ohmworks:desalter",
+          "icon": "ohmworks:desalter",
+          "title": "A desalter",
+          "text": "Washes the salt out: brine goes to the evaporator for salt and lithium."
+        },
+        {
+          "check": "ohmworks:distillation_column",
+          "icon": "ohmworks:distillation_column",
+          "title": "The column",
+          "text": "Crude into five fractions, one per tray. Sour crude must pass the hydrotreater first."
+        },
+        {
+          "check": "ohmworks:tank_farm",
+          "icon": "ohmworks:tank_valve",
+          "title": "A tank farm",
+          "text": "Tank walls round a hollow, a valve in the wall: sixteen buckets a block. Click the valve to check it."
+        },
+        {
+          "check": "ohmworks:pipeline",
+          "icon": "ohmworks:pumping_station",
+          "title": "A trunk line",
+          "text": "A pumping station, trunk pipe and a terminal: fluid over a hundred blocks for energy by the length."
+        },
+        {
+          "check": "ohmworks:gas_turbine",
+          "icon": "ohmworks:gas_turbine",
+          "title": "A gas turbine",
+          "text": "Burns the gas the refinery gives. Quick to spin up: it takes the peaks the steam turbine is too slow for."
+        }
+      ]
+    },
+    {
+      "id": "steel",
+      "icon": "ohmworks:large_blast_furnace",
+      "title": "Steelworks",
+      "text": [
+        "Steel by the stack, and parts from it that make your other builds cheaper."
+      ],
+      "steps": [
+        {
+          "check": "ohmworks:coke_oven",
+          "icon": "ohmworks:coke_oven",
+          "title": "A coke oven",
+          "text": "Coal into coke. The tar joins the refinery's, the gas is fuel."
+        },
+        {
+          "check": "ohmworks:large_blast_furnace",
+          "icon": "ohmworks:large_blast_furnace",
+          "title": "A large blast furnace",
+          "text": "Ore and coke into pig iron. Its own gas, burnt in a hot stove, halves the coke."
+        },
+        {
+          "check": "ohmworks:arc_furnace",
+          "icon": "ohmworks:arc_furnace",
+          "title": "An arc furnace",
+          "text": "Scrap into liquid steel, at class IV. Build its grid first (see \"A Grid Without Sags\")."
+        },
+        {
+          "check": "ohmworks:rolling_mill",
+          "icon": "ohmworks:rolling_mill",
+          "title": "A rolling mill",
+          "text": "Cast slabs into plates and coils, blooms into beams and rails: twice the plates of the press."
+        }
+      ]
+    },
+    {
+      "id": "fusion",
+      "icon": "ohmworks:tokamak",
+      "title": "Starting the Tokamak",
+      "text": [
+        "The strongest plant of class V, and one that has to be run. Nothing explodes, but a careless start costs a divertor and 20M EU."
+      ],
+      "steps": [
+        {
+          "check": "ohmworks:cryogenic_plant",
+          "icon": "ohmworks:cryogenic_plant",
+          "title": "A cryogenic plant",
+          "text": "Liquid nitrogen, and the cold box the helium liquefier is made of."
+        },
+        {
+          "check": "ohmworks:helium",
+          "icon": "ohmworks:helium_liquefier",
+          "title": "A helium liquefier",
+          "text": "Liquid helium for the magnets. Warm magnets quench and drop the plasma."
+        },
+        {
+          "check": "ohmworks:tokamak",
+          "icon": "ohmworks:tokamak",
+          "title": "Build the tokamak",
+          "text": "A cryostat cube 5×5×5 with class V energy hatches, deuterium and lithium pebbles in, water in, steam out."
+        },
+        {
+          "check": "ohmworks:ignition",
+          "icon": "ohmworks:breeding_blanket",
+          "title": "Ignition",
+          "text": "With 20M EU in its buffer it starts by itself. Past 100 MK the plasma heats itself."
+        },
+        {
+          "check": "ohmworks:plasma_held",
+          "icon": "ohmworks:controller",
+          "title": "Hold it",
+          "text": "Left alone it climbs past 200 MK and disrupts. A controller by it with the rule \"bar above 80%, signal\" holds it."
+        }
+      ]
+    }
   ]
 }

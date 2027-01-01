@@ -71,7 +71,9 @@ public class GuiHandbook extends Screen {
     private static final int PAPER = 0xFFEFE6CF, EDGE = 0xFF4B3A26, INK = 0xFF3A2E20, HEAD = 0xFF8A3B12, SIDE = 0xFFE2D5B5;
     private static final int MUTED = 0xFF6E5E48, SLOT = 0xFFD9CCAD;
     private static final int CELL = 12, CONTENT_TOP = 25, CONTENT_BOTTOM = 20;
-    public static final int CHAPTERS = 0, MACHINES = 1, CHAINS = 2;
+    public static final int CHAPTERS = 0, MACHINES = 1, CHAINS = 2, GUIDES = 3;
+    /** The tabs as they stand left to right. */
+    private static final int[] TAB_ORDER = {CHAPTERS, GUIDES, MACHINES, CHAINS};
 
     // Remembered between openings
     private static int tab;
@@ -91,6 +93,7 @@ public class GuiHandbook extends Screen {
     private LegacyFont fontRenderer;
     private int left, top, mouseX, mouseY;
     private boolean failed;
+    private int ticks;
 
     /** A page of the book. */
     private static final class Entry {
@@ -100,6 +103,7 @@ public class GuiHandbook extends Screen {
         final List<ItemStack> items = new ArrayList<>();
         final List<String> text = new ArrayList<>();
         final List<String[]> steps = new ArrayList<>(); // step, note
+        final List<String[]> checks = new ArrayList<>(); // a guide's steps: advancement, icon, title, text
         String haystack = "";
     }
 
@@ -205,6 +209,25 @@ public class GuiHandbook extends Screen {
                     add(e);
                 }
             }
+            if (root.has("guides")) {
+                for (JsonElement gd : root.getAsJsonArray("guides")) {
+                    JsonObject o = gd.getAsJsonObject();
+                    Entry e = new Entry();
+                    e.key = "guide:" + o.get("id").getAsString();
+                    e.tab = GUIDES;
+                    e.title = o.get("title").getAsString();
+                    e.icon = stack(o.get("icon").getAsString());
+                    for (JsonElement line : o.getAsJsonArray("text")) {
+                        e.text.add(line.getAsString());
+                    }
+                    for (JsonElement s : o.getAsJsonArray("steps")) {
+                        JsonObject step = s.getAsJsonObject();
+                        e.checks.add(new String[] {step.get("check").getAsString(), step.get("icon").getAsString(),
+                                step.get("title").getAsString(), step.get("text").getAsString()});
+                    }
+                    add(e);
+                }
+            }
             for (Entry e : entries) {
                 StringBuilder all = new StringBuilder(e.title);
                 if (e.group != null) {
@@ -212,6 +235,9 @@ public class GuiHandbook extends Screen {
                 }
                 for (String line : e.text) {
                     all.append(' ').append(line);
+                }
+                for (String[] c : e.checks) {
+                    all.append(' ').append(c[2]).append(' ').append(c[3]);
                 }
                 for (ItemStack s : e.items) {
                     all.append(' ').append(s.getHoverName().getString());
@@ -300,6 +326,9 @@ public class GuiHandbook extends Screen {
             case CHAINS:
                 buildChain(e, out);
                 break;
+            case GUIDES:
+                buildGuide(e, out);
+                break;
             default:
                 buildChapter(e, out);
         }
@@ -330,6 +359,32 @@ public class GuiHandbook extends Screen {
             }
             for (String line : fontRenderer.listFormattedStringToWidth(step[1], pageWidth())) {
                 out.add(new Text(line, INK));
+            }
+        }
+    }
+
+    /** A guide: what it is for, how far along, then each step with its tick, the next one marked. */
+    private void buildGuide(Entry e, List<El> out) {
+        paragraphs(e.text, out);
+        int done = 0;
+        boolean[] ok = new boolean[e.checks.size()];
+        for (int i = 0; i < ok.length; i++) {
+            ResourceLocation id = ResourceLocation.tryParse(e.checks.get(i)[0]);
+            ok[i] = id != null && GuideProgress.done(id);
+            done += ok[i] ? 1 : 0;
+        }
+        out.add(new Gap());
+        out.add(new Text(done == ok.length ? I18n.get("gui.ohmworks.handbook.guide_complete")
+                : I18n.get("gui.ohmworks.handbook.guide_done", done, ok.length), MUTED));
+        boolean next = false;
+        for (int i = 0; i < ok.length; i++) {
+            String[] c = e.checks.get(i);
+            boolean first = !ok[i] && !next;
+            next |= first;
+            out.add(new Gap());
+            out.add(new Check(stack(c[1]), c[2], ok[i], first));
+            for (String line : fontRenderer.listFormattedStringToWidth(c[3], pageWidth() - Check.INDENT)) {
+                out.add(new Indented(line, ok[i] ? MUTED : INK, Check.INDENT));
             }
         }
     }
@@ -683,6 +738,58 @@ public class GuiHandbook extends Screen {
         }
     }
 
+    /** A step of a guide: a box, ticked when done, its icon and title; the next step to do is marked. */
+    private final class Check extends El {
+        static final int INDENT = 30;
+        final ItemStack icon;
+        final String title;
+        final boolean done, next;
+
+        Check(ItemStack icon, String title, boolean done, boolean next) {
+            this.icon = icon;
+            this.title = title;
+            this.done = done;
+            this.next = next;
+            h = 18;
+        }
+
+        @Override
+        void draw(int x, int y, int mx, int my) {
+            drawRect(x, y + 4, x + 10, y + 14, EDGE);
+            drawRect(x + 1, y + 5, x + 9, y + 13, done ? 0xFF6FA35A : PAPER);
+            if (done) {
+                fontRenderer.drawString("\u2714", x + 1, y + 5, 0xFFFFFFFF);
+            }
+            item(icon, x + 12, y + 1);
+            String t = (next ? "\u00a7l" : "") + title;
+            if (next) {
+                String mark = I18n.get("gui.ohmworks.handbook.guide_next") + " ";
+                fontRenderer.drawString(mark, x + INDENT, y + 5, HEAD);
+                fontRenderer.drawString(t, x + INDENT + fontRenderer.getStringWidth(mark), y + 5, HEAD);
+            } else {
+                fontRenderer.drawString(t, x + INDENT, y + 5, done ? MUTED : INK);
+            }
+        }
+    }
+
+    /** A line of text set in from the left. */
+    private final class Indented extends El {
+        final String line;
+        final int color, indent;
+
+        Indented(String line, int color, int indent) {
+            this.line = line;
+            this.color = color;
+            this.indent = indent;
+            h = LINE;
+        }
+
+        @Override
+        void draw(int x, int y, int mx, int my) {
+            fontRenderer.drawString(line, x + indent, y, color);
+        }
+    }
+
     private final class Items extends El {
         final List<Slot> slots;
 
@@ -1004,12 +1111,13 @@ public class GuiHandbook extends Screen {
             fontRenderer.drawString(I18n.get("gui.ohmworks.handbook.search"), left + 9, top + 7, 0xFF8A8A8A);
         }
         // Tabs
-        String[] tabKeys = {"tab_chapters", "tab_machines", "tab_chains"};
+        String[] tabKeys = {"tab_chapters", "tab_machines", "tab_chains", "tab_guides"};
         ItemStack[] tabIcons = {stack(Ohmworks.MOD_ID + ":handbook"), new ItemStack(ModContent.MACHINE_CASING),
-                new ItemStack(ModContent.DISTILLATION_COLUMN)};
-        int tw = (LIST - 8) / 3;
-        for (int i = 0; i < 3; i++) {
-            int tx = left + 4 + i * tw, ty = top + 20;
+                new ItemStack(ModContent.DISTILLATION_COLUMN), new ItemStack(net.minecraft.world.item.Items.WRITABLE_BOOK)};
+        int tw = (LIST - 8) / TAB_ORDER.length;
+        for (int slot = 0; slot < TAB_ORDER.length; slot++) {
+            int i = TAB_ORDER[slot];
+            int tx = left + 4 + slot * tw, ty = top + 20;
             boolean on = query.isEmpty() && tab == i;
             drawRect(tx, ty, tx + tw - 2, ty + 18, on ? 0xFFC9B58C : 0xFFD8C9A6);
             item(tabIcons[i], tx + (tw - 2) / 2 - 8, ty + 1);
@@ -1243,6 +1351,10 @@ public class GuiHandbook extends Screen {
     @Override
     public void tick() {
         search.tick();
+        // a guide ticks its steps as the player gets on
+        if (++ticks % 20 == 0 && current.startsWith("guide:")) {
+            paginate();
+        }
     }
 
     private void click() {

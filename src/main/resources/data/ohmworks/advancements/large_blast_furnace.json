@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:large_blast_furnace"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.large_blast_furnace.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.large_blast_furnace.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:large_blast_furnace"
+      }
+    }
+  },
+  "parent": "ohmworks:coke_oven"
+}

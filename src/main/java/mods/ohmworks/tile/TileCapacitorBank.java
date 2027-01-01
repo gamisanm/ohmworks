@@ -27,6 +27,9 @@ public class TileCapacitorBank extends TileEnergy {
         }
         energy -= COST;
         caught++;
+        if (caught == 1 && caughtLast == 0) { // the first sag caught after a quiet second
+            TileTower.grant(level, new net.minecraft.resources.ResourceLocation(mods.ohmworks.Ohmworks.MOD_ID, "clean_grid"), worldPosition, 16);
+        }
         return true;
     }
 

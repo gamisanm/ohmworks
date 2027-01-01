@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:arc_furnace"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.arc_furnace.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.arc_furnace.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:arc_furnace"
+      }
+    }
+  },
+  "parent": "ohmworks:large_blast_furnace"
+}

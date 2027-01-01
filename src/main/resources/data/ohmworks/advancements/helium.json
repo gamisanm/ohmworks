@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:helium_liquefier"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.helium.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.helium.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ohmworks:helium_liquefier"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "ohmworks:cryogenic_plant"
+}

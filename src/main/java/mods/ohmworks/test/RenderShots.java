@@ -102,10 +102,7 @@ public final class RenderShots {
             server.execute(() -> openMachine(server));
         }
         if (ticks == 370) {
-            BlockPos pos = new BlockPos(-4, -59, 0);
-            mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND,
-                    new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos)
-                            .add(0, 0, 0.5), Direction.SOUTH, pos, false));
+            mods.ohmworks.client.GuiHandbook.show("guide:first_power", 0, "");
         }
         if (ticks == 420) {
             Screenshot.grab(mc.gameDirectory, "shot_gui.png", mc.getMainRenderTarget(), m -> { });
@@ -165,7 +162,14 @@ public final class RenderShots {
                     .getValue(new net.minecraft.resources.ResourceLocation(Ohmworks.MOD_ID, ITEMS[i]));
             player.getInventory().setItem(2 + i, new net.minecraft.world.item.ItemStack(item));
         }
-        System.out.println("shots: opening the burning tokamak");
+        for (String a : new String[] {"forge_hammer", "bronze", "boiler"}) {
+            var adv = server.getAdvancements().getAdvancement(new net.minecraft.resources.ResourceLocation(Ohmworks.MOD_ID, a));
+            if (adv != null) {
+                for (String c : player.getAdvancements().getOrStartProgress(adv).getRemainingCriteria()) {
+                    player.getAdvancements().award(adv, c);
+                }
+            }
+        }
     }
 
     private static void look(MinecraftServer server, double x, double y, double z, float yaw, float pitch) {

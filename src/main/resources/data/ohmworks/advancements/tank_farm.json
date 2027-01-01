@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:tank_valve"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.tank_farm.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.tank_farm.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:tank_farm"
+      }
+    }
+  },
+  "parent": "ohmworks:oil_derrick"
+}

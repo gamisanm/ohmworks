@@ -964,5 +964,271 @@
         }
       ]
     }
+  ],
+  "guides": [
+    {
+      "id": "first_power",
+      "icon": "ohmworks:dynamo",
+      "title": "Первая электростанция",
+      "text": [
+        "От молота до первого тока. Каждый шаг открывает следующий; галочка ставится сама, когда шаг сделан."
+      ],
+      "steps": [
+        {
+          "check": "ohmworks:forge_hammer",
+          "icon": "ohmworks:forge_hammer",
+          "title": "Кузнечный молот",
+          "text": "Куёт слитки в пластины на верстаке. Без пластин нет ни одной машины."
+        },
+        {
+          "check": "ohmworks:bronze",
+          "icon": "ohmworks:ingot_bronze",
+          "title": "Бронза",
+          "text": "Медь и олово в бронзу: металл эпохи пара. Одно железо изнашивается слишком быстро."
+        },
+        {
+          "check": "ohmworks:boiler",
+          "icon": "ohmworks:boiler",
+          "title": "Котёл",
+          "text": "Жжёт топливо и кипятит воду в пар. Не давайте ему остаться без воды: всухую трубы прогорают."
+        },
+        {
+          "check": "ohmworks:steam_engine",
+          "icon": "ohmworks:steam_engine",
+          "title": "Паровая машина",
+          "text": "Пар крутит вал. Ремни передают вращение машинам мастерской."
+        },
+        {
+          "check": "ohmworks:power_hammer",
+          "icon": "ohmworks:power_hammer",
+          "title": "Механический молот",
+          "text": "Пластины стаками от вала, а не вручную."
+        },
+        {
+          "check": "ohmworks:dynamo",
+          "icon": "ohmworks:dynamo",
+          "title": "Динамо",
+          "text": "Вал в электричество, класс I. Дальше машины работают от кабелей."
+        },
+        {
+          "check": "ohmworks:generator",
+          "icon": "ohmworks:generator",
+          "title": "Генератор",
+          "text": "Жжёт топливо сразу в EU: без котла и вала. Начинается эра мастерской с током."
+        }
+      ]
+    },
+    {
+      "id": "first_line",
+      "icon": "ohmworks:lattice_mast",
+      "title": "Первая ЛЭП",
+      "text": [
+        "Класс III и энергия на большие расстояния. Кабель теряет энергию по длине, линия на мачтах — намного меньше."
+      ],
+      "steps": [
+        {
+          "check": "ohmworks:vacuum_tube",
+          "icon": "ohmworks:vacuum_tube",
+          "title": "Электронные лампы",
+          "text": "Второе поколение схем. Без них нет трансформаторов и индукционной печи."
+        },
+        {
+          "check": "ohmworks:induction_furnace",
+          "icon": "ohmworks:induction_furnace",
+          "title": "Индукционная печь",
+          "text": "Плавит то, что старым печам не под силу, в том числе трансформаторную сталь."
+        },
+        {
+          "check": "ohmworks:transformer_core",
+          "icon": "ohmworks:transformer_core",
+          "title": "Трансформаторная сталь",
+          "text": "Сердечник любого трансформатора. Без неё напряжение не поднять."
+        },
+        {
+          "check": "ohmworks:substation",
+          "icon": "ohmworks:substation",
+          "title": "Подстанция",
+          "text": "Поднимает класс до III и выдаёт его в линию. Греется от нагрузки: перегруженная просаживает свою сеть."
+        },
+        {
+          "check": "ohmworks:pylon",
+          "icon": "ohmworks:lattice_mast",
+          "title": "ЛЭП",
+          "text": "Мачты и провод между подстанциями. Меньше потерь, чем у любого кабеля на том же расстоянии."
+        },
+        {
+          "check": "ohmworks:long_span",
+          "icon": "ohmworks:lattice_mast",
+          "title": "Длинный пролёт",
+          "text": "Пролёт почти предельной для провода длины. Мачты выше держат пролёты длиннее."
+        }
+      ]
+    },
+    {
+      "id": "steady_grid",
+      "icon": "ohmworks:capacitor_bank",
+      "title": "Сеть без просадок",
+      "text": [
+        "Просадка — это когда сеть просят о большем, чем она может дать: все машины в ней замедляются. Вот как держать напряжение ровным."
+      ],
+      "steps": [
+        {
+          "check": "ohmworks:distribution_board",
+          "icon": "ohmworks:distribution_board",
+          "title": "Распределительный щит",
+          "text": "Делит питание между машинами и показывает нагрузку. Щит у предела — первый признак беды."
+        },
+        {
+          "check": "ohmworks:substation",
+          "icon": "ohmworks:substation",
+          "title": "Достаточно подстанций",
+          "text": "Подстанция под нагрузкой выше 95% просаживает всю сеть. Разделите нагрузку на две заранее."
+        },
+        {
+          "check": "ohmworks:battery_array",
+          "icon": "ohmworks:battery_array",
+          "title": "Батарейный массив",
+          "text": "Запас на часы, когда станция не успевает: резкая нагрузка берёт из него, а не из напряжения."
+        },
+        {
+          "check": "ohmworks:arc_furnace",
+          "icon": "ohmworks:arc_furnace",
+          "title": "Дуговая печь",
+          "text": "Самая тяжёлая нагрузка: тянет рывками. Дайте ей свою сеть или гасите рывки."
+        },
+        {
+          "check": "ohmworks:clean_grid",
+          "icon": "ohmworks:capacitor_bank",
+          "title": "Батарея конденсаторов",
+          "text": "Гасит каждую просадку, пока держит заряд, и платит немного за каждый тик. Машины ничего не замечают."
+        }
+      ]
+    },
+    {
+      "id": "refinery",
+      "icon": "ohmworks:distillation_column",
+      "title": "НПЗ под ключ",
+      "text": [
+        "От нефтяного поля до топлива, в хранилище и по трубам. Выбирайте поле по сорту: лёгкая нефть даёт больше газа и нафты, тяжёлая — мазута."
+      ],
+      "steps": [
+        {
+          "check": "ohmworks:prospect",
+          "icon": "ohmworks:seismic_scanner",
+          "title": "Найти поле",
+          "text": "Сейсмический сканер называет сорт нефти под вами."
+        },
+        {
+          "check": "ohmworks:oil_derrick",
+          "icon": "ohmworks:oil_derrick",
+          "title": "Нефтяная вышка",
+          "text": "Качает сорт своего поля. Полный бак её останавливает: не давайте нефти стоять."
+        },
+        {
+          "check": "ohmworks:desalter",
+          "icon": "ohmworks:desalter",
+          "title": "Обессоливатель",
+          "text": "Отмывает соль: рассол идёт в выпарную установку за солью и литием."
+        },
+        {
+          "check": "ohmworks:distillation_column",
+          "icon": "ohmworks:distillation_column",
+          "title": "Колонна",
+          "text": "Нефть в пять фракций, по одной на тарелку. Сернистую сначала через гидроочистку."
+        },
+        {
+          "check": "ohmworks:tank_farm",
+          "icon": "ohmworks:tank_valve",
+          "title": "Резервуарный парк",
+          "text": "Стенки вокруг пустоты и клапан в стене: шестнадцать вёдер на блок. Кликните по клапану для проверки."
+        },
+        {
+          "check": "ohmworks:pipeline",
+          "icon": "ohmworks:pumping_station",
+          "title": "Магистраль",
+          "text": "Насосная станция, магистральная труба и терминал: жидкость на сотню блоков за энергию по длине."
+        },
+        {
+          "check": "ohmworks:gas_turbine",
+          "icon": "ohmworks:gas_turbine",
+          "title": "Газовая турбина",
+          "text": "Сжигает газ от НПЗ. Быстро раскручивается: берёт пики, для которых паровая турбина слишком медленная."
+        }
+      ]
+    },
+    {
+      "id": "steel",
+      "icon": "ohmworks:large_blast_furnace",
+      "title": "Металлургический комбинат",
+      "text": [
+        "Сталь стаками и детали из неё, которые удешевляют остальные постройки."
+      ],
+      "steps": [
+        {
+          "check": "ohmworks:coke_oven",
+          "icon": "ohmworks:coke_oven",
+          "title": "Коксовая батарея",
+          "text": "Уголь в кокс. Смола идёт к смоле НПЗ, газ — топливо."
+        },
+        {
+          "check": "ohmworks:large_blast_furnace",
+          "icon": "ohmworks:large_blast_furnace",
+          "title": "Большая доменная печь",
+          "text": "Руда и кокс в чугун. Её собственный газ, сожжённый в воздухонагревателе, вдвое сокращает кокс."
+        },
+        {
+          "check": "ohmworks:arc_furnace",
+          "icon": "ohmworks:arc_furnace",
+          "title": "Дуговая печь",
+          "text": "Лом в жидкую сталь на классе IV. Сначала постройте ей сеть (гайд «Сеть без просадок»)."
+        },
+        {
+          "check": "ohmworks:rolling_mill",
+          "icon": "ohmworks:rolling_mill",
+          "title": "Прокатный стан",
+          "text": "Слябы в листы и рулоны, блюмы в балки и рельсы: вдвое больше листов, чем у пресса."
+        }
+      ]
+    },
+    {
+      "id": "fusion",
+      "icon": "ohmworks:tokamak",
+      "title": "Запуск токамака",
+      "text": [
+        "Самая мощная станция класса V, которую нужно вести. Ничего не взрывается, но небрежный запуск стоит дивертора и 20 млн EU."
+      ],
+      "steps": [
+        {
+          "check": "ohmworks:cryogenic_plant",
+          "icon": "ohmworks:cryogenic_plant",
+          "title": "Криогенная установка",
+          "text": "Жидкий азот и холодильный блок, из которого делается гелиевый ожижитель."
+        },
+        {
+          "check": "ohmworks:helium",
+          "icon": "ohmworks:helium_liquefier",
+          "title": "Гелиевый ожижитель",
+          "text": "Жидкий гелий для магнитов. Тёплые магниты теряют сверхпроводимость и роняют плазму."
+        },
+        {
+          "check": "ohmworks:tokamak",
+          "icon": "ohmworks:tokamak",
+          "title": "Построить токамак",
+          "text": "Криостатный куб 5×5×5 с энергетическими люками класса V; на вход дейтерий, литиевые таблетки и вода, на выход пар."
+        },
+        {
+          "check": "ohmworks:ignition",
+          "icon": "ohmworks:breeding_blanket",
+          "title": "Зажигание",
+          "text": "С 20 млн EU в буфере он запускается сам. Выше 100 МК плазма греет себя."
+        },
+        {
+          "check": "ohmworks:plasma_held",
+          "icon": "ohmworks:controller",
+          "title": "Удержать",
+          "text": "Без присмотра она разгоняется выше 200 МК и срывается. Контроллер рядом с правилом «шкала выше 80% — сигнал» держит её."
+        }
+      ]
+    }
   ]
 }

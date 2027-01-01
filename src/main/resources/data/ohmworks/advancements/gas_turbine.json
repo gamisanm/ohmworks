@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:gas_turbine"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.gas_turbine.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.gas_turbine.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:gas_turbine"
+      }
+    }
+  },
+  "parent": "ohmworks:distillation_column"
+}

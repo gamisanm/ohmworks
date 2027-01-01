@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:controller"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.plasma_held.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.plasma_held.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:plasma_held"
+      }
+    }
+  },
+  "parent": "ohmworks:ignition"
+}

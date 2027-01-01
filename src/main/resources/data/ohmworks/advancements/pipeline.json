@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:pumping_station"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.pipeline.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.pipeline.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:pipeline"
+      }
+    }
+  },
+  "parent": "ohmworks:tank_farm"
+}

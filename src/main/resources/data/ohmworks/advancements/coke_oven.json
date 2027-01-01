@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "ohmworks:coke_oven"
+    },
+    "title": {
+      "translate": "advancement.ohmworks.coke_oven.title"
+    },
+    "description": {
+      "translate": "advancement.ohmworks.coke_oven.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "ohmworks:multiblock_formed",
+      "conditions": {
+        "controller": "ohmworks:coke_oven"
+      }
+    }
+  },
+  "parent": "ohmworks:crucible"
+}

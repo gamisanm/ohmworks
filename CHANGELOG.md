@@ -104,6 +104,14 @@
 - JEI shows the structures of the new multiblocks of 3.0.
 - The handbook has a new chain, "Fusion".
 
+**Handbook**
+- A new tab, Guides: step-by-step walkthroughs whose steps tick themselves by your advancements. Each step says
+  what to build, why, and what goes wrong without it; the next step is marked. Guides so far: First Power Plant,
+  First Power Line, A Grid Without Sags, Refinery Turnkey, Steelworks, Starting the Tokamak.
+- Thirteen new advancements for the content of 3.0: the desalter, the tank farm, the trunk line, the gas turbine,
+  the coke oven, the large blast furnace, the arc furnace, the rolling mill, a sag caught by a capacitor bank, the
+  helium liquefier, the tokamak, its ignition and a minute of held plasma.
+
 ## [2.5.0] — Minecraft 1.20.1
 Shafts and belts get a real look, machines say why they stand still, assembled turbines and reactors show
 their insides, and a round of fixes found while playing.
