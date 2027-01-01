@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "BHB",
+    "BTB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bricks"
+    },
+    "H": {
+      "item": "ohmworks:heating_coil"
+    },
+    "T": {
+      "item": "ohmworks:fluid_pipe"
+    }
+  },
+  "result": {
+    "item": "ohmworks:hot_stove",
+    "count": 1
+  }
+}

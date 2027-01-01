@@ -31,8 +31,14 @@ public final class FluidFuels {
         if (fluid == ModFluids.methane) {
             return 48;
         }
+        if (fluid == ModFluids.cokeOvenGas) {
+            return 40;
+        }
         if (fluid == ModFluids.refineryGas) {
             return 24;
+        }
+        if (fluid == ModFluids.blastFurnaceGas) {
+            return 8;
         }
         return 0;
     }
@@ -40,6 +46,6 @@ public final class FluidFuels {
     /** What the gas turbine burns: fuel gases and kerosene. */
     public static boolean turbineFuel(Fluid fluid) {
         return fluid == ModFluids.methane || fluid == ModFluids.lpg || fluid == ModFluids.refineryGas
-                || fluid == ModFluids.kerosene;
+                || fluid == ModFluids.kerosene || fluid == ModFluids.cokeOvenGas || fluid == ModFluids.blastFurnaceGas;
     }
 }

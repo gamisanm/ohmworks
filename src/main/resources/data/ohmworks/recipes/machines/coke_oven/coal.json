@@ -1,0 +1,26 @@
+{
+  "type": "ohmworks:coke_oven",
+  "ingredients": [
+    {
+      "item": "minecraft:coal",
+      "count": 4
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:coke",
+      "count": 3
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:tar",
+      "amount": 100
+    },
+    {
+      "fluid": "ohmworks:coke_oven_gas",
+      "amount": 400
+    }
+  ],
+  "time": 400
+}

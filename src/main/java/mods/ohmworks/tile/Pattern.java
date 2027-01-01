@@ -219,6 +219,63 @@ public final class Pattern {
                 new String[] {"###", "###", "###", "###"}).with('R', ModContent.TURBINE_ROTOR);
     }
 
+    /** The coke oven battery: a firebrick block three wide, two high and four deep, hollow for the ovens, a chimney at the back. */
+    public static Pattern cokeOven() {
+        return new Pattern(ModContent.FIREBRICK_CASING,
+                new String[] {"###", "###", "###", "###"},
+                new String[] {"#C#", "#A#", "#A#", "###"},
+                new String[] {"   ", "   ", "   ", " M "});
+    }
+
+    /** The large blast furnace: a heat casing stack six high around a shaft four high, a chimney for the top gas. */
+    public static Pattern largeBlastFurnace() {
+        String[] shaft = {"###", "#A#", "###"};
+        return new Pattern(ModContent.HEAT_CASING,
+                new String[] {"###", "###", "###"},
+                new String[] {"#C#", "#A#", "###"},
+                shaft, shaft, shaft,
+                new String[] {"###", "#M#", "###"});
+    }
+
+    /** The oxygen converter: a steel vessel two deep inside, narrowing at the mouth, with a chimney for the fumes. */
+    public static Pattern oxygenConverter() {
+        return new Pattern(ModContent.STEEL_CASING,
+                new String[] {"###", "###", "###"},
+                new String[] {"#C#", "#A#", "###"},
+                new String[] {"###", "#A#", "###"},
+                new String[] {" # ", "#M#", " # "});
+    }
+
+    /** The arc furnace: a heat casing bath five by five, three by three inside, under a roof with a fume chimney. */
+    public static Pattern arcFurnace() {
+        return new Pattern(ModContent.HEAT_CASING,
+                new String[] {"#####", "#####", "#####", "#####", "#####"},
+                new String[] {"##C##", "#AAA#", "#AAA#", "#AAA#", "#####"},
+                new String[] {"#####", "#####", "##M##", "#####", "#####"});
+    }
+
+    /** The continuous caster: a steel line three wide, two high and five deep, hollow down the middle for the strand. */
+    public static Pattern continuousCaster() {
+        return new Pattern(ModContent.STEEL_CASING,
+                new String[] {"###", "###", "###", "###", "###"},
+                new String[] {"#C#", "#A#", "#A#", "#A#", "###"});
+    }
+
+    /** The rolling mill: a steel line three wide, two high and six deep, with two open roll stands inside. */
+    public static Pattern rollingMill() {
+        return new Pattern(ModContent.STEEL_CASING,
+                new String[] {"###", "###", "###", "###", "###", "###"},
+                new String[] {"#C#", "#A#", "###", "#A#", "###", "###"});
+    }
+
+    /** The capacitor bank: a rack of capacitor cells three wide and two deep between a machine casing floor and roof. */
+    public static Pattern capacitorBank() {
+        return new Pattern(ModContent.MACHINE_CASING,
+                new String[] {"#C#", "###"},
+                new String[] {"KKK", "KKK"},
+                new String[] {"###", "###"}).with('K', ModContent.CAPACITOR_CELL);
+    }
+
     /** The gas turbine: a turbine casing cube around one rotor, with a chimney over it for the exhaust. */
     public static Pattern gasTurbine() {
         return new Pattern(ModContent.TURBINE_CASING,

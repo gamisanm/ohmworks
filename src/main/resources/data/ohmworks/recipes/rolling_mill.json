@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GMG",
+    "RCR",
+    "PEP"
+  ],
+  "key": {
+    "G": {
+      "tag": "forge:gears/steel"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "R": {
+      "tag": "forge:rods/steel"
+    },
+    "C": {
+      "item": "ohmworks:steel_casing"
+    },
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "E": {
+      "item": "ohmworks:transistor_circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:rolling_mill",
+    "count": 1
+  }
+}

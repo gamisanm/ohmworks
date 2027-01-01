@@ -1,0 +1,17 @@
+{
+  "type": "ohmworks:wire_mill",
+  "ingredients": [
+    {
+      "item": "ohmworks:wire_rod",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:rod_steel",
+      "count": 4
+    }
+  ],
+  "time": 60,
+  "circuit": 2
+}

@@ -152,6 +152,19 @@ public final class EnergyNet {
 
     /** Tells everything this net feeds that the grid sags until then. */
     public void sag(Level level, long until) {
+        // A charged capacitor bank on this grid catches the sag.
+        for (Node node : receivers) {
+            if (!level.isLoaded(node.pos)) {
+                continue;
+            }
+            BlockEntity tile = level.getBlockEntity(node.pos);
+            if (tile instanceof mods.ohmworks.tile.TilePort) {
+                tile = ((mods.ohmworks.tile.TilePort) tile).getController();
+            }
+            if (tile instanceof mods.ohmworks.tile.TileCapacitorBank bank && bank.steady()) {
+                return;
+            }
+        }
         for (Node node : receivers) {
             if (!level.isLoaded(node.pos)) {
                 continue;

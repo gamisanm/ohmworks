@@ -73,6 +73,23 @@ public class RecipeMap {
     public static final RecipeMap COKER = new RecipeMap("coker", 0, 1, 48).fluids(1, 1);
     /** Fuel oil distilled under vacuum: lube oil, paraffin and the heaviest residue. */
     public static final RecipeMap VACUUM_DISTILLER = new RecipeMap("vacuum_distiller", 0, 1, 96).fluids(1, 2);
+    // 3.0 heavy industry
+    /** Coal baked into coke, giving off tar and coke oven gas. */
+    public static final RecipeMap COKE_OVEN = new RecipeMap("coke_oven", 1, 1, 32).fluids(0, 2);
+    /** Ore, coke and flux into pig iron and slag; hot air saves coke; the top gas comes out. */
+    public static final RecipeMap LARGE_BLAST_FURNACE = new RecipeMap("large_blast_furnace", 3, 2, 64).fluids(1, 1);
+    /** Fuel gas burnt to heat air for the blast. */
+    public static final RecipeMap HOT_STOVE = new RecipeMap("hot_stove", 0, 0, 8).fluids(1, 1);
+    /** Oxygen blown through pig iron: steel in a few seconds. */
+    public static final RecipeMap OXYGEN_CONVERTER = new RecipeMap("oxygen_converter", 2, 1, 128).fluids(1, 1);
+    /** Scrap and pig iron melted by an arc into steel. */
+    public static final RecipeMap ARC_FURNACE = new RecipeMap("arc_furnace", 2, 1, 512).fluids(0, 1);
+    /** Liquid steel cast into slabs, blooms, billets or ingots, by the circuit. */
+    public static final RecipeMap CONTINUOUS_CASTER = new RecipeMap("continuous_caster", 0, 1, 96).fluids(1, 0).circuits();
+    /** Slabs into plates or coils, blooms into beams or rails, billets into wire rod, by the circuit. */
+    public static final RecipeMap ROLLING_MILL = new RecipeMap("rolling_mill", 1, 1, 128).circuits();
+    /** Billets pierced and rolled into pipe. */
+    public static final RecipeMap PIPE_MILL = new RecipeMap("pipe_mill", 1, 1, 64).circuits();
     /** 1.18: crops on water and fertilizer, the seed given back. */
     public static final RecipeMap HYDROPONICS = new RecipeMap("hydroponics", 2, 3, 8).fluids(1, 0);
     public static final RecipeMap ELECTROLYTIC_BATH = new RecipeMap("electrolytic_bath", 2, 1, 64).fluids(1, 0);

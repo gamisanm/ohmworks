@@ -1,0 +1,37 @@
+{
+  "type": "ohmworks:large_blast_furnace",
+  "ingredients": [
+    {
+      "tag": "forge:purified_ores/iron",
+      "count": 4
+    },
+    {
+      "tag": "ohmworks:coke",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:pig_iron",
+      "count": 8
+    },
+    {
+      "item": "ohmworks:slag",
+      "count": 2
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:hot_air",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:blast_furnace_gas",
+      "amount": 500
+    }
+  ],
+  "time": 160,
+  "tier": 3
+}

@@ -1,0 +1,18 @@
+{
+  "type": "ohmworks:rolling_mill",
+  "ingredients": [
+    {
+      "item": "ohmworks:steel_billet",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:wire_rod",
+      "count": 2
+    }
+  ],
+  "time": 60,
+  "tier": 3,
+  "circuit": 1
+}

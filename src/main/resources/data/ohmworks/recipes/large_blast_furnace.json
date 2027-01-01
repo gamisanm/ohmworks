@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PHP",
+    "HCH",
+    "PEP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "H": {
+      "item": "ohmworks:heating_coil"
+    },
+    "C": {
+      "item": "ohmworks:heat_casing"
+    },
+    "E": {
+      "item": "ohmworks:transistor_circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:large_blast_furnace",
+    "count": 1
+  }
+}

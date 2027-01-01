@@ -888,4 +888,24 @@ public final class OhmworksTests {
                     "terminal has " + terminal.tanks.get(0).getFluidAmount());
         });
     }
+
+    /** A formed, charged capacitor bank catches a sag and pays for it; a broken one does not. */
+    @GameTest(template = BIG, timeoutTicks = 100)
+    public static void capacitorBankSteadies(GameTestHelper helper) {
+        TileEnergy te = build(helper, "capacitor_bank", Pattern.capacitorBank());
+        if (te == null) {
+            return;
+        }
+        mods.ohmworks.tile.TileCapacitorBank bank = (mods.ohmworks.tile.TileCapacitorBank) te;
+        helper.assertTrue(bank.frame.isFormed(), "not formed: " + bank.frame.getProblemNeed());
+        helper.assertFalse(bank.steady(), "caught a sag with no charge");
+        bank.receiveEu(5000);
+        int before = bank.getEnergy();
+        helper.assertTrue(before >= mods.ohmworks.tile.TileCapacitorBank.COST, "took no charge: " + before);
+        helper.assertTrue(bank.steady(), "did not catch a sag");
+        helper.assertTrue(bank.getEnergy() == before - mods.ohmworks.tile.TileCapacitorBank.COST, "paid " + (before - bank.getEnergy()));
+        bank.sag(helper.getLevel().getGameTime() + 100);
+        helper.assertFalse(bank.isSagging(), "the bank itself sagged");
+        helper.succeed();
+    }
 }

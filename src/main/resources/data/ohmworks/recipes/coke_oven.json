@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FFF",
+    "FHF",
+    "FEF"
+  ],
+  "key": {
+    "F": {
+      "item": "ohmworks:firebrick_casing"
+    },
+    "H": {
+      "item": "ohmworks:heating_coil"
+    },
+    "E": {
+      "item": "ohmworks:circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:coke_oven",
+    "count": 1
+  }
+}

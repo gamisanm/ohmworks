@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ohmworks:graphite_rod"
+    },
+    {
+      "item": "ohmworks:graphite_rod"
+    },
+    {
+      "tag": "forge:rods/copper"
+    }
+  ],
+  "result": {
+    "item": "ohmworks:spare_electrodes",
+    "count": 2
+  }
+}

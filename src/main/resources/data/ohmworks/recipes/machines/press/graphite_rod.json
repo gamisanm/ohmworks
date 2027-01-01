@@ -1,0 +1,16 @@
+{
+  "type": "ohmworks:press",
+  "ingredients": [
+    {
+      "item": "ohmworks:petroleum_coke",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:graphite_rod",
+      "count": 1
+    }
+  ],
+  "time": 200
+}

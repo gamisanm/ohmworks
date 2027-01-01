@@ -150,6 +150,28 @@
         "ohmworks:trunk_pipe",
         "ohmworks:pumping_station",
         "ohmworks:pipeline_terminal",
+        "ohmworks:coke_oven",
+        "ohmworks:large_blast_furnace",
+        "ohmworks:hot_stove",
+        "ohmworks:oxygen_converter",
+        "ohmworks:arc_furnace",
+        "ohmworks:continuous_caster",
+        "ohmworks:rolling_mill",
+        "ohmworks:pipe_mill",
+        "ohmworks:capacitor_cell",
+        "ohmworks:capacitor_bank",
+        "ohmworks:coke",
+        "ohmworks:pig_iron",
+        "ohmworks:slag",
+        "ohmworks:scrap",
+        "ohmworks:graphite_rod",
+        "ohmworks:steel_slab",
+        "ohmworks:steel_bloom",
+        "ohmworks:steel_billet",
+        "ohmworks:steel_coil",
+        "ohmworks:steel_beam",
+        "ohmworks:steel_rail",
+        "ohmworks:wire_rod",
         "ohmworks:polypropylene_pellets",
         "ohmworks:paraffin",
         "ohmworks:lithium_carbonate",
@@ -406,6 +428,15 @@
         "flare_stack",
         "pumping_station",
         "pipeline_terminal",
+        "coke_oven",
+        "large_blast_furnace",
+        "hot_stove",
+        "oxygen_converter",
+        "arc_furnace",
+        "continuous_caster",
+        "rolling_mill",
+        "pipe_mill",
+        "capacitor_bank",
         "polymerizer",
         "remediation_station",
         "extruder",
@@ -664,6 +695,78 @@
         {
           "step": "use:tank_valve:fluid:ohmworks:crude_oil",
           "note": "Резервуар держит запас между промыслом и заводом."
+        }
+      ]
+    },
+    {
+      "id": "steelworks",
+      "icon": "ohmworks:large_blast_furnace",
+      "title": "Металлургический комбинат",
+      "text": [
+        "Сталь в больших количествах. Коксовая батарея делает из угля кокс, большая доменная печь плавит с ним руду в чугун. Колошниковый газ не отход: воздухонагреватель сжигает его и греет дутьё, и кокса нужно вдвое меньше. Кислородный конвертер за секунды превращает чугун в сталь.",
+        "Дуговая печь плавит лом на классе IV. Она тянет много и неровно: постройте под неё сеть, иначе она просаживает все машины вокруг.",
+        "Батарея конденсаторов в сети дуговой печи гасит её просадки, пока держит заряд: чистая сеть для тех, кому она нужна."
+      ],
+      "steps": [
+        {
+          "step": "map:coke_oven/coal",
+          "note": "Уголь в кокс; смола идёт к нефтяному гудрону, газ — топливо."
+        },
+        {
+          "step": "map:large_blast_furnace/pig_iron_raw",
+          "note": "Руда и кокс в чугун и шлак; дроблёная или очищенная руда даёт больше."
+        },
+        {
+          "step": "map:hot_stove/blast_furnace_gas",
+          "note": "Собственный колошниковый газ печи греет её дутьё."
+        },
+        {
+          "step": "map:large_blast_furnace/pig_iron_raw_hot",
+          "note": "С горячим дутьём: вдвое меньше кокса и быстрее."
+        },
+        {
+          "step": "map:oxygen_converter/steel",
+          "note": "Чугун и кислород: сталь за четыре секунды."
+        },
+        {
+          "step": "map:crusher/scrap_iron_chestplate",
+          "note": "Старые железные вещи становятся ломом."
+        },
+        {
+          "step": "map:arc_furnace/scrap",
+          "note": "Лом в сталь, на классе IV и с неровной нагрузкой."
+        },
+        {
+          "step": "map:mixer/concrete_slag",
+          "note": "Из шлака самый дешёвый бетон."
+        },
+        {
+          "step": "map:press/graphite_rod",
+          "note": "Нефтяной кокс прессуется в графит для электродов дуги."
+        },
+        {
+          "step": "map:continuous_caster/slab",
+          "note": "Жидкая сталь разливается по схеме: слябы, блюмы, заготовки или обычные слитки."
+        },
+        {
+          "step": "map:rolling_mill/plate",
+          "note": "Сляб раскатывается в восемь листов — вдвое больше, чем пресс из той же стали."
+        },
+        {
+          "step": "map:rolling_mill/beam",
+          "note": "Блюмы дают балки: дешёвые решётчатые мачты и стальные корпуса."
+        },
+        {
+          "step": "map:rolling_mill/rail",
+          "note": "Или рельсы: из шести — 48 путей."
+        },
+        {
+          "step": "map:pipe_mill/trunk_pipe",
+          "note": "Заготовки дают магистральную трубу."
+        },
+        {
+          "step": "map:bender/steel_casing_coil",
+          "note": "Рулон гнётся в восемь стальных корпусов."
         }
       ]
     },

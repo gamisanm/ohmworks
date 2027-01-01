@@ -1,0 +1,18 @@
+{
+  "type": "ohmworks:continuous_caster",
+  "results": [
+    {
+      "item": "ohmworks:ingot_steel",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:molten_steel",
+      "amount": 144
+    }
+  ],
+  "time": 20,
+  "tier": 3,
+  "circuit": 4
+}

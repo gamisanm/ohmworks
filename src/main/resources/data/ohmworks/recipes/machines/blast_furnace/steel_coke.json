@@ -1,0 +1,20 @@
+{
+  "type": "ohmworks:blast_furnace",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/iron",
+      "count": 1
+    },
+    {
+      "item": "ohmworks:coke",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:ingot_steel",
+      "count": 1
+    }
+  ],
+  "time": 400
+}

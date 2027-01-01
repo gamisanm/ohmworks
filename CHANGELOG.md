@@ -50,6 +50,37 @@
   takes the fluid further.
 - The handbook has a new chain, "Storage and transport".
 
+**Steelworks**
+- Coke oven battery (multiblock): coal into coke, tar and coke oven gas. Coke oven gas is a fuel for the gas turbine.
+- Large blast furnace (class III multiblock, six high): iron ore and coke into pig iron and slag. Crushed and purified
+  ore give more pig iron. Its top gas comes out as blast furnace gas.
+- Hot stove: burns blast furnace gas, coke oven gas or methane into hot blast. With hot blast the large blast furnace
+  needs half the coke and works faster.
+- Oxygen converter (class III multiblock): pig iron and oxygen give four ingots of liquid steel in four seconds. A piece of
+  scrap can stand in for one pig.
+- Electric arc furnace (class IV multiblock): melts scrap, or scrap with pig iron, into liquid steel. Its pull is never
+  steady, so a weak grid sags around it. Its electrodes wear.
+- Old iron and steel tools, armour, buckets, minecarts and anvils crush into scrap.
+- Slag with sand and gravel makes the cheapest concrete.
+- Petroleum coke is pressed into graphite rods, and graphite rods make spare electrodes cheaply.
+- Pig iron smelts into an iron ingot in any furnace. The old blast furnace also takes coke.
+
+**Casting and rolling**
+- Continuous caster (class III multiblock): casts liquid steel by the circuit into slabs, blooms, billets or plain
+  ingots.
+- Rolling mill (class III multiblock): slabs into eight steel plates (twice what the press gets from the same steel)
+  or a coil; blooms into beams or rails; billets into wire rod.
+- Pipe mill (class III): billets into trunk pipe or plain fluid pipe.
+- What they give:
+  - beams make lattice masts and steel casings eight at a time;
+  - a coil cuts into nine plates or bends into eight steel casings;
+  - six steel rails and a stick make 48 rails;
+  - the wire mill draws four steel rods from wire rod.
+- Capacitor bank (class III multiblock, six capacitor cells of polypropylene film and aluminium foil): a
+  compensator. It charges from the grid, and while it holds charge it catches a sag that would reach its grid,
+  paying 256 FE a tick, so the machines run on. It steadies the grid but does not store energy for it.
+- The handbook has a new chain, "Steelworks".
+
 ## [2.5.0] — Minecraft 1.20.1
 Shafts and belts get a real look, machines say why they stand still, assembled turbines and reactors show
 their insides, and a round of fixes found while playing.

@@ -51,6 +51,15 @@ gas_turbine source III
 flare_stack none -
 pumping_station machine II
 pipeline_terminal none -
+coke_oven multi II
+large_blast_furnace multi III
+hot_stove machine I
+oxygen_converter multi III
+arc_furnace multi IV
+continuous_caster multi III
+rolling_mill multi III
+pipe_mill machine III
+capacitor_bank multi III
 polymerizer machine II
 extruder machine II
 injection_molder machine II

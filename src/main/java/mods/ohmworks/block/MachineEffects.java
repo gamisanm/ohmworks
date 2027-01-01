@@ -32,9 +32,10 @@ public final class MachineEffects {
 
     static {
         put(FIRE, Set.of("generator", "large_generator", "boiler", "high_pressure_boiler", "crucible", "blast_furnace",
+                "coke_oven", "large_blast_furnace", "hot_stove", "oxygen_converter",
                 "geothermal_generator"));
         put(STEAM, Set.of("boiler", "high_pressure_boiler", "steam_engine", "steam_turbine", "heat_exchanger"));
-        put(SPARKS, Set.of("cutter", "power_hammer", "electrolyzer", "electrolytic_bath", "induction_furnace"));
+        put(SPARKS, Set.of("cutter", "power_hammer", "electrolyzer", "electrolytic_bath", "induction_furnace", "arc_furnace"));
         put(SPLASH, Set.of("ore_washer"));
         put(EXHAUST, Set.of("diesel_generator", "petrol_generator", "gas_turbine"));
     }

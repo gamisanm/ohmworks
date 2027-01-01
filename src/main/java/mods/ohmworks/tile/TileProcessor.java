@@ -585,6 +585,87 @@ public abstract class TileProcessor extends TileEnergy {
         }
     }
 
+
+    // ------------------------------------------------------------------ 3.0 heavy industry
+
+    /** The coke oven battery: coal into coke, tar and coke oven gas. */
+    public static class CokeOven extends TileProcessor {
+        public CokeOven(BlockPos pos, BlockState state) {
+            super(pos, state, RecipeMap.COKE_OVEN, Part.HEATER, 1, new MultiblockFrame(Pattern.cokeOven()));
+        }
+    }
+
+    /** The large blast furnace: ore and coke into pig iron and slag; its top gas heats the blast in a hot stove. */
+    public static class LargeBlastFurnace extends TileProcessor {
+        public LargeBlastFurnace(BlockPos pos, BlockState state) {
+            super(pos, state, RecipeMap.LARGE_BLAST_FURNACE, Part.HEATER, 1, new MultiblockFrame(Pattern.largeBlastFurnace()));
+        }
+    }
+
+    /** The hot stove: burns fuel gas to heat air for the large blast furnace. Class I. */
+    public static class HotStove extends TileProcessor {
+        public HotStove(BlockPos pos, BlockState state) {
+            super(pos, state, RecipeMap.HOT_STOVE, Part.HEATER);
+        }
+    }
+
+    /** The oxygen converter: oxygen blown through pig iron, with a little scrap to cool it, gives steel fast. */
+    public static class OxygenConverter extends TileProcessor {
+        public OxygenConverter(BlockPos pos, BlockState state) {
+            super(pos, state, RecipeMap.OXYGEN_CONVERTER, Part.VESSEL, 1, new MultiblockFrame(Pattern.oxygenConverter()));
+        }
+    }
+
+    /**
+     * The electric arc furnace: melts scrap and pig iron into steel at class IV. Its pull is never steady: hard while
+     * the arc bores into cold scrap, lighter over the flat bath, and flickering all the while, so the grid around it
+     * sags unless it is strong or steadied. Its electrodes burn away.
+     */
+    public static class ArcFurnace extends TileProcessor {
+        /** Pull while boring down and over the flat bath, as parts of the recipe's rate. */
+        public static final double BORE = 1.5, BATH = 0.6, BORE_PART = 0.4;
+
+        public ArcFurnace(BlockPos pos, BlockState state) {
+            super(pos, state, RecipeMap.ARC_FURNACE, Part.ELECTRODES, 1, new MultiblockFrame(Pattern.arcFurnace()));
+        }
+
+        @Override
+        public double getRate() {
+            double base = super.getRate();
+            int max = getProgressMax();
+            if (max <= 1) {
+                return base;
+            }
+            double swing = getProgress() < max * BORE_PART ? BORE : BATH;
+            long t = level == null ? 0 : level.getGameTime();
+            double flicker = 0.85 + 0.3 * Math.floorMod(t * 7919L + worldPosition.hashCode(), 100L) / 100.0;
+            return base * swing * flicker;
+        }
+    }
+
+
+    /** The continuous caster: liquid steel into slabs, blooms, billets or ingots, by the circuit. Class III. */
+    public static class ContinuousCaster extends TileProcessor {
+        public ContinuousCaster(BlockPos pos, BlockState state) {
+            super(pos, state, RecipeMap.CONTINUOUS_CASTER, Part.DRIVE, 1, new MultiblockFrame(Pattern.continuousCaster()));
+        }
+    }
+
+    /** The rolling mill: slabs, blooms and billets rolled into plate, coil, beams, rails and wire rod. Class III. */
+    public static class RollingMill extends TileProcessor {
+        public RollingMill(BlockPos pos, BlockState state) {
+            super(pos, state, RecipeMap.ROLLING_MILL, Part.DRIVE, 1, new MultiblockFrame(Pattern.rollingMill()));
+        }
+    }
+
+    /** The pipe mill: billets pierced and rolled into trunk pipe or plain fluid pipe. Class III. */
+    public static class PipeMill extends TileProcessor {
+        public PipeMill(BlockPos pos, BlockState state) {
+            super(pos, state, RecipeMap.PIPE_MILL, Part.DRIVE);
+            ownClass = mods.ohmworks.energy.PowerClass.III;
+        }
+    }
+
     /** The polymerizer: ethylene, vinyl chloride and tetrafluoroethylene into pellets, phenol into epoxy. Class II. */
     public static class Polymerizer extends TileProcessor {
         public Polymerizer(BlockPos pos, BlockState state) {

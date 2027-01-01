@@ -44,6 +44,18 @@ PICKED = {
     'paraffin': 'i30_paraffin_0',
     'lithium_carbonate': 'i30_lithium_carbonate_0',
     'petroleum_coke': 'i30_petroleum_coke_1',
+    'coke': 'i30_coke_2',
+    'pig_iron': 'i30_pig_iron_2',
+    'slag': 'i30_slag_1',
+    'scrap': 'i30_scrap_2',
+    'graphite_rod': 'i30_graphite_rod_0',
+    'steel_slab': 'i30_steel_slab_2',
+    'steel_bloom': 'i30_steel_bloom_2',
+    'steel_billet': 'i30_steel_billet_0',
+    'steel_coil': 'i30_steel_coil_2',
+    'steel_beam': 'i30_steel_beam_2',
+    'steel_rail': 'i30_steel_rail_1',
+    'wire_rod': 'i30_wire_rod_2',
 }
 
 

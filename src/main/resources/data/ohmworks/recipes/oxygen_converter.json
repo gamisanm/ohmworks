@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P P",
+    "PCP",
+    "PEP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/stainless_steel"
+    },
+    "C": {
+      "item": "ohmworks:steel_casing"
+    },
+    "E": {
+      "item": "ohmworks:transistor_circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:oxygen_converter",
+    "count": 1
+  }
+}

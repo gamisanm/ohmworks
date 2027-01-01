@@ -1,0 +1,18 @@
+{
+  "type": "ohmworks:continuous_caster",
+  "results": [
+    {
+      "item": "ohmworks:steel_billet",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:molten_steel",
+      "amount": 288
+    }
+  ],
+  "time": 40,
+  "tier": 3,
+  "circuit": 3
+}

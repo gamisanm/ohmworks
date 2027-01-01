@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "ohmworks:coke_oven_gas",
+    "ohmworks:flowing_coke_oven_gas"
+  ]
+}

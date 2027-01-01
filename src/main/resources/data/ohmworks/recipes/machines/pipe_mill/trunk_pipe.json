@@ -1,0 +1,18 @@
+{
+  "type": "ohmworks:pipe_mill",
+  "ingredients": [
+    {
+      "item": "ohmworks:steel_billet",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:trunk_pipe",
+      "count": 4
+    }
+  ],
+  "time": 100,
+  "tier": 3,
+  "circuit": 1
+}

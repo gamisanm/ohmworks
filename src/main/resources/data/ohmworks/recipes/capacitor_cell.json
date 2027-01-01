@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FPF",
+    "PSP",
+    "FPF"
+  ],
+  "key": {
+    "F": {
+      "tag": "forge:foils/aluminium"
+    },
+    "P": {
+      "item": "ohmworks:polypropylene_pellets"
+    },
+    "S": {
+      "tag": "forge:plates/steel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:capacitor_cell",
+    "count": 2
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RRR",
+    "HTH",
+    "PEP"
+  ],
+  "key": {
+    "R": {
+      "item": "ohmworks:spare_electrodes"
+    },
+    "H": {
+      "item": "ohmworks:heat_casing"
+    },
+    "T": {
+      "item": "ohmworks:medium_transformer"
+    },
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "E": {
+      "item": "ohmworks:microcircuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:arc_furnace",
+    "count": 1
+  }
+}

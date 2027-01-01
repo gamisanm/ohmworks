@@ -1,0 +1,16 @@
+{
+  "type": "ohmworks:crusher",
+  "ingredients": [
+    {
+      "item": "minecraft:damaged_anvil",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:scrap",
+      "count": 10
+    }
+  ],
+  "time": 100
+}

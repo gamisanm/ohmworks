@@ -150,6 +150,28 @@
         "ohmworks:trunk_pipe",
         "ohmworks:pumping_station",
         "ohmworks:pipeline_terminal",
+        "ohmworks:coke_oven",
+        "ohmworks:large_blast_furnace",
+        "ohmworks:hot_stove",
+        "ohmworks:oxygen_converter",
+        "ohmworks:arc_furnace",
+        "ohmworks:continuous_caster",
+        "ohmworks:rolling_mill",
+        "ohmworks:pipe_mill",
+        "ohmworks:capacitor_cell",
+        "ohmworks:capacitor_bank",
+        "ohmworks:coke",
+        "ohmworks:pig_iron",
+        "ohmworks:slag",
+        "ohmworks:scrap",
+        "ohmworks:graphite_rod",
+        "ohmworks:steel_slab",
+        "ohmworks:steel_bloom",
+        "ohmworks:steel_billet",
+        "ohmworks:steel_coil",
+        "ohmworks:steel_beam",
+        "ohmworks:steel_rail",
+        "ohmworks:wire_rod",
         "ohmworks:polypropylene_pellets",
         "ohmworks:paraffin",
         "ohmworks:lithium_carbonate",
@@ -406,6 +428,15 @@
         "flare_stack",
         "pumping_station",
         "pipeline_terminal",
+        "coke_oven",
+        "large_blast_furnace",
+        "hot_stove",
+        "oxygen_converter",
+        "arc_furnace",
+        "continuous_caster",
+        "rolling_mill",
+        "pipe_mill",
+        "capacitor_bank",
         "polymerizer",
         "remediation_station",
         "extruder",
@@ -664,6 +695,78 @@
         {
           "step": "use:tank_valve:fluid:ohmworks:crude_oil",
           "note": "A tank farm tank keeps a stock between the field and the refinery."
+        }
+      ]
+    },
+    {
+      "id": "steelworks",
+      "icon": "ohmworks:large_blast_furnace",
+      "title": "Steelworks",
+      "text": [
+        "Steel in bulk. The coke oven battery turns coal into coke; the large blast furnace smelts ore with it into pig iron. Its top gas is not waste: a hot stove burns it to heat the blast, which halves the coke. The oxygen converter turns pig iron into steel in seconds.",
+        "The arc furnace melts scrap at class IV. It pulls hard and unevenly: build the grid for it, or it sags every machine around it.",
+        "A capacitor bank on the arc furnace's grid catches its sags while it holds charge: a clean grid for those who want one."
+      ],
+      "steps": [
+        {
+          "step": "map:coke_oven/coal",
+          "note": "Coal into coke; the tar joins the oil tar, the gas is a fuel."
+        },
+        {
+          "step": "map:large_blast_furnace/pig_iron_raw",
+          "note": "Ore and coke into pig iron and slag; crushed or purified ore gives more."
+        },
+        {
+          "step": "map:hot_stove/blast_furnace_gas",
+          "note": "The furnace's own top gas heats its blast."
+        },
+        {
+          "step": "map:large_blast_furnace/pig_iron_raw_hot",
+          "note": "With hot blast: half the coke, and faster."
+        },
+        {
+          "step": "map:oxygen_converter/steel",
+          "note": "Pig iron and oxygen: steel in four seconds."
+        },
+        {
+          "step": "map:crusher/scrap_iron_chestplate",
+          "note": "Old iron things become scrap."
+        },
+        {
+          "step": "map:arc_furnace/scrap",
+          "note": "Scrap into steel, at class IV and with a restless pull."
+        },
+        {
+          "step": "map:mixer/concrete_slag",
+          "note": "Slag makes the cheapest concrete."
+        },
+        {
+          "step": "map:press/graphite_rod",
+          "note": "Petroleum coke pressed into graphite for the arc's electrodes."
+        },
+        {
+          "step": "map:continuous_caster/slab",
+          "note": "Liquid steel cast by the circuit: slabs, blooms, billets, or plain ingots."
+        },
+        {
+          "step": "map:rolling_mill/plate",
+          "note": "A slab rolls into eight plates: twice what the press gets from the same steel."
+        },
+        {
+          "step": "map:rolling_mill/beam",
+          "note": "Blooms give beams: cheap lattice masts and steel casings."
+        },
+        {
+          "step": "map:rolling_mill/rail",
+          "note": "Or rails: six make 48 track."
+        },
+        {
+          "step": "map:pipe_mill/trunk_pipe",
+          "note": "Billets give trunk pipe for the pipeline."
+        },
+        {
+          "step": "map:bender/steel_casing_coil",
+          "note": "A coil bends into eight steel casings."
         }
       ]
     },

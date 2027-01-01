@@ -1,0 +1,23 @@
+{
+  "type": "ohmworks:arc_furnace",
+  "ingredients": [
+    {
+      "item": "ohmworks:scrap",
+      "count": 8
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:slag",
+      "count": 1
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:molten_steel",
+      "amount": 1008
+    }
+  ],
+  "time": 400,
+  "tier": 4
+}

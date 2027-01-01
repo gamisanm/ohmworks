@@ -1,0 +1,18 @@
+{
+  "type": "ohmworks:continuous_caster",
+  "results": [
+    {
+      "item": "ohmworks:steel_slab",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:molten_steel",
+      "amount": 576
+    }
+  ],
+  "time": 80,
+  "tier": 3,
+  "circuit": 1
+}

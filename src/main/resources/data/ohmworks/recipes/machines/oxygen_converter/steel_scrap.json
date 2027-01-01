@@ -1,0 +1,33 @@
+{
+  "type": "ohmworks:oxygen_converter",
+  "ingredients": [
+    {
+      "item": "ohmworks:pig_iron",
+      "count": 3
+    },
+    {
+      "item": "ohmworks:scrap",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:slag",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:oxygen",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:molten_steel",
+      "amount": 576
+    }
+  ],
+  "time": 80,
+  "tier": 3
+}

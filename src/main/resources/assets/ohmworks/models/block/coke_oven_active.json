@@ -1,0 +1,13 @@
+{
+  "parent": "ohmworks:block/machine_glow",
+  "textures": {
+    "particle": "ohmworks:block/machine_casing",
+    "down": "ohmworks:block/machine_casing",
+    "up": "ohmworks:block/coke_oven_top",
+    "north": "ohmworks:block/coke_oven_front_active",
+    "south": "ohmworks:block/coke_oven_back",
+    "east": "ohmworks:block/coke_oven_side",
+    "west": "ohmworks:block/coke_oven_side",
+    "glow": "ohmworks:block/coke_oven_front_glow"
+  }
+}

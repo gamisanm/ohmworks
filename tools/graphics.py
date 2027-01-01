@@ -42,14 +42,15 @@ CLASS = {
 
 FAMILY = {
     'panel': ['crusher', 'press', 'wire_mill', 'cutter', 'bender', 'mixer', 'centrifuge', 'quarry', 'conveyor_drive',
-              'transfer_arm', 'item_sorter', 'repair_manipulator', 'extruder', 'injection_molder'],
-    'heat': ['electric_furnace', 'alloy_smelter', 'caster'],
+              'transfer_arm', 'item_sorter', 'repair_manipulator', 'extruder', 'injection_molder', 'continuous_caster', 'rolling_mill', 'pipe_mill'],
+    'heat': ['electric_furnace', 'alloy_smelter', 'caster', 'coke_oven', 'large_blast_furnace', 'hot_stove',
+             'oxygen_converter', 'arc_furnace'],
     'fan': ['generator', 'geothermal_generator', 'diesel_generator', 'petrol_generator', 'gas_turbine', 'fuel_cell', 'dynamo', 'flue_scrubber'],
     'pipe': ['ore_washer', 'electrolyzer', 'chemical_reactor', 'electrolytic_bath', 'refinery', 'cracker', 'polymerizer',
              'desalter', 'evaporator', 'hydrotreater', 'gas_separator', 'coker', 'vacuum_distiller', 'flare_stack', 'pumping_station', 'pipeline_terminal',
              'remediation_station', 'hydroponics', 'gas_holder', 'cryo_cooler', 'vacuum_pump'],
     'terminal': ['battery_box', 'energy_cell', 'small_transformer', 'medium_transformer', 'resonance_receiver',
-                 'wind_turbine', 'river_turbine'],
+                 'wind_turbine', 'river_turbine', 'capacitor_bank'],
     'clean': ['assembler', 'controller'],
     'steam': ['boiler', 'millstone', 'crank_press', 'lathe', 'power_hammer'],
 }

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PEP",
+    "CTC",
+    "PEP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "E": {
+      "item": "ohmworks:transistor_circuit"
+    },
+    "C": {
+      "item": "ohmworks:capacitor_cell"
+    },
+    "T": {
+      "item": "ohmworks:medium_transformer"
+    }
+  },
+  "result": {
+    "item": "ohmworks:capacitor_bank",
+    "count": 1
+  }
+}

@@ -160,6 +160,8 @@ public final class ModFluids {
     public static Fluid hydrogenSulfide;
     public static Fluid propylene;
     public static Fluid butadiene;
+    public static Fluid cokeOvenGas, blastFurnaceGas, hotAir;
+    public static Fluid moltenSteel;
 
     static {
         gas("steam", 0xFFEDEDED, 373);
@@ -207,6 +209,10 @@ public final class ModFluids {
         gas("hydrogen_sulfide", 0xFFD8D890, 300);
         gas("propylene", 0xFFE8F4F0, 300);
         gas("butadiene", 0xFFF0E8E0, 300);
+        gas("coke_oven_gas", 0xFFD0C8B8, 300);
+        gas("blast_furnace_gas", 0xFFB8B0A0, 300);
+        gas("hot_air", 0xFFFFE0C0, 1200);
+        liquid("molten_steel", 0xFFFF8A2A, 7000, 6000, 1800);
     }
 
     private ModFluids() {}
@@ -337,6 +343,10 @@ public final class ModFluids {
             hydrogenSulfide = source("hydrogen_sulfide");
             propylene = source("propylene");
             butadiene = source("butadiene");
+            cokeOvenGas = source("coke_oven_gas");
+            blastFurnaceGas = source("blast_furnace_gas");
+            hotAir = source("hot_air");
+            moltenSteel = source("molten_steel");
         });
     }
 

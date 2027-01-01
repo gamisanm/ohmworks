@@ -1,0 +1,16 @@
+{
+  "type": "ohmworks:hot_stove",
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:methane",
+      "amount": 200
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:hot_air",
+      "amount": 1000
+    }
+  ],
+  "time": 100
+}
