@@ -1230,5 +1230,396 @@
         }
       ]
     }
+  ],
+  "topics": [
+    {
+      "id": "classes",
+      "icon": "ohmworks:substation",
+      "group": "How it works",
+      "title": "Power classes",
+      "text": [
+        "Every machine, cable and generator has a class: how much power per tick it is built for.",
+        "# The limits",
+        "I 160 FE/t, II 800, III 4 000, IV 20 000, V 100 000.",
+        "A machine takes power of its own class or lower. Fed a higher class, its winding wears ten times a second and burns out in about five seconds. A cable fed more than it carries burns.",
+        "@flow ohmworks:generator|I > ohmworks:small_transformer|II > ohmworks:medium_transformer|III > ohmworks:substation|IV",
+        "Transformers step one class up or down: the front is the higher class. The substation steps any class up or down.",
+        "A recipe may need a higher class than the machine gets: the window says so. Feed that machine through a transformer or an energy input of the right class."
+      ]
+    },
+    {
+      "id": "cables",
+      "icon": "ohmworks:copper_cable",
+      "group": "How it works",
+      "title": "Cables and losses",
+      "text": [
+        "A cable carries up to its limit and loses a little on each block. The weakest cable on the way sets what the whole way carries.",
+        "# Cables",
+        "Copper 128 FE/t, loses 0.4% a block.",
+        "Gold 512, 0.2%. Electrum 2 048, 0.1%.",
+        "Insulated copper 128, 0.2%. Insulated gold 512, 0.1%. Insulated aluminium 16 384, 0.1%.",
+        "Superconducting 131 072, no loss at all.",
+        "@flow ohmworks:copper_cable|0.4% > ohmworks:insulated_copper_cable|0.2% > ohmworks:superconducting_cable|0",
+        "A rubber coat halves the loss and stops shocks. Right-click a bare cable with bitumen or rubber to coat it.",
+        "Over long distances cables lose too much: use a power line."
+      ]
+    },
+    {
+      "id": "lines",
+      "icon": "ohmworks:pylon",
+      "group": "How it works",
+      "title": "Power lines",
+      "text": [
+        "Pylons carry energy far. Cables join a pylon from the sides and below; line wire joins pylons up to 32 blocks apart.",
+        "@flow ohmworks:substation|IV > ohmworks:pylon > ohmworks:line_wire > ohmworks:pylon > ohmworks:substation|III",
+        "# Loss per 100 blocks",
+        "Class I 50%, II 20%, III 5%, IV 2%, V 1%.",
+        "So step up before a long line and down after it: a line at class I is a heater.",
+        "Lattice mast sections under a pylon let its wire reach 8 blocks further each, up to 8 sections.",
+        "A cryo cooler beside a pylon halves the loss on its wires; cooled at both ends a wire loses a quarter."
+      ]
+    },
+    {
+      "id": "substation",
+      "icon": "ohmworks:radiator",
+      "group": "How it works",
+      "title": "Substation heat",
+      "text": [
+        "The substation steps any class up or down, up to four times the class per tick. The circuit inside picks the output class. Its core loses 2%.",
+        "It heats with the square of its load: twice the load, four times the heat.",
+        "# Cooling",
+        "Oil in it cools four times better than air. Each radiator with water +25%; a radiator chilled by a cryo cooler +100%.",
+        "@flow ohmworks:radiator > ohmworks:cryo_cooler",
+        "# Temperature",
+        "Over 90 °C it gives less. Over 110 °C the winding wears and the oil ages faster. At 130 °C it trips and waits until it cools to 70 °C.",
+        "An overload makes its grid sag for two seconds: the machines behind it slow down. A capacitor bank catches that."
+      ]
+    },
+    {
+      "id": "board",
+      "icon": "ohmworks:distribution_board",
+      "group": "How it works",
+      "title": "Fuses",
+      "text": [
+        "A distribution board passes energy up to the class of the fuse inside it. When a higher class comes, the fuse burns instead of the machines.",
+        "@flow ohmworks:fuse|I > ohmworks:heavy_fuse|II > ohmworks:power_fuse|III",
+        "Put a board in front of a group of machines that must not see a higher class. A burnt fuse is cheap; a burnt winding means a spare part.",
+        "The board is a multiblock: a panel of machine casings 3 wide and 2 high with the board in the middle."
+      ]
+    },
+    {
+      "id": "sag",
+      "icon": "ohmworks:capacitor_bank",
+      "group": "How it works",
+      "title": "Sag and balance",
+      "text": [
+        "When a grid asks for more than it gets, it sags: each machine on it skips every fourth tick. The window shows \"The grid sags\".",
+        "Sags come from an overloaded substation, a generator that cannot keep up, or a big machine starting, like the arc furnace.",
+        "# What helps",
+        "More generation, or batteries that fill when there is too much and give when there is too little.",
+        "A capacitor bank: it charges from the grid, and while it holds charge it catches a sag for 256 FE a tick, and the machines run on.",
+        "@flow ohmworks:generator > ohmworks:battery_box > ohmworks:capacitor_bank > ohmworks:arc_furnace",
+        "A controller can stop the hungriest machines when the batteries run low."
+      ]
+    },
+    {
+      "id": "wear",
+      "icon": "ohmworks:fitter_bench",
+      "group": "How it works",
+      "title": "Wear and repair",
+      "text": [
+        "Machines have parts: winding, drive, heater, blades and others, shown in the parts tab of the window. They wear as the machine works: about 80 minutes of work.",
+        "Below a quarter a part is worn: the machine takes a quarter more time or energy. At zero it is broken and stops.",
+        "A winding also burns from a higher class and from speed upgrades.",
+        "# Repair",
+        "Right-click the machine (or a port of a multiblock) with a spare part to swap it. Take the worn one to the fitter's bench: right-click with it to refurbish it with a bit of material.",
+        "@flow ohmworks:spare_winding > ohmworks:fitter_bench > ohmworks:repair_manipulator",
+        "A repair manipulator swaps worn parts by itself from a chest beside it.",
+        "Better grades of a part wear half or a third as fast. Lubricant halves wear on drives."
+      ]
+    },
+    {
+      "id": "controller",
+      "icon": "ohmworks:controller",
+      "group": "How it works",
+      "title": "Controllers",
+      "text": [
+        "A controller beside a machine watches sensors and acts: four rules, each \"if a sensor on one side reads above or below a number, stop the machine on another side or send redstone out of it\".",
+        "Sensors: bar (the bar in the machine's window, in %), fluid, items, working, redstone, day.",
+        "A machine a controller stopped says \"Stopped by a controller\". Open the controller to see which rule holds it.",
+        "@flow ohmworks:battery_box > ohmworks:controller > ohmworks:arc_furnace",
+        "Examples: stop the arc furnace when the battery is below 30%; hold the tokamak with \"bar above 80%, signal\"."
+      ]
+    },
+    {
+      "id": "plasma",
+      "icon": "ohmworks:tokamak",
+      "group": "How it works",
+      "title": "Plasma",
+      "text": [
+        "A tokamak burns deuterium into heat. It starts from class V with 20 million FE in its store and liquid helium on its magnets.",
+        "The heaters warm the plasma to 100 MK; past it the burn feeds itself and the heaters rest. Tritium in it quadruples the power.",
+        "The hotter, the more it makes, and the more it heats itself. Above 200 MK the plasma disrupts: the store is spent, the divertor takes a blow, and it charges for a new start.",
+        "# Holding it",
+        "Redstone lowers the fuel feed: 15 stops it. A controller with \"bar above 80%, signal\" holds the plasma near 160 MK.",
+        "@flow ohmworks:helium_liquefier > ohmworks:tokamak > ohmworks:controller",
+        "Without helium the magnets quench: the winding wears and the plasma is lost.",
+        "Breeder pebbles in its slot breed tritium in the blanket; water becomes steam for turbines."
+      ]
+    },
+    {
+      "id": "idle_not_formed",
+      "icon": "ohmworks:machine_casing",
+      "group": "Why it stands",
+      "title": "Not built",
+      "text": [
+        "This is the controller of a multiblock: the structure around it is missing or wrong.",
+        "Sneak-click it with an empty hand: a ghost of the structure shows where each block goes, and the wrong ones are marked.",
+        "The machine's page in this book has the layers."
+      ]
+    },
+    {
+      "id": "idle_no_power",
+      "icon": "ohmworks:copper_cable",
+      "group": "Why it stands",
+      "title": "No power",
+      "text": [
+        "The machine has work but no energy.",
+        "Check that a cable reaches it and that the generator runs.",
+        "If other machines take it all, add generation or batteries. See \"Sag and balance\"."
+      ]
+    },
+    {
+      "id": "idle_no_input",
+      "icon": "minecraft:hopper",
+      "group": "Why it stands",
+      "title": "Nothing to work on",
+      "text": [
+        "The input slots or tanks are empty.",
+        "Put in what the recipe needs, or bring it by pipe, conveyor or transfer arm. The sides tab of the window sets which side takes what."
+      ]
+    },
+    {
+      "id": "idle_no_recipe",
+      "icon": "minecraft:crafting_table",
+      "group": "Why it stands",
+      "title": "No recipe",
+      "text": [
+        "What is inside does not make anything in this machine.",
+        "Look up the item in JEI or in the chains of this book: it may belong to another machine, or need a second ingredient or a fluid."
+      ]
+    },
+    {
+      "id": "idle_low_class",
+      "icon": "ohmworks:medium_transformer",
+      "group": "Why it stands",
+      "title": "Class too low",
+      "text": [
+        "This recipe needs a higher power class than the machine gets.",
+        "Feed the machine through a transformer, a substation or an energy input of the class the recipe names in JEI. See \"Power classes\".",
+        "A tokamak says this until its energy inputs are class V."
+      ]
+    },
+    {
+      "id": "idle_output_full",
+      "icon": "minecraft:chest",
+      "group": "Why it stands",
+      "title": "Output full",
+      "text": [
+        "There is nowhere to put what it made.",
+        "Empty the output, or let it push out: an ejector upgrade, a pipe, or a side set to output with a chest beside it."
+      ]
+    },
+    {
+      "id": "idle_no_fuel",
+      "icon": "minecraft:coal",
+      "group": "Why it stands",
+      "title": "No fuel",
+      "text": [
+        "The generator or furnace has nothing to burn.",
+        "Put fuel in its slot or tank, or feed it by pipe. Coke and oil products burn longer than coal."
+      ]
+    },
+    {
+      "id": "idle_needs_fluid",
+      "icon": "ohmworks:fluid_pipe",
+      "group": "Why it stands",
+      "title": "Needs a fluid",
+      "text": [
+        "A tank is empty: the window names the fluid.",
+        "Pipe it in, or pour a cell or bucket into the machine. The chains of this book show where each fluid comes from."
+      ]
+    },
+    {
+      "id": "idle_no_rotation",
+      "icon": "ohmworks:shaft",
+      "group": "Why it stands",
+      "title": "No rotation",
+      "text": [
+        "The machine runs on a turning shaft and none turns.",
+        "Join it by shafts and gearboxes to a steam engine, water turbine or wind turbine that runs.",
+        "@flow ohmworks:steam_engine > ohmworks:shaft > ohmworks:dynamo"
+      ]
+    },
+    {
+      "id": "idle_buffer_full",
+      "icon": "ohmworks:battery_box",
+      "group": "Why it stands",
+      "title": "Full",
+      "text": [
+        "The generator's store is full and nothing takes the energy: it waits and saves its fuel.",
+        "Nothing is wrong. Connect machines or batteries if you want it to work."
+      ]
+    },
+    {
+      "id": "idle_no_wind",
+      "icon": "ohmworks:wind_turbine",
+      "group": "Why it stands",
+      "title": "No wind this low",
+      "text": [
+        "The wind starts above Y 72, and it gets stronger the higher you build.",
+        "Move the turbine up: on a hill or a tower. In rain it makes half as much again."
+      ]
+    },
+    {
+      "id": "idle_no_sky",
+      "icon": "ohmworks:wind_turbine",
+      "group": "Why it stands",
+      "title": "No open sky",
+      "text": [
+        "Something stands above the turbine.",
+        "It needs open sky straight above it: clear the blocks over it."
+      ]
+    },
+    {
+      "id": "idle_no_flowing_water",
+      "icon": "ohmworks:river_turbine",
+      "group": "Why it stands",
+      "title": "No moving water",
+      "text": [
+        "The river turbine feels the eight blocks around it and the nine under it, and none of them moves.",
+        "In a river biome all water counts; elsewhere only flowing water, and falling water most. Turbines too close share the current."
+      ]
+    },
+    {
+      "id": "idle_no_belts",
+      "icon": "ohmworks:conveyor_drive",
+      "group": "Why it stands",
+      "title": "No belts",
+      "text": [
+        "The conveyor drive runs the belts joined to it, up to 32, and it finds none in front.",
+        "Lay conveyor belts from its front."
+      ]
+    },
+    {
+      "id": "idle_nothing_to_move",
+      "icon": "ohmworks:transfer_arm",
+      "group": "Why it stands",
+      "title": "Nothing to move",
+      "text": [
+        "The transfer arm takes from behind and puts in front, and behind it there is nothing it may take.",
+        "Check the inventory or belt behind it, and its filter."
+      ]
+    },
+    {
+      "id": "idle_waits_for_items",
+      "icon": "ohmworks:item_sorter",
+      "group": "Why it stands",
+      "title": "Waiting for items",
+      "text": [
+        "The sorter holds nothing: it waits for items to come in through its back or sides.",
+        "Nothing is wrong; feed it by pipe, belt or arm."
+      ]
+    },
+    {
+      "id": "idle_no_markers",
+      "icon": "ohmworks:quarry_marker",
+      "group": "Why it stands",
+      "title": "No area",
+      "text": [
+        "The quarry has no area to dig.",
+        "Set two survey markers at opposite corners of the area; the quarry turns them into its frame."
+      ]
+    },
+    {
+      "id": "idle_quarry_done",
+      "icon": "ohmworks:quarry",
+      "group": "Why it stands",
+      "title": "Dug out",
+      "text": [
+        "The quarry has dug all of its area.",
+        "Break it and set it up again on a new area."
+      ]
+    },
+    {
+      "id": "idle_nothing_to_repair",
+      "icon": "ohmworks:repair_manipulator",
+      "group": "Why it stands",
+      "title": "Nothing to repair",
+      "text": [
+        "No machine beside the repair manipulator has a part worn to a quarter.",
+        "Nothing is wrong: it waits. Keep spares in the chest beside it."
+      ]
+    },
+    {
+      "id": "idle_no_chimney",
+      "icon": "ohmworks:flue_scrubber",
+      "group": "Why it stands",
+      "title": "No chimney",
+      "text": [
+        "The flue scrubber washes smoke and it has none: it must sit on top of a chimney of a machine that burns.",
+        "@flow ohmworks:generator > ohmworks:chimney > ohmworks:flue_scrubber"
+      ]
+    },
+    {
+      "id": "idle_nothing_to_clean",
+      "icon": "ohmworks:remediation_station",
+      "group": "Why it stands",
+      "title": "Nothing to clean",
+      "text": [
+        "Within 8 blocks sideways and 4 up and down there is no chemical waste and no poisoned soil.",
+        "Nothing is wrong: the land is clean. Move it where the waste is."
+      ]
+    },
+    {
+      "id": "idle_no_targets",
+      "icon": "ohmworks:cryo_cooler",
+      "group": "Why it stands",
+      "title": "Nothing to chill",
+      "text": [
+        "The cryo cooler chills pylons and substation radiators that touch it, and none do.",
+        "Place it beside a pylon or a radiator."
+      ]
+    },
+    {
+      "id": "idle_no_tower",
+      "icon": "ohmworks:resonance_receiver",
+      "group": "Why it stands",
+      "title": "No tower",
+      "text": [
+        "The resonance receiver takes energy from a resonating tower through the air, and there is none.",
+        "Build a resonance tower and let it charge; the receiver finds the fullest, first in its own dimension."
+      ]
+    },
+    {
+      "id": "idle_charging",
+      "icon": "ohmworks:tokamak",
+      "group": "Why it stands",
+      "title": "Charging",
+      "text": [
+        "The tokamak fills its store for a start: 20 million FE at class V.",
+        "It needs energy inputs of class V, liquid helium and deuterium. See \"Plasma\"."
+      ]
+    },
+    {
+      "id": "idle_disrupted",
+      "icon": "ohmworks:tokamak",
+      "group": "Why it stands",
+      "title": "Disrupted",
+      "text": [
+        "The plasma grew hotter than 200 MK and broke apart, or it cooled and went out.",
+        "The tokamak charges again for a new start. To keep it from running away, hold it with a controller: \"bar above 80%, signal\"."
+      ]
+    }
   ]
 }

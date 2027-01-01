@@ -1124,6 +1124,8 @@
   "gui.ohmworks.handbook.tab_machines": "Machines",
   "gui.ohmworks.handbook.tab_chains": "Chains",
   "gui.ohmworks.handbook.tab_guides": "Guides",
+  "gui.ohmworks.why_hint": "Click: why? Opens the handbook",
+  "gui.ohmworks.handbook.tab_topics": "How it works",
   "gui.ohmworks.handbook.guide_done": "Done: %s of %s",
   "gui.ohmworks.handbook.guide_next": "Next:",
   "gui.ohmworks.handbook.guide_complete": "All done.",

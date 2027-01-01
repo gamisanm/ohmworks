@@ -1065,4 +1065,58 @@ public final class OhmworksTests {
         helper.assertTrue(byLang.get("en_us").equals(byLang.get("ru_ru")), "guides differ: " + byLang);
         helper.succeed();
     }
+
+    /**
+     * Every reason a machine can stand still has a "why" page, and so have the other warnings the window links; every
+     * icon and diagram item exists; both languages have the same pages with the same diagrams.
+     */
+    @GameTest(template = EMPTY)
+    public static void topicsValid(GameTestHelper helper) {
+        java.util.Map<String, List<String>> byLang = new java.util.HashMap<>();
+        for (String lang : new String[] {"en_us", "ru_ru"}) {
+            try (java.io.InputStream in = OhmworksTests.class.getResourceAsStream("/assets/ohmworks/handbook/" + lang + ".json")) {
+                helper.assertTrue(in != null, "no handbook " + lang);
+                var root = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in,
+                        java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+                helper.assertTrue(root.has("topics"), lang + " has no topics");
+                List<String> shape = new ArrayList<>();
+                for (var t : root.getAsJsonArray("topics")) {
+                    var topic = t.getAsJsonObject();
+                    StringBuilder s = new StringBuilder(topic.get("id").getAsString());
+                    var icon = new net.minecraft.resources.ResourceLocation(topic.get("icon").getAsString());
+                    helper.assertTrue(net.minecraftforge.registries.ForgeRegistries.ITEMS.containsKey(icon), lang + ": no item " + icon);
+                    for (var line : topic.getAsJsonArray("text")) {
+                        String text = line.getAsString();
+                        if (text.startsWith("@flow ")) {
+                            for (String part : text.substring(6).split(">")) {
+                                var id = new net.minecraft.resources.ResourceLocation(part.split("\\|")[0].trim());
+                                helper.assertTrue(net.minecraftforge.registries.ForgeRegistries.ITEMS.containsKey(id),
+                                        lang + ": diagram item " + id + " in " + s);
+                            }
+                            s.append(' ').append(text);
+                        }
+                    }
+                    shape.add(s.toString());
+                }
+                java.util.Set<String> ids = new java.util.HashSet<>();
+                for (String sh : shape) {
+                    ids.add(sh.split(" ")[0]);
+                }
+                for (mods.ohmworks.tile.Idle idle : mods.ohmworks.tile.Idle.values()) {
+                    if (idle != mods.ohmworks.tile.Idle.NONE) {
+                        String id = "idle_" + idle.name().toLowerCase(java.util.Locale.ROOT);
+                        helper.assertTrue(ids.contains(id), lang + ": no page " + id);
+                    }
+                }
+                for (String id : new String[] {"wear", "sag", "controller"}) {
+                    helper.assertTrue(ids.contains(id), lang + ": no page " + id);
+                }
+                byLang.put(lang, shape);
+            } catch (java.io.IOException e) {
+                helper.fail(e.toString());
+            }
+        }
+        helper.assertTrue(byLang.get("en_us").equals(byLang.get("ru_ru")), "topics differ: " + byLang);
+        helper.succeed();
+    }
 }

@@ -71,9 +71,9 @@ public class GuiHandbook extends Screen {
     private static final int PAPER = 0xFFEFE6CF, EDGE = 0xFF4B3A26, INK = 0xFF3A2E20, HEAD = 0xFF8A3B12, SIDE = 0xFFE2D5B5;
     private static final int MUTED = 0xFF6E5E48, SLOT = 0xFFD9CCAD;
     private static final int CELL = 12, CONTENT_TOP = 25, CONTENT_BOTTOM = 20;
-    public static final int CHAPTERS = 0, MACHINES = 1, CHAINS = 2, GUIDES = 3;
+    public static final int CHAPTERS = 0, MACHINES = 1, CHAINS = 2, GUIDES = 3, TOPICS = 4;
     /** The tabs as they stand left to right. */
-    private static final int[] TAB_ORDER = {CHAPTERS, GUIDES, MACHINES, CHAINS};
+    private static final int[] TAB_ORDER = {CHAPTERS, GUIDES, TOPICS, MACHINES, CHAINS};
 
     // Remembered between openings
     private static int tab;
@@ -228,6 +228,21 @@ public class GuiHandbook extends Screen {
                     add(e);
                 }
             }
+            if (root.has("topics")) {
+                for (JsonElement tp : root.getAsJsonArray("topics")) {
+                    JsonObject o = tp.getAsJsonObject();
+                    Entry e = new Entry();
+                    e.key = "topic:" + o.get("id").getAsString();
+                    e.tab = TOPICS;
+                    e.group = o.get("group").getAsString();
+                    e.title = o.get("title").getAsString();
+                    e.icon = stack(o.get("icon").getAsString());
+                    for (JsonElement line : o.getAsJsonArray("text")) {
+                        e.text.add(line.getAsString());
+                    }
+                    add(e);
+                }
+            }
             for (Entry e : entries) {
                 StringBuilder all = new StringBuilder(e.title);
                 if (e.group != null) {
@@ -328,6 +343,9 @@ public class GuiHandbook extends Screen {
                 break;
             case GUIDES:
                 buildGuide(e, out);
+                break;
+            case TOPICS:
+                paragraphs(e.text, out);
                 break;
             default:
                 buildChapter(e, out);
@@ -525,7 +543,9 @@ public class GuiHandbook extends Screen {
                 out.add(new Gap());
             }
             previous = paragraph;
-            if (paragraph.startsWith("# ")) {
+            if (paragraph.startsWith("@flow ")) {
+                out.add(new Flow(paragraph.substring(6)));
+            } else if (paragraph.startsWith("# ")) {
                 for (String line : fontRenderer.listFormattedStringToWidth("\u00a7l" + paragraph.substring(2), pageWidth())) {
                     out.add(new Text("\u00a7l" + line.replace("\u00a7l", ""), HEAD));
                 }
@@ -768,6 +788,55 @@ public class GuiHandbook extends Screen {
                 fontRenderer.drawString(t, x + INDENT + fontRenderer.getStringWidth(mark), y + 5, HEAD);
             } else {
                 fontRenderer.drawString(t, x + INDENT, y + 5, done ? MUTED : INK);
+            }
+        }
+    }
+
+    /**
+     * A small diagram: "@flow a > b > c", items in a row with arrows between, each with its tooltip and page. An id
+     * may carry a label after a "|": "ohmworks:copper_cable|32".
+     */
+    private final class Flow extends El {
+        static final int STEP = 30;
+        final List<ItemStack> stacks = new ArrayList<>();
+        final List<String> labels = new ArrayList<>();
+
+        Flow(String spec) {
+            h = 24;
+            for (String part : spec.split(">")) {
+                String[] p = part.trim().split("\\|", 2);
+                ItemStack s = stack(p[0].trim());
+                stacks.add(s);
+                labels.add(p.length > 1 ? p[1].trim() : "");
+                if (p.length > 1) {
+                    h = 30;
+                }
+            }
+        }
+
+        boolean valid() {
+            for (ItemStack s : stacks) {
+                if (s.isEmpty()) {
+                    return false;
+                }
+            }
+            return stacks.size() >= 2 && stacks.size() * STEP - 8 <= pageWidth();
+        }
+
+        @Override
+        void draw(int x, int y, int mx, int my) {
+            for (int i = 0; i < stacks.size(); i++) {
+                int sx = x + i * STEP;
+                slotBack(sx, y + 2);
+                item(stacks.get(i), sx, y + 2);
+                hit(stacks.get(i), sx, y + 2);
+                String label = labels.get(i);
+                if (!label.isEmpty()) {
+                    fontRenderer.drawString(label, sx + 8 - fontRenderer.getStringWidth(label) / 2, y + 21, MUTED);
+                }
+                if (i + 1 < stacks.size()) {
+                    fontRenderer.drawString("\u2192", sx + 20, y + 6, HEAD);
+                }
             }
         }
     }
@@ -1111,9 +1180,9 @@ public class GuiHandbook extends Screen {
             fontRenderer.drawString(I18n.get("gui.ohmworks.handbook.search"), left + 9, top + 7, 0xFF8A8A8A);
         }
         // Tabs
-        String[] tabKeys = {"tab_chapters", "tab_machines", "tab_chains", "tab_guides"};
+        String[] tabKeys = {"tab_chapters", "tab_machines", "tab_chains", "tab_guides", "tab_topics"};
         ItemStack[] tabIcons = {stack(Ohmworks.MOD_ID + ":handbook"), new ItemStack(ModContent.MACHINE_CASING),
-                new ItemStack(ModContent.DISTILLATION_COLUMN), new ItemStack(net.minecraft.world.item.Items.WRITABLE_BOOK)};
+                new ItemStack(ModContent.DISTILLATION_COLUMN), new ItemStack(net.minecraft.world.item.Items.WRITABLE_BOOK), new ItemStack(ModContent.SUBSTATION)};
         int tw = (LIST - 8) / TAB_ORDER.length;
         for (int slot = 0; slot < TAB_ORDER.length; slot++) {
             int i = TAB_ORDER[slot];
@@ -1373,8 +1442,43 @@ public class GuiHandbook extends Screen {
         show("chapter:" + chapterIndex, pageIndex, "");
     }
 
+    /** The screen to go back to when the book closes: a machine window that opened a page. */
+    @javax.annotation.Nullable
+    private static Screen returnTo;
+
+    /** Opens a page from another screen, and goes back to that screen when the book closes. */
+    public static void showFrom(Screen back, String key) {
+        show(key, 0, "");
+        returnTo = back;
+    }
+
+    /** Whether the book has this page, so a screen knows a click would open something. */
+    public static boolean hasPage(String key) {
+        String lang = Minecraft.getInstance().getLanguageManager().getSelected();
+        if (pageKeys == null || !lang.equals(pageKeysLang)) {
+            pageKeys = new java.util.HashSet<>(new GuiHandbook().byKey.keySet());
+            pageKeysLang = lang;
+        }
+        return pageKeys.contains(key);
+    }
+
+    private static java.util.Set<String> pageKeys;
+    private static String pageKeysLang;
+
+    @Override
+    public void onClose() {
+        Screen back = returnTo;
+        returnTo = null;
+        if (back != null && minecraft.player != null) {
+            minecraft.setScreen(back);
+        } else {
+            super.onClose();
+        }
+    }
+
     /** Opens any page by its key (chapter:N, machine:name, chain:id), with a search typed in. */
     public static void show(String key, int pageIndex, String searchText) {
+        returnTo = null;
         current = key;
         page = pageIndex;
         query = searchText;
@@ -1395,7 +1499,7 @@ public class GuiHandbook extends Screen {
     public static List<String> audit() {
         GuiHandbook gui = new GuiHandbook();
         List<String> report = new ArrayList<>();
-        int[] counts = new int[3];
+        int[] counts = new int[5];
         int layers = 0, crafts = 0, steps = 0;
         List<String> problems = new ArrayList<>();
         for (Entry e : gui.entries) {
@@ -1413,6 +1517,9 @@ public class GuiHandbook extends Screen {
                     }
                     if (el instanceof Step) {
                         steps++;
+                    }
+                    if (el instanceof Flow && !((Flow) el).valid()) {
+                        problems.add(e.key + " diagram has an unknown item or is too wide");
                     }
                     if (el instanceof Text && (((Text) el).line.contains("Format error") || ((Text) el).line.contains("gui.ohmworks")
                             || ((Text) el).line.contains("tile.ohmworks"))) {

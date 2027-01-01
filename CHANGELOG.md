@@ -111,6 +111,11 @@
 - Thirteen new advancements for the content of 3.0: the desalter, the tank farm, the trunk line, the gas turbine,
   the coke oven, the large blast furnace, the arc furnace, the rolling mill, a sag caught by a capacitor bank, the
   helium liquefier, the tokamak, its ignition and a minute of held plasma.
+- A new tab, How it works: power classes, cables and losses, power lines, substation heat, fuses, sag and balance,
+  wear and repair, controllers and plasma, with the real numbers and small diagrams of what connects to what.
+- Why it stands: a page for every reason a machine can stop. Click the line at the bottom of a machine's window
+  (the reason, a sag, a broken part or a controller stop) to open its page; closing the book takes you back to the
+  machine.
 
 ## [2.5.0] — Minecraft 1.20.1
 Shafts and belts get a real look, machines say why they stand still, assembled turbines and reactors show

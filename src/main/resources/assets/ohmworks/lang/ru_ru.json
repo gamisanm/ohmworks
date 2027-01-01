@@ -1124,6 +1124,8 @@
   "gui.ohmworks.handbook.tab_machines": "Машины",
   "gui.ohmworks.handbook.tab_chains": "Цепочки",
   "gui.ohmworks.handbook.tab_guides": "Гайды",
+  "gui.ohmworks.why_hint": "Клик: почему? Откроет справочник",
+  "gui.ohmworks.handbook.tab_topics": "Как это работает",
   "gui.ohmworks.handbook.guide_done": "Сделано: %s из %s",
   "gui.ohmworks.handbook.guide_next": "Дальше:",
   "gui.ohmworks.handbook.guide_complete": "Всё сделано.",

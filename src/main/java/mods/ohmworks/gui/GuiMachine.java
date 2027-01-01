@@ -270,6 +270,9 @@ public class GuiMachine extends LegacyScreen<ContainerMachine> {
                 }
             }
         }
+        if (overWarning(mouseX, mouseY)) {
+            drawHoveringText(ChatFormatting.BLUE + I18n.get("gui.ohmworks.why_hint"), mouseX, mouseY);
+        }
         for (int i = 0; i < container.tile.tanks.size(); i++) {
             if (isPointInRegion(tankX(i), BAR_Y, container.layout.tankWidth, BAR_HEIGHT, mouseX, mouseY)) {
                 FluidStack fluid = fluid(i);
@@ -409,6 +412,8 @@ public class GuiMachine extends LegacyScreen<ContainerMachine> {
             sidesOpen = !sidesOpen;
         } else if (isOver(partsTab(), mouseX, mouseY)) {
             partsOpen = !partsOpen;
+        } else if (button == 0 && overWarning(mouseX, mouseY)) {
+            mods.ohmworks.client.GuiHandbook.showFrom(this, warningTopic());
         } else {
             return superMouseClicked(mouseX, mouseY, button);
         }
@@ -518,6 +523,44 @@ public class GuiMachine extends LegacyScreen<ContainerMachine> {
     private String rateText() {
         float rate = data(ContainerMachine.RATE) / 10F;
         return I18n.get(container.tile.rateKey(), FE_KEYS.contains(container.tile.rateKey()) ? rate * mods.ohmworks.ModSettings.FE_PER_UNIT : rate);
+    }
+
+    /** The handbook page that explains the line at the bottom of the window, or null when there is none. */
+    @Nullable
+    private String warningTopic() {
+        String key;
+        if (worstPart() <= 0) {
+            key = "topic:wear";
+        } else if (data(container.extra()) == 2) {
+            key = "topic:controller";
+        } else if (data(container.extra()) != 0) {
+            key = "topic:sag";
+        } else {
+            int index = data(ContainerMachine.IDLE) & 0xFF;
+            mods.ohmworks.tile.Idle[] all = mods.ohmworks.tile.Idle.values();
+            if (index <= 0 || index >= all.length) {
+                return null;
+            }
+            key = "topic:idle_" + all[index].name().toLowerCase(java.util.Locale.ROOT);
+        }
+        return mods.ohmworks.client.GuiHandbook.hasPage(key) ? key : null;
+    }
+
+    /** Where the line at the bottom is, for a click on it. */
+    private Rectangle warningArea() {
+        return new Rectangle(8, 71, (container.slotSet.upgrades > 0 ? 149 : imageWidth - 8) - 8, 10);
+    }
+
+    private boolean overWarning(int mouseX, int mouseY) {
+        if (!isOver(warningArea(), mouseX, mouseY)) {
+            return false;
+        }
+        for (Slot slot : menu.slots) {
+            if (slot.isActive() && isHovering(slot.x, slot.y, 16, 16, mouseX, mouseY)) {
+                return false;
+            }
+        }
+        return warningTopic() != null;
     }
 
     /** Why the machine stands still, as the server says, or null when it works or has nothing to tell. */

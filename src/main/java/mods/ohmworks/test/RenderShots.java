@@ -102,12 +102,19 @@ public final class RenderShots {
             server.execute(() -> openMachine(server));
         }
         if (ticks == 370) {
-            mods.ohmworks.client.GuiHandbook.show("guide:first_power", 0, "");
+            Screenshot.grab(mc.gameDirectory, "shot_machine.png", mc.getMainRenderTarget(), m -> { });
+            if (mc.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> s) {
+                s.mouseClicked(s.getGuiLeft() + 12, s.getGuiTop() + 75, 0);
+            }
         }
         if (ticks == 420) {
             Screenshot.grab(mc.gameDirectory, "shot_gui.png", mc.getMainRenderTarget(), m -> { });
+            mc.screen.onClose();
         }
-        if (ticks == 440) {
+        if (ticks == 435) {
+            Screenshot.grab(mc.gameDirectory, "shot_back.png", mc.getMainRenderTarget(), m -> { });
+        }
+        if (ticks == 450) {
             mc.stop();
         }
     }
@@ -169,6 +176,13 @@ public final class RenderShots {
                     player.getAdvancements().award(adv, c);
                 }
             }
+        }
+        net.minecraft.core.BlockPos at = new net.minecraft.core.BlockPos(5, -59, 0);
+        player.getInventory().selected = 0;
+        player.getInventory().setItem(0, net.minecraft.world.item.ItemStack.EMPTY);
+        look(server, 5.5, -58.0, 3.5, 180F, 10F);
+        if (level.getBlockEntity(at) instanceof mods.ohmworks.tile.TileEnergy tile) {
+            mods.ohmworks.gui.Menus.open(player, tile);
         }
     }
 
