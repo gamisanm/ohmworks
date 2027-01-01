@@ -85,7 +85,8 @@ public class ItemScanner extends ItemElectric {
                     ? Component.translatable("direction.ohmworks.here")
                     : Component.translatable("direction.ohmworks." + DIRECTIONS[Math.floorMod((int) Math.round(Math.atan2(dz, dx) / (Math.PI / 4)), 8)]);
             lines.add(Component.translatable("message.ohmworks.scanner_oil",
-                    mods.ohmworks.world.OilFields.remaining(level, f) / 1000, over ? 0 : distance, where, f.center.getY())
+                    mods.ohmworks.world.OilFields.remaining(level, f) / 1000, over ? 0 : distance, where, f.center.getY(),
+                    Component.translatable(f.fluid().getFluidType().getDescriptionId()))
                     .withStyle(ChatFormatting.DARK_AQUA));
         }
         if (found.isEmpty()) {

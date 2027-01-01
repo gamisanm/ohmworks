@@ -1,0 +1,24 @@
+{
+  "type": "ohmworks:hydrotreater",
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:heavy_crude_oil",
+      "amount": 1000
+    },
+    {
+      "fluid": "ohmworks:hydrogen",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:light_crude_oil",
+      "amount": 800
+    },
+    {
+      "fluid": "ohmworks:hydrogen_sulfide",
+      "amount": 50
+    }
+  ],
+  "time": 300
+}

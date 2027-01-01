@@ -1,0 +1,22 @@
+{
+  "type": "ohmworks:chemical_reactor",
+  "ingredients": [
+    {
+      "tag": "forge:dusts/sulfur",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:rubber",
+      "count": 8
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:butadiene",
+      "amount": 500
+    }
+  ],
+  "time": 200
+}

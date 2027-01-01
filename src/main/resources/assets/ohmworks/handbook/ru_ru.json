@@ -136,6 +136,24 @@
         "ohmworks:oil_derrick",
         "ohmworks:distillation_column",
         "ohmworks:cracker",
+        "ohmworks:desalter",
+        "ohmworks:evaporator",
+        "ohmworks:hydrotreater",
+        "ohmworks:gas_separator",
+        "ohmworks:coker",
+        "ohmworks:vacuum_distiller",
+        "ohmworks:petrol_generator",
+        "ohmworks:gas_turbine",
+        "ohmworks:flare_stack",
+        "ohmworks:tank_wall",
+        "ohmworks:tank_valve",
+        "ohmworks:trunk_pipe",
+        "ohmworks:pumping_station",
+        "ohmworks:pipeline_terminal",
+        "ohmworks:polypropylene_pellets",
+        "ohmworks:paraffin",
+        "ohmworks:lithium_carbonate",
+        "ohmworks:petroleum_coke",
         "ohmworks:polymerizer",
         "ohmworks:fluorite_ore",
         "ohmworks:epoxy_board",
@@ -377,6 +395,17 @@
         "oil_derrick",
         "distillation_column",
         "cracker",
+        "desalter",
+        "evaporator",
+        "hydrotreater",
+        "gas_separator",
+        "coker",
+        "vacuum_distiller",
+        "petrol_generator",
+        "gas_turbine",
+        "flare_stack",
+        "pumping_station",
+        "pipeline_terminal",
         "polymerizer",
         "remediation_station",
         "extruder",
@@ -516,6 +545,125 @@
         {
           "step": "use:diesel_generator:fluid:ohmworks:diesel",
           "note": "Дизель в энергию: 384 FE/т класса II."
+        }
+      ]
+    },
+    {
+      "id": "oil_grades",
+      "icon": "ohmworks:hydrotreater",
+      "title": "Сорта нефти",
+      "text": [
+        "Не каждый пласт хранит одинаковую нефть. Сканер называет сорт: обычная, лёгкая, тяжёлая или сернистая. Лёгкая даёт больше газа и нафты, тяжёлая — больше мазута и гудрона, а сернистую сначала надо очистить. Вышка качает только сорт своего пласта и не смешивает его с другим в баке."
+      ],
+      "steps": [
+        {
+          "step": "map:desalter/crude",
+          "note": "Нефть и немного воды: та же нефть обратно, соль — рассолом."
+        },
+        {
+          "step": "map:evaporator/brine",
+          "note": "Рассол выпаривается в соль и иногда в карбонат лития — единственный путь к литию."
+        },
+        {
+          "step": "map:hydrotreater/sour_crude",
+          "note": "Сернистую нефть колонна примет только после очистки от серы."
+        },
+        {
+          "step": "map:chemical_reactor/sulfur_from_h2s",
+          "note": "Сероводород — не отход: с кислородом он даёт серу."
+        },
+        {
+          "step": "map:distillation_column/heavy_crude",
+          "note": "Тяжёлая нефть даёт в основном мазут и гудрон."
+        },
+        {
+          "step": "map:vacuum_distiller/fuel_oil",
+          "note": "Мазут ещё раз, под вакуумом: смазочное масло, гудрон, парафин."
+        },
+        {
+          "step": "map:coker/tar",
+          "note": "Гудрон в нефтяной кокс: топливо и углерод для стали."
+        },
+        {
+          "step": "map:gas_separator/refinery_gas",
+          "note": "Нефтезаводской газ на метан и сжиженный газ."
+        },
+        {
+          "step": "map:chemical_reactor/methane_reforming",
+          "note": "Метан даёт больше водорода, чем нефтезаводской газ."
+        },
+        {
+          "step": "map:cracker/lpg_cracking",
+          "note": "Сжиженный газ с паром в пропилен и бутадиен."
+        },
+        {
+          "step": "map:polymerizer/polypropylene",
+          "note": "Пропилен в полипропилен — второй пластик."
+        },
+        {
+          "step": "map:chemical_reactor/butadiene_rubber",
+          "note": "Бутадиен даёт вдвое больше каучука, чем этилен."
+        },
+        {
+          "step": "map:refinery/gasoline",
+          "note": "Нафта в бензин (схема 5), дизель в керосин (схема 6)."
+        }
+      ]
+    },
+    {
+      "id": "fuels",
+      "icon": "ohmworks:gas_turbine",
+      "title": "Топливо",
+      "text": [
+        "Каждый шаг переработки даёт топливо лучше. Керосин 640 FE за mB, бензин 512, дизель 384, сжиженный газ 256, метан 192, нефтезаводской газ 96. Газовая турбина быстро запускается: она закрывает пики, для которых паровая турбина слишком медленная."
+      ],
+      "steps": [
+        {
+          "step": "map:refinery/gasoline",
+          "note": "Нафта в бензин: схема 5 в нефтезаводе."
+        },
+        {
+          "step": "use:petrol_generator:fluid:ohmworks:gasoline",
+          "note": "Бензин: 512 FE за mB, на треть больше дизеля."
+        },
+        {
+          "step": "map:gas_separator/refinery_gas",
+          "note": "Нефтезаводской газ целиком горит плохо, разделённый даёт вдвое больше."
+        },
+        {
+          "step": "use:gas_turbine:fluid:ohmworks:methane",
+          "note": "Газовая турбина берёт метан, сжиженный газ, нефтезаводской газ и керосин."
+        },
+        {
+          "step": "map:refinery/kerosene",
+          "note": "Керосин — лучшее топливо для турбины: 640 FE за mB."
+        },
+        {
+          "step": "use:flare_stack:fluid:ohmworks:refinery_gas",
+          "note": "Газ, которому некуда деться, идёт на факел, и колонна не встаёт."
+        }
+      ]
+    },
+    {
+      "id": "oil_transport",
+      "icon": "ohmworks:pumping_station",
+      "title": "Хранение и транспорт",
+      "text": [
+        "Промысел редко стоит рядом с заводом. Магистраль везёт нефть далеко: насосная станция у месторождения, магистральная труба по пути, терминал у завода. Дальность решает энергия: перегнать mB на блок стоит энергии, поэтому длинная линия даёт меньше при той же мощности, а дальше 128 блоков нужна вторая станция рядом с терминалом.",
+        "Резервуар — полый короб из стенок резервуара с клапаном: 16 вёдер на каждый блок внутри, до 9x9 и 16 в высоту. Поликарбонатное стекло в стенке показывает уровень."
+      ],
+      "steps": [
+        {
+          "step": "use:pumping_station:fluid:ohmworks:crude_oil",
+          "note": "Станция берёт нефть у вышки и качает её по магистрали."
+        },
+        {
+          "step": "source:pipeline_terminal:fluid:ohmworks:crude_oil",
+          "note": "Терминал на дальнем конце отдаёт её дальше: в резервуар, в колонну."
+        },
+        {
+          "step": "use:tank_valve:fluid:ohmworks:crude_oil",
+          "note": "Резервуар держит запас между промыслом и заводом."
         }
       ]
     },

@@ -1,0 +1,20 @@
+{
+  "type": "ohmworks:chemical_reactor",
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:methane",
+      "amount": 500
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:hydrogen",
+      "amount": 2000
+    }
+  ],
+  "time": 200
+}

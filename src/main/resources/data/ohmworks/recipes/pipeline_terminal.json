@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PTP",
+    "FCF",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "T": {
+      "item": "ohmworks:trunk_pipe"
+    },
+    "F": {
+      "item": "ohmworks:fluid_pipe"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:pipeline_terminal",
+    "count": 1
+  }
+}

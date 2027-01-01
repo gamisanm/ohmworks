@@ -306,6 +306,14 @@ public abstract class TileEnergy extends BlockEntity implements IEuHandler, Tick
     // ------------------------------------------------------------------ lubrication
 
     public static final int LUBE_CAPACITY = 1000;
+
+    /** How many units of lubricant a mB of this fluid gives: plant oil 1, lube oil 3, anything else 0. */
+    public static int lubeFactor(FluidStack stack) {
+        if (stack.getFluid().isSame(mods.ohmworks.fluid.ModFluids.plantOil)) {
+            return 1;
+        }
+        return stack.getFluid().isSame(mods.ohmworks.fluid.ModFluids.lubeOil) ? 3 : 0;
+    }
     /** Oil used per tick of work, in mB: one bucket lasts 100 000 ticks, the life of a part. */
     public static final double LUBE_USE = 0.01;
     private int lubricant;
@@ -367,15 +375,17 @@ public abstract class TileEnergy extends BlockEntity implements IEuHandler, Tick
 
         @Override
         public boolean isFluidValid(int tank, FluidStack stack) {
-            return tank < own() ? inner.isFluidValid(tank, stack) : stack.getFluid().isSame(mods.ohmworks.fluid.ModFluids.plantOil);
+            return tank < own() ? inner.isFluidValid(tank, stack) : lubeFactor(stack) > 0;
         }
 
         @Override
         public int fill(FluidStack resource, FluidAction action) {
-            if (!resource.isEmpty() && resource.getFluid().isSame(mods.ohmworks.fluid.ModFluids.plantOil)) {
-                int room = Math.min(resource.getAmount(), LUBE_CAPACITY - lubricant);
+            int factor = resource.isEmpty() ? 0 : lubeFactor(resource);
+            if (factor > 0) {
+                // lube oil lasts three times as long: each mB of it counts for three of plant oil
+                int room = Math.min(resource.getAmount(), (LUBE_CAPACITY - lubricant) / factor);
                 if (action.execute() && room > 0) {
-                    lubricant += room;
+                    lubricant += room * factor;
                     setChanged();
                 }
                 return room;

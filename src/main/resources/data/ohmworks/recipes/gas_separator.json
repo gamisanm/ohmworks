@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PTP",
+    "MCM",
+    "PEP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "T": {
+      "item": "ohmworks:fluid_pipe"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "E": {
+      "item": "ohmworks:advanced_circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:gas_separator",
+    "count": 1
+  }
+}

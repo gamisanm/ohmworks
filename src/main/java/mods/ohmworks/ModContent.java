@@ -90,6 +90,9 @@ public final class ModContent {
     /** The block of crude oil in lakes, and of chemical waste let out into the world. */
     public static Block CRUDE_OIL_BLOCK, WASTE_BLOCK;
     public static Block POLYMERIZER, EXTRUDER, INJECTION_MOLDER;
+    /** 3.0 refining: grades of crude, gas, lubricants, coke, brine. */
+    public static Block DESALTER, EVAPORATOR, HYDROTREATER, GAS_SEPARATOR, COKER, VACUUM_DISTILLER, PETROL_GENERATOR, GAS_TURBINE, FLARE_STACK;
+    public static Block TANK_WALL, TANK_VALVE, TRUNK_PIPE, PUMPING_STATION, PIPELINE_TERMINAL;
     public static Block[] PLASTIC_PANELS = new Block[DYES.length];
     public static Block POLYCARBONATE_GLASS, PLASTIC_GRATING, PLASTIC_LADDER;
     public static Block CONTAMINATED_SOIL, CONVEYOR_BELT, CONVEYOR_DRIVE, TRANSFER_ARM, ITEM_SORTER, CONTROLLER;
@@ -319,6 +322,21 @@ public final class ModContent {
         OIL_DERRICK = machine("oil_derrick", mods.ohmworks.tile.TileDerrick::new);
         DISTILLATION_COLUMN = machine("distillation_column", mods.ohmworks.tile.TileColumn::new);
         CRACKER = machine("cracker", TileProcessor.Cracker::new);
+        DESALTER = machine("desalter", TileProcessor.Desalter::new);
+        EVAPORATOR = machine("evaporator", TileProcessor.Evaporator::new);
+        HYDROTREATER = machine("hydrotreater", TileProcessor.Hydrotreater::new);
+        GAS_SEPARATOR = machine("gas_separator", TileProcessor.GasSeparator::new);
+        COKER = machine("coker", TileProcessor.Coker::new);
+        VACUUM_DISTILLER = machine("vacuum_distiller", TileProcessor.VacuumDistiller::new);
+        PETROL_GENERATOR = machine("petrol_generator", mods.ohmworks.tile.TileDiesel.Petrol::new);
+        GAS_TURBINE = machine("gas_turbine", mods.ohmworks.tile.TileTurbine.Gas::new);
+        FLARE_STACK = machine("flare_stack", mods.ohmworks.tile.TileFlare::new);
+        TANK_WALL = block("tank_wall", Block::new, metal(3F));
+        TANK_VALVE = block("tank_valve", mods.ohmworks.block.BlockTankValve::new, metal(3F));
+        tile("tank_valve", mods.ohmworks.tile.TileTankValve::new, "tank_valve");
+        TRUNK_PIPE = block("trunk_pipe", mods.ohmworks.block.BlockTrunk::new, metal(2F).noOcclusion());
+        PUMPING_STATION = machine("pumping_station", mods.ohmworks.tile.TilePipeline.Station::new);
+        PIPELINE_TERMINAL = machine("pipeline_terminal", mods.ohmworks.tile.TilePipeline.Terminal::new);
         POLYMERIZER = machine("polymerizer", TileProcessor.Polymerizer::new);
         EXTRUDER = machine("extruder", TileProcessor.Extruder::new);
         INJECTION_MOLDER = machine("injection_molder", TileProcessor.InjectionMolder::new);
@@ -460,6 +478,9 @@ public final class ModContent {
         // The power plant era
         plain("ash", "fuel_pellet", "depleted_fuel_rod", "chip_die", "microcircuit", "soot");
         plain("polyethylene_pellets", "pvc_pellets", "fluoroplastic_pellets", "epoxy_board");
+        // 3.0 refining
+        plain("polypropylene_pellets", "paraffin", "lithium_carbonate");
+        item("petroleum_coke", new mods.ohmworks.item.ItemFuel(3200));
         item("sorbent", new mods.ohmworks.item.ItemSorbent());
         item("panel_brush", new mods.ohmworks.item.ItemPanelBrush());
         item("fertilizer", new mods.ohmworks.item.ItemFertilizer());

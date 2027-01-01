@@ -39,6 +39,16 @@ public abstract class TileTurbine extends TileSource {
         speed = Math.max(0, Math.min(1, value));
     }
 
+    /** Speed gained in a tick with demand and drive. */
+    protected double spinUp() {
+        return SPIN_UP;
+    }
+
+    /** Speed lost in a tick without. */
+    protected double spinDown() {
+        return SPIN_DOWN;
+    }
+
     /** Whether something drives the rotor this tick. */
     protected abstract boolean driven();
 
@@ -50,9 +60,9 @@ public abstract class TileTurbine extends TileSource {
         boolean demand = energy < getCapacity() / 2;
         double top = isWorn(Part.BLADES) ? 0.75 : 1;
         if (demand && driven()) {
-            speed = Math.min(top, speed + SPIN_UP);
+            speed = Math.min(top, speed + spinUp());
         } else {
-            speed = Math.max(0, speed - SPIN_DOWN);
+            speed = Math.max(0, speed - spinDown());
         }
         made = 0;
         int want = Math.min((int) (outputLimit * speed), getCapacity() - energy);
@@ -84,6 +94,66 @@ public abstract class TileTurbine extends TileSource {
     protected void saveAdditional(CompoundTag tag) {
         tag.putDouble("Speed", speed);
         super.saveAdditional(tag);
+    }
+
+    /**
+     * The gas turbine: burns methane, liquefied gas, refinery gas or kerosene, each at its own
+     * {@link mods.ohmworks.fluid.FluidFuels#euPerMb}, up to {@link #OUTPUT} EU/t at class III. Light and quick: it
+     * is up to speed in five seconds, a peaker for the loads the steam turbine is too slow to meet.
+     */
+    public static class Gas extends TileTurbine {
+        public static final int OUTPUT = 512;
+        private int carry;
+
+        public Gas(BlockPos pos, BlockState state) {
+            super(pos, state, 40000, OUTPUT, new Slots(0, 0, 0, 0),
+                    new Tanks(1, 0, mods.ohmworks.fluid.FluidFuels::turbineFuel), new MultiblockFrame(Pattern.gasTurbine()));
+        }
+
+        @Override
+        protected double spinUp() {
+            return 1 / 100.0;
+        }
+
+        @Override
+        protected double spinDown() {
+            return 1 / 200.0;
+        }
+
+        @Override
+        protected boolean driven() {
+            return tanks.get(0).getFluidAmount() > 0;
+        }
+
+        @Override
+        protected int drive(int eu) {
+            int perMb = mods.ohmworks.fluid.FluidFuels.euPerMb(tanks.get(0).getFluid().getFluid());
+            if (perMb <= 0) {
+                return 0;
+            }
+            // what a mB gives beyond this tick's need is kept for the next, so no fuel is lost to rounding
+            int need = Math.max(0, eu - carry);
+            int mb = Math.min((need + perMb - 1) / perMb, tanks.get(0).getFluidAmount());
+            if (mb > 0) {
+                tanks.get(0).drain(mb, net.minecraftforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+            }
+            int have = carry + mb * perMb;
+            int made = Math.min(eu, have);
+            carry = have - made;
+            return made;
+        }
+
+        @Override
+        public void load(CompoundTag tag) {
+            super.load(tag);
+            carry = tag.getInt("Carry");
+        }
+
+        @Override
+        protected void saveAdditional(CompoundTag tag) {
+            tag.putInt("Carry", carry);
+            super.saveAdditional(tag);
+        }
     }
 
     /**

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PHP",
+    "RCR",
+    "PEP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/stainless_steel"
+    },
+    "H": {
+      "item": "ohmworks:heating_coil"
+    },
+    "R": {
+      "item": "ohmworks:turbine_rotor"
+    },
+    "C": {
+      "item": "ohmworks:turbine_casing"
+    },
+    "E": {
+      "item": "ohmworks:transistor_circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:gas_turbine",
+    "count": 1
+  }
+}

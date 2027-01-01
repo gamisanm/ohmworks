@@ -1,0 +1,17 @@
+{
+  "type": "ohmworks:refinery",
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:naphtha",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:gasoline",
+      "amount": 800
+    }
+  ],
+  "time": 200,
+  "circuit": 5
+}

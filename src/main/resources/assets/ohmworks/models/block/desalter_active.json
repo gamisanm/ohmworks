@@ -1,0 +1,13 @@
+{
+  "parent": "ohmworks:block/machine_glow",
+  "textures": {
+    "particle": "ohmworks:block/machine_casing",
+    "down": "ohmworks:block/machine_casing",
+    "up": "ohmworks:block/desalter_top",
+    "north": "ohmworks:block/desalter_front_active",
+    "south": "ohmworks:block/desalter_back",
+    "east": "ohmworks:block/desalter_side",
+    "west": "ohmworks:block/desalter_side",
+    "glow": "ohmworks:block/desalter_front_glow"
+  }
+}

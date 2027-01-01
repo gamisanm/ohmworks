@@ -64,7 +64,8 @@ def sheet(cand, out, names):
         d.text((4, y + 40), n, fill=(255, 255, 255))
         files = [os.path.join(cand, 'i21_%s_%d.png' % (n, k)) for k in range(3)]
         tiles = [compose(Image.open(f)) for f in files if os.path.exists(f)]
-        tiles.append(Image.open(os.path.join(OUT, n + '_front.png')).convert('RGBA').crop((0, 0, 16, 16)))
+        if os.path.exists(os.path.join(OUT, n + '_front.png')):
+            tiles.append(Image.open(os.path.join(OUT, n + '_front.png')).convert('RGBA').crop((0, 0, 16, 16)))
         for c, t in enumerate(tiles):
             img.alpha_composite(t.resize((16 * z, 16 * z), Image.NEAREST), (140 + c * (16 * z + 8), y))
             d.text((140 + c * (16 * z + 8) + 2, y + 2), 'now' if c == len(tiles) - 1 else str(c), fill=(255, 255, 0))

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "TTT",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "T": {
+      "item": "ohmworks:fluid_pipe"
+    }
+  },
+  "result": {
+    "item": "ohmworks:trunk_pipe",
+    "count": 6
+  }
+}

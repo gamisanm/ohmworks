@@ -30,7 +30,7 @@ public class TileDerrick extends TileEnergy {
     private boolean drilling;
 
     public TileDerrick(BlockPos pos, BlockState state) {
-        super(pos, state, 20000, new Slots(0, 0, 0, 0), new Tanks(0, 1, f -> f == ModFluids.crudeOil), new MultiblockFrame(Pattern.derrick()));
+        super(pos, state, 20000, new Slots(0, 0, 0, 0), new Tanks(0, 1, OilFields::isCrude), new MultiblockFrame(Pattern.derrick()));
     }
 
     @Override
@@ -90,13 +90,16 @@ public class TileDerrick extends TileEnergy {
                 if (isSagging()) {
                     want = want * 3 / 4;
                 }
-                int room = tanks.get(0).getCapacity() - tanks.get(0).getFluidAmount();
+                FluidStack held = tanks.get(0).getFluid();
+                // crude of another grade still in the tank (pumped before 3.0 gave fields their grade) waits to be taken
+                int room = !held.isEmpty() && held.getFluid() != field.fluid() ? 0
+                        : tanks.get(0).getCapacity() - tanks.get(0).getFluidAmount();
                 want = Math.min(want, room);
                 if (want > 0) {
                     int got = left > 0 ? OilFields.drain(level, field, want) : want;
                     if (got > 0) {
                         energy -= cost;
-                        tanks.produce(new FluidStack(ModFluids.crudeOil, got));
+                        tanks.produce(new FluidStack(field.fluid(), got));
                         rate = got;
                         worked = true;
                     }

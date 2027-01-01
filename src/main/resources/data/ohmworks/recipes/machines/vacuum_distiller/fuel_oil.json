@@ -1,0 +1,26 @@
+{
+  "type": "ohmworks:vacuum_distiller",
+  "results": [
+    {
+      "item": "ohmworks:paraffin",
+      "count": 2
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:fuel_oil",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:lube_oil",
+      "amount": 400
+    },
+    {
+      "fluid": "ohmworks:tar",
+      "amount": 300
+    }
+  ],
+  "time": 300
+}

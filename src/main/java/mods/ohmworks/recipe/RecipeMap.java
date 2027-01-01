@@ -60,6 +60,19 @@ public class RecipeMap {
     public static final RecipeMap EXTRUDER = new RecipeMap("extruder", 2, 1, 32).molds();
     public static final RecipeMap INJECTION_MOLDER = new RecipeMap("injection_molder", 2, 1, 48).molds();
     public static final RecipeMap CHEMICAL_REACTOR = new RecipeMap("chemical_reactor", 2, 2, 30).fluids(2, 2);
+    // 3.0 refining
+    /** Crude and water in, the same crude and brine out. */
+    public static final RecipeMap DESALTER = new RecipeMap("desalter", 0, 0, 24).fluids(2, 2);
+    /** Brine boiled down into salt and lithium carbonate. */
+    public static final RecipeMap EVAPORATOR = new RecipeMap("evaporator", 0, 2, 32).fluids(1, 0);
+    /** Sulfur out of sour crude with hydrogen: plain crude and hydrogen sulfide. */
+    public static final RecipeMap HYDROTREATER = new RecipeMap("hydrotreater", 0, 0, 96).fluids(2, 2);
+    /** Refinery gas split into methane and propane-butane. */
+    public static final RecipeMap GAS_SEPARATOR = new RecipeMap("gas_separator", 0, 0, 48).fluids(1, 2);
+    /** Tar baked into petroleum coke, giving off gas. */
+    public static final RecipeMap COKER = new RecipeMap("coker", 0, 1, 48).fluids(1, 1);
+    /** Fuel oil distilled under vacuum: lube oil, paraffin and the heaviest residue. */
+    public static final RecipeMap VACUUM_DISTILLER = new RecipeMap("vacuum_distiller", 0, 1, 96).fluids(1, 2);
     /** 1.18: crops on water and fertilizer, the seed given back. */
     public static final RecipeMap HYDROPONICS = new RecipeMap("hydroponics", 2, 3, 8).fluids(1, 0);
     public static final RecipeMap ELECTROLYTIC_BATH = new RecipeMap("electrolytic_bath", 2, 1, 64).fluids(1, 0);

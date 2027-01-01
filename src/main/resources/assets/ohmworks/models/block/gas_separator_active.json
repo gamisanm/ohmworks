@@ -1,0 +1,13 @@
+{
+  "parent": "ohmworks:block/machine_glow",
+  "textures": {
+    "particle": "ohmworks:block/machine_casing",
+    "down": "ohmworks:block/machine_casing",
+    "up": "ohmworks:block/gas_separator_top",
+    "north": "ohmworks:block/gas_separator_front_active",
+    "south": "ohmworks:block/gas_separator_back",
+    "east": "ohmworks:block/gas_separator_side",
+    "west": "ohmworks:block/gas_separator_side",
+    "glow": "ohmworks:block/gas_separator_front_glow"
+  }
+}

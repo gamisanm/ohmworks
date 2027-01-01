@@ -28,14 +28,17 @@ public final class ModSounds {
         }
         map("motor", "crusher", "ore_washer", "centrifuge", "press", "wire_mill", "industrial_crusher", "millstone",
                 "crank_press", "lathe", "power_hammer", "cutter", "bender", "mixer", "assembler", "chemical_reactor",
-                "repair_manipulator", "photolithograph", "oil_derrick", "quarry", "ore_drill", "extruder", "injection_molder");
+                "repair_manipulator", "photolithograph", "oil_derrick", "quarry", "ore_drill", "extruder", "injection_molder",
+                "gas_separator");
         map("burner", "electric_furnace", "alloy_smelter", "blast_furnace", "industrial_furnace", "crucible", "caster",
                 "induction_furnace", "refinery", "boiler", "high_pressure_boiler", "heat_exchanger", "distillation_column",
+                "evaporator", "hydrotreater", "coker", "vacuum_distiller", "flare_stack",
                 "cracker");
-        map("bubble", "electrolyzer", "electrolytic_bath", "polymerizer");
+        map("bubble", "electrolyzer", "electrolytic_bath", "polymerizer", "desalter");
         map("hum", "small_transformer", "medium_transformer", "distribution_board", "substation");
         map("turbine", "generator", "geothermal_generator", "large_generator", "dynamo", "steam_turbine",
-                "hydro_turbine", "wind_turbine", "pumped_storage", "diesel_generator", "river_turbine", "river_dam");
+                "hydro_turbine", "wind_turbine", "pumped_storage", "diesel_generator", "river_turbine", "river_dam",
+                "petrol_generator", "gas_turbine");
         map("pump", "vacuum_pump", "cryogenic_plant", "steam_engine", "flue_scrubber", "remediation_station");
         map("cryo", "cryo_cooler", "superconducting_store");
         map("geiger", "nuclear_reactor");

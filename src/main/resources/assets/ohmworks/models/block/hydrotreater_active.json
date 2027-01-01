@@ -1,0 +1,13 @@
+{
+  "parent": "ohmworks:block/machine_glow",
+  "textures": {
+    "particle": "ohmworks:block/machine_casing",
+    "down": "ohmworks:block/machine_casing",
+    "up": "ohmworks:block/hydrotreater_top",
+    "north": "ohmworks:block/hydrotreater_front_active",
+    "south": "ohmworks:block/hydrotreater_back",
+    "east": "ohmworks:block/hydrotreater_side",
+    "west": "ohmworks:block/hydrotreater_side",
+    "glow": "ohmworks:block/hydrotreater_front_glow"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "ohmworks:coker",
+  "results": [
+    {
+      "item": "ohmworks:petroleum_coke",
+      "count": 3
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:tar",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:refinery_gas",
+      "amount": 200
+    }
+  ],
+  "time": 300
+}

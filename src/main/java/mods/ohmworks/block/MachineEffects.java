@@ -36,7 +36,7 @@ public final class MachineEffects {
         put(STEAM, Set.of("boiler", "high_pressure_boiler", "steam_engine", "steam_turbine", "heat_exchanger"));
         put(SPARKS, Set.of("cutter", "power_hammer", "electrolyzer", "electrolytic_bath", "induction_furnace"));
         put(SPLASH, Set.of("ore_washer"));
-        put(EXHAUST, Set.of("diesel_generator"));
+        put(EXHAUST, Set.of("diesel_generator", "petrol_generator", "gas_turbine"));
     }
 
     private MachineEffects() {}

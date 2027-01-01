@@ -1,0 +1,24 @@
+{
+  "type": "ohmworks:cracker",
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:lpg",
+      "amount": 1000
+    },
+    {
+      "fluid": "ohmworks:steam",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:propylene",
+      "amount": 600
+    },
+    {
+      "fluid": "ohmworks:butadiene",
+      "amount": 300
+    }
+  ],
+  "time": 200
+}

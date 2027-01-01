@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PFP",
+    "TCT",
+    "PTP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "F": {
+      "item": "minecraft:flint_and_steel"
+    },
+    "T": {
+      "item": "ohmworks:fluid_pipe"
+    },
+    "C": {
+      "item": "ohmworks:steel_casing"
+    }
+  },
+  "result": {
+    "item": "ohmworks:flare_stack",
+    "count": 1
+  }
+}

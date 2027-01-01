@@ -1,5 +1,55 @@
 # Changelog
 
+## [3.0.0] — Minecraft 1.20.1 (in progress)
+
+**Oil grades**
+- Oil fields now hold one of four grades of crude: plain, light, heavy or sour. The scanner names the grade.
+  Fields found in older worlds keep their place and size.
+- Light crude gives more gas and naphtha, heavy more fuel oil and tar. Sour crude must go through the hydrotreater
+  before the column takes it.
+- A derrick pumps only its own field's grade and will not mix grades in its tank.
+
+**New machines**
+- Desalter: crude and a little water give the same crude and brine.
+- Evaporator: brine into salt and, at times, lithium carbonate (the only source of lithium).
+- Hydrotreater (class III): sour crude and hydrogen give clean crude and hydrogen sulfide; it also lightens heavy crude.
+- Gas separator: refinery gas into methane and liquefied petroleum gas.
+- Coker: tar into petroleum coke and some refinery gas.
+- Vacuum distiller (class III): fuel oil into lube oil, tar and paraffin.
+
+**New chains**
+- Hydrogen sulfide and oxygen give sulfur in the chemical reactor.
+- Methane steam reforming gives more hydrogen than refinery gas does.
+- Liquefied gas and steam in the cracker give propylene and butadiene.
+- Propylene becomes polypropylene, a second plastic. Butadiene gives twice the rubber that ethylene gives.
+- The refinery makes gasoline from naphtha (circuit 5) and kerosene from diesel (circuit 6). It also makes bitumen from heavy crude.
+- Petroleum coke burns twice as long as coal. With iron in the blast furnace it gives steel.
+- Paraffin insulates cables and makes candles.
+- Lube oil lubricates machines three times longer than plant oil.
+- The handbook has a new chain, "Oil grades".
+
+**Fuels**
+- Petrol generator: burns gasoline, 512 FE/t of class II. Gasoline holds a third more than diesel.
+- Gas turbine (class III multiblock, a turbine casing cube around one rotor with a chimney): burns methane,
+  liquefied gas, refinery gas or kerosene, up to 2048 FE/t. It is up to speed in five seconds, where the steam turbine
+  needs twenty, so it covers sudden loads.
+- Each refining step gives a better fuel. Per mB: kerosene 640 FE, gasoline 512, diesel 384, liquefied gas 256,
+  methane 192, refinery gas 96.
+- Flare stack (a controller, three lattice masts and a chimney): burns any gas, up to 250 mB/t, with no power.
+  It takes gas nobody needs, so a column with a full gas tray keeps working. Its flame is seen from afar at night.
+- The handbook has a new chain, "Fuels".
+
+**Storage and transport**
+- Tank farm: build a hollow box of tank walls, 3 to 9 blocks across and up to 16 high, with a tank valve in a wall.
+  It holds 16 buckets for each block of room inside, one fluid at a time. It may have several valves. Polycarbonate
+  glass in the walls shows the level. A click on a valve tells its size and contents, or what is wrong. A broken wall
+  closes the valves, and the contents wait until it is mended.
+- Trunk pipeline: a pumping station takes fluid in from pipes and pumps it down a trunk pipe at its front into
+  pipeline terminals, up to 1000 mB/t. Pumping costs power by the length: 1 FE moves 125 mB one block, so a long line
+  gives less for the same power. It reaches 128 blocks of trunk; past that, a second station beside a terminal
+  takes the fluid further.
+- The handbook has a new chain, "Storage and transport".
+
 ## [2.5.0] — Minecraft 1.20.1
 Shafts and belts get a real look, machines say why they stand still, assembled turbines and reactors show
 their insides, and a round of fixes found while playing.

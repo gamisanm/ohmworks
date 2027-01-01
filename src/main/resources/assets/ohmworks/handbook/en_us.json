@@ -136,6 +136,24 @@
         "ohmworks:oil_derrick",
         "ohmworks:distillation_column",
         "ohmworks:cracker",
+        "ohmworks:desalter",
+        "ohmworks:evaporator",
+        "ohmworks:hydrotreater",
+        "ohmworks:gas_separator",
+        "ohmworks:coker",
+        "ohmworks:vacuum_distiller",
+        "ohmworks:petrol_generator",
+        "ohmworks:gas_turbine",
+        "ohmworks:flare_stack",
+        "ohmworks:tank_wall",
+        "ohmworks:tank_valve",
+        "ohmworks:trunk_pipe",
+        "ohmworks:pumping_station",
+        "ohmworks:pipeline_terminal",
+        "ohmworks:polypropylene_pellets",
+        "ohmworks:paraffin",
+        "ohmworks:lithium_carbonate",
+        "ohmworks:petroleum_coke",
         "ohmworks:polymerizer",
         "ohmworks:fluorite_ore",
         "ohmworks:epoxy_board",
@@ -377,6 +395,17 @@
         "oil_derrick",
         "distillation_column",
         "cracker",
+        "desalter",
+        "evaporator",
+        "hydrotreater",
+        "gas_separator",
+        "coker",
+        "vacuum_distiller",
+        "petrol_generator",
+        "gas_turbine",
+        "flare_stack",
+        "pumping_station",
+        "pipeline_terminal",
         "polymerizer",
         "remediation_station",
         "extruder",
@@ -516,6 +545,125 @@
         {
           "step": "use:diesel_generator:fluid:ohmworks:diesel",
           "note": "Diesel into energy: 384 FE/t of class II."
+        }
+      ]
+    },
+    {
+      "id": "oil_grades",
+      "icon": "ohmworks:hydrotreater",
+      "title": "Oil grades",
+      "text": [
+        "Not every field holds the same crude. The scanner names the grade: plain, light, heavy or sour. Light crude gives more gas and naphtha, heavy more fuel oil and tar, and sour must be cleaned first. A derrick pumps only its own field's grade, and will not mix it with another in its tank."
+      ],
+      "steps": [
+        {
+          "step": "map:desalter/crude",
+          "note": "Crude and a little water: the same crude back, the salt as brine."
+        },
+        {
+          "step": "map:evaporator/brine",
+          "note": "Brine boils down into salt and, at times, lithium carbonate: the only way to lithium."
+        },
+        {
+          "step": "map:hydrotreater/sour_crude",
+          "note": "Sour crude must lose its sulfur before the column takes it."
+        },
+        {
+          "step": "map:chemical_reactor/sulfur_from_h2s",
+          "note": "The hydrogen sulfide is not waste: with oxygen it gives sulfur."
+        },
+        {
+          "step": "map:distillation_column/heavy_crude",
+          "note": "Heavy crude gives mostly fuel oil and tar."
+        },
+        {
+          "step": "map:vacuum_distiller/fuel_oil",
+          "note": "Fuel oil again, under vacuum: lube oil, tar, paraffin."
+        },
+        {
+          "step": "map:coker/tar",
+          "note": "Tar into petroleum coke: fuel, and carbon for steel."
+        },
+        {
+          "step": "map:gas_separator/refinery_gas",
+          "note": "Refinery gas into methane and liquefied gas."
+        },
+        {
+          "step": "map:chemical_reactor/methane_reforming",
+          "note": "Methane gives more hydrogen than refinery gas does."
+        },
+        {
+          "step": "map:cracker/lpg_cracking",
+          "note": "Liquefied gas with steam into propylene and butadiene."
+        },
+        {
+          "step": "map:polymerizer/polypropylene",
+          "note": "Propylene into polypropylene, a second plastic."
+        },
+        {
+          "step": "map:chemical_reactor/butadiene_rubber",
+          "note": "Butadiene gives twice the rubber ethylene does."
+        },
+        {
+          "step": "map:refinery/gasoline",
+          "note": "Naphtha into gasoline (circuit 5), diesel into kerosene (circuit 6)."
+        }
+      ]
+    },
+    {
+      "id": "fuels",
+      "icon": "ohmworks:gas_turbine",
+      "title": "Fuels",
+      "text": [
+        "Each refining step makes a better fuel. Kerosene 640 FE a mB, gasoline 512, diesel 384, liquefied gas 256, methane 192, refinery gas 96. The gas turbine is quick to start: it covers peaks the steam turbine is too slow for."
+      ],
+      "steps": [
+        {
+          "step": "map:refinery/gasoline",
+          "note": "Naphtha into gasoline: circuit 5 in the refinery."
+        },
+        {
+          "step": "use:petrol_generator:fluid:ohmworks:gasoline",
+          "note": "Gasoline: 512 FE a mB, a third more than diesel."
+        },
+        {
+          "step": "map:gas_separator/refinery_gas",
+          "note": "Refinery gas burns poorly whole; split, it gives twice as much."
+        },
+        {
+          "step": "use:gas_turbine:fluid:ohmworks:methane",
+          "note": "The gas turbine takes methane, liquefied gas, refinery gas and kerosene."
+        },
+        {
+          "step": "map:refinery/kerosene",
+          "note": "Kerosene is the best turbine fuel: 640 FE a mB."
+        },
+        {
+          "step": "use:flare_stack:fluid:ohmworks:refinery_gas",
+          "note": "Gas with nowhere to go goes to the flare, so the column never stops."
+        }
+      ]
+    },
+    {
+      "id": "oil_transport",
+      "icon": "ohmworks:pumping_station",
+      "title": "Storage and transport",
+      "text": [
+        "A field is rarely beside the refinery. A trunk pipeline carries oil far: a pumping station at the field, trunk pipe along the way, a terminal at the refinery. Power sets the reach: moving a mB one block costs power, so a long line gives less for the same power, and past 128 blocks a second station must take over beside a terminal.",
+        "A tank farm tank is a hollow box of tank walls with a valve: 16 buckets for each block inside, up to 9x9 and 16 high. A pane of polycarbonate glass in the wall shows the level."
+      ],
+      "steps": [
+        {
+          "step": "use:pumping_station:fluid:ohmworks:crude_oil",
+          "note": "The station takes crude from the derrick and pumps it down the trunk."
+        },
+        {
+          "step": "source:pipeline_terminal:fluid:ohmworks:crude_oil",
+          "note": "The terminal at the far end gives it out: to a tank, to the column."
+        },
+        {
+          "step": "use:tank_valve:fluid:ohmworks:crude_oil",
+          "note": "A tank farm tank keeps a stock between the field and the refinery."
         }
       ]
     },

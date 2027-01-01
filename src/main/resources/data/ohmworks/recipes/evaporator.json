@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PGP",
+    "HCH",
+    "PEP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/invar"
+    },
+    "G": {
+      "tag": "forge:glass"
+    },
+    "H": {
+      "item": "ohmworks:heating_coil"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "E": {
+      "item": "ohmworks:advanced_circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:evaporator",
+    "count": 1
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PTP",
+    "HCH",
+    "PVP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/stainless_steel"
+    },
+    "T": {
+      "item": "ohmworks:fluid_pipe"
+    },
+    "H": {
+      "item": "ohmworks:heating_coil"
+    },
+    "C": {
+      "item": "ohmworks:steel_casing"
+    },
+    "V": {
+      "item": "ohmworks:vacuum_pump"
+    }
+  },
+  "result": {
+    "item": "ohmworks:vacuum_distiller",
+    "count": 1
+  }
+}

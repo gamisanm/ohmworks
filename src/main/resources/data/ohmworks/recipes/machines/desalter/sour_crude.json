@@ -1,0 +1,24 @@
+{
+  "type": "ohmworks:desalter",
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:sour_crude_oil",
+      "amount": 1000
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 200
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:sour_crude_oil",
+      "amount": 1000
+    },
+    {
+      "fluid": "ohmworks:brine",
+      "amount": 250
+    }
+  ],
+  "time": 100
+}

@@ -219,6 +219,21 @@ public final class Pattern {
                 new String[] {"###", "###", "###", "###"}).with('R', ModContent.TURBINE_ROTOR);
     }
 
+    /** The gas turbine: a turbine casing cube around one rotor, with a chimney over it for the exhaust. */
+    public static Pattern gasTurbine() {
+        return new Pattern(ModContent.TURBINE_CASING,
+                new String[] {"###", "###", "###"},
+                new String[] {"#C#", "#R#", "###"},
+                new String[] {"###", "#M#", "###"}).with('R', ModContent.TURBINE_ROTOR);
+    }
+
+    /** The flare stack: the controller at the foot, a lattice mast three high, a chimney open to the sky on top. */
+    public static Pattern flareStack() {
+        String[] mast = {"L"};
+        return new Pattern(ModContent.STEEL_CASING, new String[] {"C"}, mast, mast, mast, new String[] {"M"})
+                .with('L', ModContent.LATTICE_MAST);
+    }
+
     /** The hydro turbine: a concrete cube around a water wheel; the water above its roof drives it. */
     public static Pattern hydroTurbine() {
         return new Pattern(ModContent.CONCRETE,

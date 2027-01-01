@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PTP",
+    "MGM",
+    "PEP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/invar"
+    },
+    "T": {
+      "item": "ohmworks:fluid_pipe"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "G": {
+      "item": "ohmworks:generator"
+    },
+    "E": {
+      "item": "ohmworks:advanced_circuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:petrol_generator",
+    "count": 1
+  }
+}

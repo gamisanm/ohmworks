@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "ohmworks:hydrogen_sulfide",
+    "ohmworks:flowing_hydrogen_sulfide"
+  ]
+}

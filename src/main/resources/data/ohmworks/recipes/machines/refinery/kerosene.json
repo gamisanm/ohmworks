@@ -1,0 +1,17 @@
+{
+  "type": "ohmworks:refinery",
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:diesel",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:kerosene",
+      "amount": 900
+    }
+  ],
+  "time": 200,
+  "circuit": 6
+}

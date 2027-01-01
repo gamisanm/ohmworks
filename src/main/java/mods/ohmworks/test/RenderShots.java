@@ -90,11 +90,11 @@ public final class RenderShots {
             server.execute(() -> build(server));
         }
         if (ticks == 60 && server != null) {
-            server.execute(() -> look(server, 0.5, -57.5, 9.5, 180F, 8F));
+            server.execute(() -> look(server, 0.5, -55.5, 16.5, 180F, 18F));
         }
         if (ticks == 140) {
             Screenshot.grab(mc.gameDirectory, "shot_front.png", mc.getMainRenderTarget(), m -> { });
-            server.execute(() -> look(server, 9.5, -56.5, 2.5, 90F, 10F));
+            server.execute(() -> look(server, 6.5, -57.5, 11.5, 180F, 10F));
         }
         if (ticks == 200) {
             Screenshot.grab(mc.gameDirectory, "shot_side.png", mc.getMainRenderTarget(), m -> { });
@@ -117,21 +117,48 @@ public final class RenderShots {
     /** A row along x at z = 0, every machine facing south (+z), towards the camera. */
     private static void build(MinecraftServer server) {
         ServerLevel level = server.overworld();
-        server.getPlayerList().getPlayers().get(0).getInventory().setItem(0, new net.minecraft.world.item.ItemStack(ModContent.WIND_TURBINE));
-        server.getPlayerList().getPlayers().get(0).getInventory().setItem(1, new net.minecraft.world.item.ItemStack(ModContent.DIESEL_GENERATOR));
         level.setDayTime(6000);
         level.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false, server);
         level.getGameRules().getRule(GameRules.RULE_WEATHER_CYCLE).set(false, server);
-        List<Block> row = new ArrayList<>(List.of(ModContent.WIND_TURBINE, ModContent.WIND_TURBINE,
-                ModContent.RIVER_TURBINE));
-        int x = -2;
-        for (int i = 0; i < row.size(); i++, x += 3) {
-            BlockPos base = new BlockPos(x, -60, 0);
-            level.setBlock(base, Blocks.IRON_BLOCK.defaultBlockState(), 3);
-            level.setBlock(base.above(), Blocks.IRON_BLOCK.defaultBlockState(), 3);
-            level.setBlock(base.above(2), row.get(i).defaultBlockState()
-                    .setValue(BlockMachine.FACING, Direction.SOUTH).setValue(BlockMachine.ACTIVE, i != 1), 3);
+        // the 3.0 oil machines in a row, facing the camera
+        List<Block> row = List.of(ModContent.DESALTER, ModContent.EVAPORATOR, ModContent.HYDROTREATER,
+                ModContent.GAS_SEPARATOR, ModContent.COKER, ModContent.VACUUM_DISTILLER, ModContent.PETROL_GENERATOR,
+                ModContent.PUMPING_STATION, ModContent.PIPELINE_TERMINAL);
+        for (int i = 0; i < row.size(); i++) {
+            level.setBlock(new BlockPos(-9 + 2 * i, -60, 0), row.get(i).defaultBlockState()
+                    .setValue(BlockMachine.FACING, Direction.SOUTH).setValue(BlockMachine.ACTIVE, i % 2 == 0), 3);
         }
+        // a tank 5x5x5 with a glass front
+        for (int x = 4; x <= 8; x++) {
+            for (int y = -60; y <= -56; y++) {
+                for (int z = 4; z <= 8; z++) {
+                    boolean edgeX = x == 4 || x == 8, edgeY = y == -60 || y == -56, edgeZ = z == 4 || z == 8;
+                    if (!(edgeX || edgeY || edgeZ)) {
+                        continue;
+                    }
+                    Block b = z == 8 && !edgeX && !edgeY ? ModContent.POLYCARBONATE_GLASS : ModContent.TANK_WALL;
+                    level.setBlock(new BlockPos(x, y, z), b.defaultBlockState(), 3);
+                }
+            }
+        }
+        BlockPos valveAt = new BlockPos(4, -59, 6);
+        level.setBlock(valveAt, ModContent.TANK_VALVE.defaultBlockState(), 3);
+        if (level.getBlockEntity(valveAt) instanceof mods.ohmworks.tile.TileTankValve valve) {
+            valve.scan();
+            valve.getStore().fill(new net.minecraftforge.fluids.FluidStack(mods.ohmworks.fluid.ModFluids.lubeOil,
+                    valve.capacity() * 3 / 5), net.minecraftforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+        }
+        // a trunk line with a rise: station, pipe, terminal against the valve
+        level.setBlock(new BlockPos(-6, -60, 6), ModContent.PUMPING_STATION.defaultBlockState()
+                .setValue(BlockMachine.FACING, Direction.EAST), 3);
+        for (int x = -5; x <= -1; x++) {
+            level.setBlock(new BlockPos(x, -60, 6), ModContent.TRUNK_PIPE.defaultBlockState(), 3);
+        }
+        for (int x = -1; x <= 2; x++) {
+            level.setBlock(new BlockPos(x, -59, 6), ModContent.TRUNK_PIPE.defaultBlockState(), 3);
+        }
+        level.setBlock(new BlockPos(3, -59, 6), ModContent.PIPELINE_TERMINAL.defaultBlockState()
+                .setValue(BlockMachine.FACING, Direction.WEST), 3);
     }
 
     /** Items whose art is being checked, laid into the player's inventory. */

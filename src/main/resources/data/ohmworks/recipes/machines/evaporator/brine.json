@@ -1,0 +1,21 @@
+{
+  "type": "ohmworks:evaporator",
+  "results": [
+    {
+      "item": "ohmworks:dust_salt",
+      "count": 2
+    },
+    {
+      "item": "ohmworks:lithium_carbonate",
+      "count": 1,
+      "chance": 0.25
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:brine",
+      "amount": 1000
+    }
+  ],
+  "time": 200
+}

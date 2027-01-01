@@ -40,6 +40,10 @@ PICKED = {
     'upgrade_speed': 'i24_upgrade_speed_2',
     'upgrade_efficiency': 'i24_upgrade_efficiency_front_1',
     'upgrade_ejector': 'i24_upgrade_ejector_front_2',
+    'polypropylene_pellets': 'i30_polypropylene_pellets_0',
+    'paraffin': 'i30_paraffin_0',
+    'lithium_carbonate': 'i30_lithium_carbonate_0',
+    'petroleum_coke': 'i30_petroleum_coke_1',
 }
 
 
@@ -164,7 +168,7 @@ def main():
     os.makedirs(OLD, exist_ok=True)
     os.makedirs(PICKS, exist_ok=True)
     for n in names():
-        if not os.path.exists(os.path.join(OLD, n + '.png')):
+        if not os.path.exists(os.path.join(OLD, n + '.png')) and os.path.exists(os.path.join(ITEMS, n + '.png')):
             shutil.copy(os.path.join(ITEMS, n + '.png'), os.path.join(OLD, n + '.png'))
     form = plate_form()
     form.save(os.path.join(ART, 'plate_form.png'))

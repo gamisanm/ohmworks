@@ -33,13 +33,21 @@ public final class OilFields {
         public final BlockPos center;
         public final int radius;
         public final int amount;
+        /** 0 plain crude, 1 light, 2 heavy, 3 sour. */
+        public final int grade;
 
-        Field(int regionX, int regionZ, BlockPos center, int radius, int amount) {
+        Field(int regionX, int regionZ, BlockPos center, int radius, int amount, int grade) {
             this.regionX = regionX;
             this.regionZ = regionZ;
             this.center = center;
             this.radius = radius;
             this.amount = amount;
+            this.grade = grade;
+        }
+
+        /** The crude this field gives. */
+        public net.minecraft.world.level.material.Fluid fluid() {
+            return OilFields.grade(grade);
         }
 
         public boolean covers(int x, int z) {
@@ -53,6 +61,26 @@ public final class OilFields {
     }
 
     private OilFields() {}
+
+    /** The crude of a grade: 0 plain, 1 light, 2 heavy, 3 sour. */
+    public static net.minecraft.world.level.material.Fluid grade(int grade) {
+        switch (grade) {
+            case 1: return mods.ohmworks.fluid.ModFluids.lightCrudeOil;
+            case 2: return mods.ohmworks.fluid.ModFluids.heavyCrudeOil;
+            case 3: return mods.ohmworks.fluid.ModFluids.sourCrudeOil;
+            default: return mods.ohmworks.fluid.ModFluids.crudeOil;
+        }
+    }
+
+    /** Whether a fluid is one of the grades of crude. */
+    public static boolean isCrude(net.minecraft.world.level.material.Fluid fluid) {
+        for (int g = 0; g < 4; g++) {
+            if (fluid == grade(g)) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     /** The field of a region, if it has one. */
     @Nullable
@@ -68,7 +96,10 @@ public final class OilFields {
         int radius = 10 + random.nextInt(9);
         int amount = (int) Math.min(Integer.MAX_VALUE / 2,
                 (MIN_AMOUNT + random.nextInt(MAX_AMOUNT - MIN_AMOUNT + 1)) * ModSettings.oilFieldSize);
-        return new Field(regionX, regionZ, new BlockPos(x, y, z), radius, Math.max(1, amount));
+        // drawn after everything else, so fields from before 3.0 stay where they were, as big as they were
+        double g = random.nextDouble();
+        int grade = g < 0.4 ? 0 : g < 0.6 ? 1 : g < 0.85 ? 2 : 3;
+        return new Field(regionX, regionZ, new BlockPos(x, y, z), radius, Math.max(1, amount), grade);
     }
 
     /** The field under a spot, if there is one. */

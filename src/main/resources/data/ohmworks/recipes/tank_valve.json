@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "TWT",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "tag": "forge:gears/steel"
+    },
+    "T": {
+      "item": "ohmworks:fluid_pipe"
+    },
+    "W": {
+      "item": "ohmworks:tank_wall"
+    }
+  },
+  "result": {
+    "item": "ohmworks:tank_valve",
+    "count": 1
+  }
+}

@@ -653,6 +653,69 @@ public final class OhmworksTests {
         });
     }
 
+    /** Each simple machine whose first plain recipe makes only fluids fills its output tank with the first one. */
+    @GameTestGenerator
+    public static Collection<TestFunction> fluidMachinesRun() {
+        List<TestFunction> tests = new ArrayList<>();
+        for (Map.Entry<String, BlockEntityType<?>> entry : ModContent.TYPES.entrySet()) {
+            BlockEntity sample = ModContent.sample(entry.getKey());
+            if (!(sample instanceof TileProcessor processor) || processor.frame != null) {
+                continue;
+            }
+            RecipeMap map = processor.map;
+            if (map.unit != RecipeMap.Unit.EU || map.fuel || map.fluidOutputs == 0) {
+                continue;
+            }
+            for (Recipe r : map.list()) {
+                if (r.circuit == 0 && r.tier <= 1 && r.inputs.isEmpty() && r.outputs.isEmpty()
+                        && !r.fluidOutputs.isEmpty()) {
+                    String name = entry.getKey();
+                    Recipe recipe = r;
+                    tests.add(new TestFunction("ohmworks", "ohmworkstests.fluid_machine_" + name,
+                            Ohmworks.MOD_ID + ":" + EMPTY, 2400, 0, true, helper -> runFluidMachine(helper, name, recipe)));
+                    break;
+                }
+            }
+        }
+        return tests;
+    }
+
+    private static void runFluidMachine(GameTestHelper helper, String name, Recipe recipe) {
+        Block block = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(
+                new net.minecraft.resources.ResourceLocation(Ohmworks.MOD_ID, name));
+        TileEnergy te = machine(helper, new BlockPos(4, 1, 4), block, Direction.NORTH);
+        IFluidHandler in = te.tanks.view(true, false);
+        for (FluidStack fluid : recipe.fluidInputs) {
+            FluidStack big = fluid.copy();
+            big.setAmount(Math.min(mods.ohmworks.tile.Tanks.SIZE, fluid.getAmount() * 4));
+            in.fill(big, IFluidHandler.FluidAction.EXECUTE);
+        }
+        helper.onEachTick(() -> te.receiveEu(Math.max(1000, te.getCapacity())));
+        FluidStack wanted = recipe.fluidOutputs.get(0);
+        helper.succeedWhen(() -> {
+            IFluidHandler out = te.tanks.view(false, true);
+            if (out == null || out.drain(new FluidStack(wanted, 1), IFluidHandler.FluidAction.SIMULATE).isEmpty()) {
+                helper.fail(name + " has not made " + wanted.getDisplayName().getString() + " by " + recipe.id
+                        + " (progress " + te.getProgress() + "/" + te.getProgressMax() + ")");
+            }
+        });
+    }
+
+    /** Fields come in four grades of crude; the derrick's tank takes only crude. */
+    @GameTest(template = EMPTY)
+    public static void oilGrades(GameTestHelper helper) {
+        java.util.Set<net.minecraft.world.level.material.Fluid> seen = new java.util.HashSet<>();
+        for (int g = 0; g < 4; g++) {
+            var fluid = mods.ohmworks.world.OilFields.grade(g);
+            helper.assertTrue(mods.ohmworks.world.OilFields.isCrude(fluid), "grade " + g + " is not crude");
+            seen.add(fluid);
+        }
+        helper.assertTrue(seen.size() == 4, "grades share a fluid: " + seen);
+        helper.assertFalse(mods.ohmworks.world.OilFields.isCrude(mods.ohmworks.fluid.ModFluids.diesel), "diesel is crude");
+        helper.assertTrue(RecipeMap.DISTILLATION.size() >= 3, "the column lacks grade recipes");
+        helper.succeed();
+    }
+
     // ------------------------------------------------------------------ multiblocks
 
     /** Every multiblock forms when built as its pattern says. */
@@ -670,6 +733,25 @@ public final class OhmworksTests {
     }
 
     private static void form(GameTestHelper helper, String name, Pattern pattern) {
+        TileEnergy te = build(helper, name, pattern);
+        if (te == null) {
+            return;
+        }
+        helper.succeedWhen(() -> {
+            if (!te.frame.isFormed()) {
+                revalidate(helper, te);
+                helper.fail(name + " not formed; problem at " + te.frame.getProblem() + ", needs " + te.frame.getProblemNeed());
+            }
+        });
+    }
+
+    private static void revalidate(GameTestHelper helper, TileEnergy te) {
+        te.frame.validate(helper.getLevel(), te.getBlockPos());
+    }
+
+    /** Builds a multiblock as its pattern says, in the big test space; @return its controller, or null on failure */
+    @javax.annotation.Nullable
+    private static TileEnergy build(GameTestHelper helper, String name, Pattern pattern) {
         Direction front = Direction.NORTH;
         List<Pattern.Entry> entries = pattern.place(BlockPos.ZERO, front);
         int minX = 0, minY = 0, minZ = 0, maxX = 0, maxY = 0, maxZ = 0;
@@ -685,7 +767,7 @@ public final class OhmworksTests {
         BlockPos controller = new BlockPos(1 - minX, 1 - minY, 2 - minZ);
         if (maxX - minX + 2 >= BIG_SIZE || maxY - minY + 2 >= BIG_SIZE || maxZ - minZ + 3 >= BIG_SIZE) {
             helper.fail(name + " does not fit the " + BIG_SIZE + " test space");
-            return;
+            return null;
         }
         Block block = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(
                 new net.minecraft.resources.ResourceLocation(Ohmworks.MOD_ID, name));
@@ -696,13 +778,114 @@ public final class OhmworksTests {
             helper.setBlock(e.pos, pattern.expected(e.kind));
         }
         TileEnergy te = machine(helper, controller, block, front);
-        Consumer<TileEnergy> check = t -> t.frame.validate(helper.getLevel(), helper.absolutePos(controller));
-        check.accept(te);
+        revalidate(helper, te);
+        return te;
+    }
+
+    // ------------------------------------------------------------------ oil fuels
+
+    /** The gas turbine, formed and fed methane, spins up and makes energy. */
+    @GameTest(template = BIG, timeoutTicks = 400)
+    public static void gasTurbineRuns(GameTestHelper helper) {
+        TileEnergy te = build(helper, "gas_turbine", Pattern.gasTurbine());
+        if (te == null) {
+            return;
+        }
+        te.tanks.view(true, false).fill(new FluidStack(mods.ohmworks.fluid.ModFluids.methane, 8000),
+                IFluidHandler.FluidAction.EXECUTE);
         helper.succeedWhen(() -> {
             if (!te.frame.isFormed()) {
-                check.accept(te);
-                helper.fail(name + " not formed; problem at " + te.frame.getProblem() + ", needs " + te.frame.getProblemNeed());
+                revalidate(helper, te);
             }
+            helper.assertTrue(te.frame.isFormed(), "not formed: " + te.frame.getProblemNeed());
+            helper.assertTrue(te.getEnergy() > 0 && te.tanks.get(0).getFluidAmount() < 8000,
+                    "no energy yet: " + te.getEnergy());
+        });
+    }
+
+    /** The flare stack burns gas and nothing else. */
+    @GameTest(template = BIG, timeoutTicks = 200)
+    public static void flareBurnsGas(GameTestHelper helper) {
+        TileEnergy te = build(helper, "flare_stack", Pattern.flareStack());
+        if (te == null) {
+            return;
+        }
+        IFluidHandler in = te.tanks.view(true, false);
+        int water = in.fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 1000), IFluidHandler.FluidAction.SIMULATE);
+        helper.assertTrue(water == 0, "the flare takes water");
+        in.fill(new FluidStack(mods.ohmworks.fluid.ModFluids.refineryGas, 4000), IFluidHandler.FluidAction.EXECUTE);
+        helper.succeedWhen(() -> {
+            if (!te.frame.isFormed()) {
+                revalidate(helper, te);
+            }
+            helper.assertTrue(te.tanks.get(0).isEmpty(), "gas left: " + te.tanks.get(0).getFluidAmount());
+        });
+    }
+
+    /** The petrol generator burns gasoline into energy. */
+    @GameTest(template = EMPTY, timeoutTicks = 100)
+    public static void petrolGeneratorRuns(GameTestHelper helper) {
+        TileEnergy te = machine(helper, new BlockPos(2, 1, 2), ModContent.PETROL_GENERATOR, Direction.NORTH);
+        te.tanks.view(true, false).fill(new FluidStack(mods.ohmworks.fluid.ModFluids.gasoline, 1000),
+                IFluidHandler.FluidAction.EXECUTE);
+        helper.succeedWhen(() -> helper.assertTrue(te.getEnergy() >= 128 * 10, "energy " + te.getEnergy()));
+    }
+
+    /** A tank farm tank forms, holds 16 buckets a block inside, closes when a wall is broken and keeps its contents. */
+    @GameTest(template = BIG, timeoutTicks = 100)
+    public static void tankFarmHolds(GameTestHelper helper) {
+        for (int x = 2; x <= 6; x++) {
+            for (int y = 1; y <= 4; y++) {
+                for (int z = 2; z <= 6; z++) {
+                    boolean wall = x == 2 || x == 6 || y == 1 || y == 4 || z == 2 || z == 6;
+                    helper.setBlock(new BlockPos(x, y, z), wall ? ModContent.TANK_WALL.defaultBlockState()
+                            : net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+                }
+            }
+        }
+        BlockPos at = new BlockPos(2, 2, 4);
+        helper.setBlock(at, ModContent.TANK_VALVE.defaultBlockState());
+        helper.setBlock(new BlockPos(6, 2, 4), ModContent.POLYCARBONATE_GLASS.defaultBlockState());
+        mods.ohmworks.tile.TileTankValve valve = (mods.ohmworks.tile.TileTankValve) helper.getBlockEntity(at);
+        valve.scan();
+        helper.assertTrue(valve.isMaster(), "not formed: " + valve.status().getString());
+        int room = 3 * 2 * 3 * mods.ohmworks.tile.TileTankValve.PER_BLOCK;
+        helper.assertTrue(valve.capacity() == room, "capacity " + valve.capacity() + ", wanted " + room);
+        IFluidHandler handler = valve.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER, null)
+                .orElseThrow(IllegalStateException::new);
+        int filled = handler.fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, room + 5000),
+                IFluidHandler.FluidAction.EXECUTE);
+        helper.assertTrue(filled == room, "filled " + filled);
+        helper.setBlock(new BlockPos(4, 4, 4), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        valve.scan();
+        helper.assertFalse(valve.isFormed(), "formed with a hole in the roof");
+        helper.assertTrue(handler.drain(1000, IFluidHandler.FluidAction.EXECUTE).isEmpty(), "drained through a broken tank");
+        helper.setBlock(new BlockPos(4, 4, 4), ModContent.TANK_WALL.defaultBlockState());
+        valve.scan();
+        helper.assertTrue(valve.isFormed() && valve.getStore().getFluidAmount() == room, "contents lost");
+        helper.succeed();
+    }
+
+    /** A pumping station pushes fluid down a trunk pipeline into a terminal, paying power by the length. */
+    @GameTest(template = BIG, timeoutTicks = 200)
+    public static void pipelinePumps(GameTestHelper helper) {
+        mods.ohmworks.tile.TilePipeline.Station station = machine(helper, new BlockPos(1, 1, 2),
+                ModContent.PUMPING_STATION, Direction.EAST);
+        for (int x = 2; x <= 12; x++) {
+            helper.setBlock(new BlockPos(x, 1, 2), ModContent.TRUNK_PIPE.defaultBlockState());
+        }
+        mods.ohmworks.tile.TilePipeline.Terminal terminal = machine(helper, new BlockPos(13, 1, 2),
+                ModContent.PIPELINE_TERMINAL, Direction.WEST);
+        station.tanks.view(true, false).fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 4000),
+                IFluidHandler.FluidAction.EXECUTE);
+        helper.onEachTick(() -> station.receiveEu(200));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(station.getTerminals().containsKey(terminal.getBlockPos()),
+                    "terminal not found: " + station.getTerminals());
+            helper.assertTrue(station.getTerminals().get(terminal.getBlockPos()) == 11,
+                    "distance " + station.getTerminals().get(terminal.getBlockPos()));
+            helper.assertTrue(terminal.tanks.get(0).getFluidAmount() >= 2000,
+                    "terminal has " + terminal.tanks.get(0).getFluidAmount());
         });
     }
 }

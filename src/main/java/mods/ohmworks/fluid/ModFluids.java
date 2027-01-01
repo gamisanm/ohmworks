@@ -141,6 +141,25 @@ public final class ModFluids {
     public static Fluid chemicalWaste;
     /** Hydrogen joined with nitrogen from the air. */
     public static Fluid ammonia;
+    // 3.0: grades of crude from the oil fields, and what the refinery makes of them
+    /** Much naphtha and gas, little tar. */
+    public static Fluid lightCrudeOil;
+    /** Much fuel oil and tar. */
+    public static Fluid heavyCrudeOil;
+    /** Has to be hydrotreated into plain crude before the column takes it. */
+    public static Fluid sourCrudeOil;
+    public static Fluid methane;
+    /** Propane and butane. */
+    public static Fluid lpg;
+    public static Fluid gasoline;
+    public static Fluid kerosene;
+    /** Lubricates machines three times as long as plant oil. */
+    public static Fluid lubeOil;
+    /** Salty water washed out of crude: salt and lithium. */
+    public static Fluid brine;
+    public static Fluid hydrogenSulfide;
+    public static Fluid propylene;
+    public static Fluid butadiene;
 
     static {
         gas("steam", 0xFFEDEDED, 373);
@@ -176,6 +195,18 @@ public final class ModFluids {
         gas("tetrafluoroethylene", 0xFFF0F0FF, 300);
         world("chemical_waste", 0xFF5A6B2A, 1200, 3000, 2, BlockWaste::new);
         gas("ammonia", 0xFFDCE8C8, 300);
+        liquid("light_crude_oil", 0xFF5A4A2E, 820, 3000, 300);
+        liquid("heavy_crude_oil", 0xFF1A1410, 980, 30000, 300);
+        liquid("sour_crude_oil", 0xFF3A3A1C, 900, 10000, 300);
+        gas("methane", 0xFFE8ECF4, 300);
+        gas("lpg", 0xFFF4ECD8, 300);
+        liquid("gasoline", 0xFFF0D870, 740, 500, 300);
+        liquid("kerosene", 0xFFE8E0C0, 800, 1500, 300);
+        liquid("lube_oil", 0xFFB8862A, 870, 8000, 300);
+        liquid("brine", 0xFFA8C8D0, 1200, 1100, 300);
+        gas("hydrogen_sulfide", 0xFFD8D890, 300);
+        gas("propylene", 0xFFE8F4F0, 300);
+        gas("butadiene", 0xFFF0E8E0, 300);
     }
 
     private ModFluids() {}
@@ -294,6 +325,18 @@ public final class ModFluids {
             tetrafluoroethylene = source("tetrafluoroethylene");
             chemicalWaste = source("chemical_waste");
             ammonia = source("ammonia");
+            lightCrudeOil = source("light_crude_oil");
+            heavyCrudeOil = source("heavy_crude_oil");
+            sourCrudeOil = source("sour_crude_oil");
+            methane = source("methane");
+            lpg = source("lpg");
+            gasoline = source("gasoline");
+            kerosene = source("kerosene");
+            lubeOil = source("lube_oil");
+            brine = source("brine");
+            hydrogenSulfide = source("hydrogen_sulfide");
+            propylene = source("propylene");
+            butadiene = source("butadiene");
         });
     }
 

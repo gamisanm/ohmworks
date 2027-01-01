@@ -40,6 +40,17 @@ refinery machine II
 oil_derrick multi I
 distillation_column multi I
 cracker machine II
+desalter machine II
+evaporator machine II
+hydrotreater machine III
+gas_separator machine II
+coker machine II
+vacuum_distiller machine III
+petrol_generator source II
+gas_turbine source III
+flare_stack none -
+pumping_station machine II
+pipeline_terminal none -
 polymerizer machine II
 extruder machine II
 injection_molder machine II

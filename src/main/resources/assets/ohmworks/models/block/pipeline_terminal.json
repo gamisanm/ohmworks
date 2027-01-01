@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "ohmworks:block/machine_casing",
+    "down": "ohmworks:block/machine_casing",
+    "up": "ohmworks:block/pipeline_terminal_top",
+    "north": "ohmworks:block/pipeline_terminal_front",
+    "south": "ohmworks:block/pipeline_terminal_back",
+    "east": "ohmworks:block/pipeline_terminal_side",
+    "west": "ohmworks:block/pipeline_terminal_side"
+  }
+}

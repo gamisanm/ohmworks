@@ -1,0 +1,26 @@
+{
+  "type": "ohmworks:chemical_reactor",
+  "results": [
+    {
+      "item": "ohmworks:dust_sulfur",
+      "count": 2
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:hydrogen_sulfide",
+      "amount": 500
+    },
+    {
+      "fluid": "ohmworks:oxygen",
+      "amount": 250
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "time": 160
+}

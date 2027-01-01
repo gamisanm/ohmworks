@@ -537,6 +537,54 @@ public abstract class TileProcessor extends TileEnergy {
         }
     }
 
+    /** The desalter: washes the salt out of crude with water; the brine carries salt and lithium. Class II. */
+    public static class Desalter extends TileProcessor {
+        public Desalter(BlockPos pos, BlockState state) {
+            super(pos, state, RecipeMap.DESALTER, Part.DRIVE);
+            ownClass = mods.ohmworks.energy.PowerClass.II;
+        }
+    }
+
+    /** The evaporator: boils brine down into salt and lithium carbonate. Class II. */
+    public static class Evaporator extends TileProcessor {
+        public Evaporator(BlockPos pos, BlockState state) {
+            super(pos, state, RecipeMap.EVAPORATOR, Part.HEATER);
+            ownClass = mods.ohmworks.energy.PowerClass.II;
+        }
+    }
+
+    /** The hydrotreater: takes the sulfur out of sour crude with hydrogen. Class III. */
+    public static class Hydrotreater extends TileProcessor {
+        public Hydrotreater(BlockPos pos, BlockState state) {
+            super(pos, state, RecipeMap.HYDROTREATER, Part.HEATER);
+            ownClass = mods.ohmworks.energy.PowerClass.III;
+        }
+    }
+
+    /** The gas separator: splits refinery gas into methane and propane-butane by cooling. Class II. */
+    public static class GasSeparator extends TileProcessor {
+        public GasSeparator(BlockPos pos, BlockState state) {
+            super(pos, state, RecipeMap.GAS_SEPARATOR, Part.DRIVE);
+            ownClass = mods.ohmworks.energy.PowerClass.II;
+        }
+    }
+
+    /** The coker: bakes tar into petroleum coke. Class II. */
+    public static class Coker extends TileProcessor {
+        public Coker(BlockPos pos, BlockState state) {
+            super(pos, state, RecipeMap.COKER, Part.HEATER);
+            ownClass = mods.ohmworks.energy.PowerClass.II;
+        }
+    }
+
+    /** The vacuum distiller: fuel oil into lube oil, paraffin and residue. Class III. */
+    public static class VacuumDistiller extends TileProcessor {
+        public VacuumDistiller(BlockPos pos, BlockState state) {
+            super(pos, state, RecipeMap.VACUUM_DISTILLER, Part.HEATER);
+            ownClass = mods.ohmworks.energy.PowerClass.III;
+        }
+    }
+
     /** The polymerizer: ethylene, vinyl chloride and tetrafluoroethylene into pellets, phenol into epoxy. Class II. */
     public static class Polymerizer extends TileProcessor {
         public Polymerizer(BlockPos pos, BlockState state) {
