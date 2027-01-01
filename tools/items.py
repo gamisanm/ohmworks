@@ -32,6 +32,7 @@ PLATES = ['aluminium', 'bronze', 'chrome', 'copper', 'electrolytic_copper', 'ele
           'tungsten', 'wrought_iron', 'zirconium']
 # item name -> PixelLab candidate
 PICKED = {
+    'breeder_pebbles': 'i30_breeder_pebbles_0',
     'extrusion_die_coating': 'i24_extrusion_die_coating_0',
     'extrusion_die_sheet': 'i24_extrusion_die_sheet_2',
     'extrusion_die_tube': 'i24_extrusion_die_tube_0',

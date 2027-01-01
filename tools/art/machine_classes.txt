@@ -60,6 +60,8 @@ continuous_caster multi III
 rolling_mill multi III
 pipe_mill machine III
 capacitor_bank multi III
+helium_liquefier machine IV
+tokamak multi V
 polymerizer machine II
 extruder machine II
 injection_molder machine II

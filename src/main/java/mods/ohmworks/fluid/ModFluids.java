@@ -162,6 +162,8 @@ public final class ModFluids {
     public static Fluid butadiene;
     public static Fluid cokeOvenGas, blastFurnaceGas, hotAir;
     public static Fluid moltenSteel;
+    /** Fusion fuel and its ash: deuterium from heavy water, tritium bred from lithium, helium and its liquid. */
+    public static Fluid deuterium, tritium, helium, liquidHelium;
 
     static {
         gas("steam", 0xFFEDEDED, 373);
@@ -213,6 +215,10 @@ public final class ModFluids {
         gas("blast_furnace_gas", 0xFFB8B0A0, 300);
         gas("hot_air", 0xFFFFE0C0, 1200);
         liquid("molten_steel", 0xFFFF8A2A, 7000, 6000, 1800);
+        gas("deuterium", 0xFFC8D8FF, 300);
+        gas("tritium", 0xFFB8F0C8, 300);
+        gas("helium", 0xFFF4E8FF, 300);
+        liquid("liquid_helium", 0xFFE8F0FF, 125, 30, 4);
     }
 
     private ModFluids() {}
@@ -347,6 +353,10 @@ public final class ModFluids {
             blastFurnaceGas = source("blast_furnace_gas");
             hotAir = source("hot_air");
             moltenSteel = source("molten_steel");
+            deuterium = source("deuterium");
+            tritium = source("tritium");
+            helium = source("helium");
+            liquidHelium = source("liquid_helium");
         });
     }
 

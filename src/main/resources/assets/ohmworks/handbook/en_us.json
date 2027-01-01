@@ -160,6 +160,12 @@
         "ohmworks:pipe_mill",
         "ohmworks:capacitor_cell",
         "ohmworks:capacitor_bank",
+        "ohmworks:helium_liquefier",
+        "ohmworks:first_wall",
+        "ohmworks:breeding_blanket",
+        "ohmworks:tokamak",
+        "ohmworks:breeder_pebbles",
+        "ohmworks:spare_divertor",
         "ohmworks:coke",
         "ohmworks:pig_iron",
         "ohmworks:slag",
@@ -437,6 +443,8 @@
         "rolling_mill",
         "pipe_mill",
         "capacitor_bank",
+        "helium_liquefier",
+        "tokamak",
         "polymerizer",
         "remediation_station",
         "extruder",
@@ -767,6 +775,42 @@
         {
           "step": "map:bender/steel_casing_coil",
           "note": "A coil bends into eight steel casings."
+        }
+      ]
+    },
+    {
+      "id": "fusion",
+      "icon": "ohmworks:tokamak",
+      "title": "Fusion",
+      "text": [
+        "The tokamak is the most powerful plant of class V, and the most demanding: it has to be run. Its magnets need liquid helium, its fuel is deuterium from heavy water and tritium it breeds itself from lithium.",
+        "A start takes 20M EU from its buffer: fill it from a strong grid, or slowly from a weak one. Once lit, the plasma climbs by itself; past 200 MK it disrupts. Hold it with a redstone signal into the controller, or with a controller rule \"bar above 80%, signal\".",
+        "The helium the magnets boil off, and the helium ash of the burn, come out as gas: liquefy it again. Surplus liquid helium cools the resonance tower five times as long as nitrogen."
+      ],
+      "steps": [
+        {
+          "step": "map:electrolyzer/heavy_water",
+          "note": "Heavy water into deuterium."
+        },
+        {
+          "step": "map:evaporator/brine",
+          "note": "Lithium carbonate from the brine of the desalter."
+        },
+        {
+          "step": "map:alloy_smelter/breeder_pebbles",
+          "note": "With titanium into breeder pebbles for the blanket."
+        },
+        {
+          "step": "map:gas_separator/helium",
+          "note": "Natural gas holds a little helium."
+        },
+        {
+          "step": "map:helium_liquefier/helium",
+          "note": "Liquid helium for the magnets."
+        },
+        {
+          "step": "use:tokamak:fluid:ohmworks:deuterium",
+          "note": "The tokamak: steam for the turbines."
         }
       ]
     },

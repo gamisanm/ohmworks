@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "ohmworks:block/machine_casing",
+    "down": "ohmworks:block/machine_casing",
+    "up": "ohmworks:block/helium_liquefier_top",
+    "south": "ohmworks:block/helium_liquefier_back",
+    "east": "ohmworks:block/helium_liquefier_side",
+    "west": "ohmworks:block/helium_liquefier_side",
+    "north": "ohmworks:block/helium_liquefier_front"
+  }
+}

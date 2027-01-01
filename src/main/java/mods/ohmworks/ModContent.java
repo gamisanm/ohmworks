@@ -93,6 +93,8 @@ public final class ModContent {
     /** 3.0 refining: grades of crude, gas, lubricants, coke, brine. */
     public static Block DESALTER, EVAPORATOR, HYDROTREATER, GAS_SEPARATOR, COKER, VACUUM_DISTILLER, PETROL_GENERATOR, GAS_TURBINE, FLARE_STACK;
     public static Block COKE_OVEN, LARGE_BLAST_FURNACE, HOT_STOVE, OXYGEN_CONVERTER, ARC_FURNACE, CONTINUOUS_CASTER, ROLLING_MILL, PIPE_MILL, CAPACITOR_CELL, CAPACITOR_BANK;
+    /** 3.0 fusion. */
+    public static Block HELIUM_LIQUEFIER, FIRST_WALL, BREEDING_BLANKET, TOKAMAK;
     public static Block TANK_WALL, TANK_VALVE, TRUNK_PIPE, PUMPING_STATION, PIPELINE_TERMINAL;
     public static Block[] PLASTIC_PANELS = new Block[DYES.length];
     public static Block POLYCARBONATE_GLASS, PLASTIC_GRATING, PLASTIC_LADDER;
@@ -348,6 +350,10 @@ public final class ModContent {
         PIPE_MILL = machine("pipe_mill", TileProcessor.PipeMill::new);
         CAPACITOR_CELL = block("capacitor_cell", Block::new, metal(3F));
         CAPACITOR_BANK = machine("capacitor_bank", mods.ohmworks.tile.TileCapacitorBank::new);
+        HELIUM_LIQUEFIER = machine("helium_liquefier", TileProcessor.HeliumLiquefier::new);
+        FIRST_WALL = metalBlock("first_wall");
+        BREEDING_BLANKET = metalBlock("breeding_blanket");
+        TOKAMAK = machine("tokamak", mods.ohmworks.tile.TileFusion::new);
         POLYMERIZER = machine("polymerizer", TileProcessor.Polymerizer::new);
         EXTRUDER = machine("extruder", TileProcessor.Extruder::new);
         INJECTION_MOLDER = machine("injection_molder", TileProcessor.InjectionMolder::new);
@@ -495,6 +501,8 @@ public final class ModContent {
         item("coke", new mods.ohmworks.item.ItemFuel(3200));
         plain("pig_iron", "slag", "scrap", "graphite_rod");
         plain("steel_slab", "steel_bloom", "steel_billet", "steel_coil", "steel_beam", "steel_rail", "wire_rod");
+        plain("breeder_pebbles");
+        item("spare_divertor", new mods.ohmworks.item.ItemSparePart(mods.ohmworks.tile.Part.DIVERTOR, 0, "plates/tungsten"));
         item("sorbent", new mods.ohmworks.item.ItemSorbent());
         item("panel_brush", new mods.ohmworks.item.ItemPanelBrush());
         item("fertilizer", new mods.ohmworks.item.ItemFertilizer());

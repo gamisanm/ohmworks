@@ -21,7 +21,9 @@ public enum Part {
     /** The reactor vessel. Wears only from overheating; when gone the reactor stops until it is replaced. */
     VESSEL("vessel"),
     /** The clean room's air filters. Clog with work and with the dust they catch; the dirtier, the more dust stays in. */
-    FILTERS("filters");
+    FILTERS("filters"),
+    /** The tokamak's divertor, the floor the plasma's exhaust strikes. Wears with the burn and fast at each disruption. */
+    DIVERTOR("divertor");
 
     public final String name;
 

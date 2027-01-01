@@ -55,6 +55,14 @@ public class FormedRenderer extends SideRenderer<BlockEntity> {
         boolean active = state.getValue(BlockMachine.ACTIVE);
         double time = level.getGameTime() + partialTicks;
         LegacyBuffer solid = new LegacyBuffer(pose.last(), buffers.getBuffer(RenderType.cutout()), true);
+        if (te instanceof mods.ohmworks.tile.TileFusion) {
+            tokamak(te.getBlockPos(), level, front, active, time, solid, false);
+            if (active) {
+                tokamak(te.getBlockPos(), level, front, true, time,
+                        new LegacyBuffer(pose.last(), buffers.getBuffer(RenderType.lightning()), false), true);
+            }
+            return;
+        }
         if (te instanceof TileReactor) {
             boolean[] shown = reactor(te.getBlockPos(), level, front, active, time, solid);
             if (active) {
@@ -138,6 +146,52 @@ public class FormedRenderer extends SideRenderer<BlockEntity> {
         Vec3 p = v.scale(Math.cos(angle)).subtract(u.scale(Math.sin(angle)));
         quad(buffer, sprite, c.add(d.scale(r1)).subtract(p.scale(w1)), c.add(d.scale(r2)).subtract(p.scale(w2)),
                 c.add(d.scale(r2)).add(p.scale(w2)), c.add(d.scale(r1)).add(p.scale(w1)), 4, 12, 4, 12, shade, l, 255);
+    }
+
+    // ---- the tokamak ----
+
+    /** The blankets of the plasma layer, as rows back from the front and columns from the left; their faces look out. */
+    private static final int[][] BLANKETS = {{0, 1}, {0, 3}, {1, 0}, {1, 4}, {3, 0}, {3, 4}, {4, 1}, {4, 3}};
+
+    /**
+     * Windows in the outer face of each breeding blanket of the plasma layer: dark first wall while the tokamak
+     * stands, the pink ring of plasma streaming past while it burns.
+     */
+    private static void tokamak(BlockPos at, Level level, Direction front, boolean active, double time,
+                                LegacyBuffer buffer, boolean glowPass) {
+        Vec3 back = step(front.getOpposite()), right = step(front.getCounterClockWise());
+        TextureAtlasSprite steel = sprite("shape/steel"), wall = sprite("first_wall"), plasma = sprite("plasma");
+        float pulse = pulse(at, time);
+        for (int[] b : BLANKETS) {
+            int row = b[0], col = b[1];
+            Vec3 n = row == 0 ? back.scale(-1) : row == 4 ? back : col == 0 ? right.scale(-1) : right;
+            BlockPos pos = at.above().offset(vec(back.scale(row).add(right.scale(col - 2))));
+            if (level.getBlockState(pos).getBlock() != mods.ohmworks.ModContent.BREEDING_BLANKET) {
+                continue;
+            }
+            BlockPos outside = pos.offset(vec(n));
+            if (level.getBlockState(outside).isSolidRender(level, outside)) {
+                continue;
+            }
+            Vec3 c = new Vec3(0.5, 1.5, 0.5).add(back.scale(row)).add(right.scale(col - 2)).add(n.scale(0.5 + GAP));
+            Vec3 v = UP, u = v.cross(n);
+            int[] l = lightAt(level, outside);
+            double hu = 0.3, hv = 0.3;
+            if (glowPass) { // a soft pink halo over the window, drawn additively
+                halo(buffer, c.add(n.scale(GAP * 6)), u, v, 0.4, 0xFF4FD8, (int) (45 + 35 * pulse));
+                halo(buffer, c.add(n.scale(GAP * 8)), u, v, 0.62, 0xB040FF, (int) (15 + 12 * pulse));
+                continue;
+            }
+            if (active) {
+                int[] bright = {15, 15};
+                quadTinted(buffer, plasma, c, u, v, hv, bright, 255, (int) (120 + 50 * pulse), 230);
+            } else {
+                rect(buffer, wall, c, u, v, -hu, hu, -hv, hv, 0.35F, l);
+            }
+            Vec3 cf = c.add(n.scale(GAP));
+            frame(buffer, steel, cf, u, v, hu, hv, 0.06, 0.85F, l);
+            rect(buffer, steel, cf, u, v, -0.025, 0.025, -hv, hv, 0.75F, l);
+        }
     }
 
     // ---- the reactor ----

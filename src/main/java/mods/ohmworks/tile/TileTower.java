@@ -33,13 +33,13 @@ import net.minecraft.server.level.ServerLevel;
  * only a power plant can give; then it resonates. While it resonates it feeds every machine within
  * {@link ModSettings#towerRange} blocks without a cable, at the machine's own class, and every resonance receiver,
  * in this dimension or another. Each EU sent costs a little more: a tenth more nearby, a quarter more to another
- * dimension. It keeps its coils cold with liquid nitrogen. Without nitrogen or energy the field collapses, the winding
+ * dimension. It keeps its coils cold with liquid nitrogen, or a fifth as much liquid helium. Without coolant or energy the field collapses, the winding
  * takes a jolt, and the tower must be charged again from {@link #START}.
  */
 public class TileTower extends TileEnergy {
 
     public static final int CAPACITY = 250_000_000, START = 100_000_000;
-    public static final int UPKEEP = 1024, NITROGEN_PER_TICK = 5;
+    public static final int UPKEEP = 1024, NITROGEN_PER_TICK = 5, HELIUM_PER_TICK = 1;
     public static final double LOSS_NEAR = 0.10, LOSS_FAR = 0.25;
     private static final int RESCAN = 20, SMOOTH_TICKS = 20;
     private static final Part[] PARTS = {Part.WINDING};
@@ -70,7 +70,7 @@ public class TileTower extends TileEnergy {
     private double averageSent;
 
     public TileTower(BlockPos pos, BlockState state) {
-        super(pos, state, CAPACITY, new Slots(0, 0, 0, 0), new Tanks(1, 0, f -> f == ModFluids.liquidNitrogen),
+        super(pos, state, CAPACITY, new Slots(0, 0, 0, 0), new Tanks(1, 0, f -> f == ModFluids.liquidNitrogen || f == ModFluids.liquidHelium),
                 new MultiblockFrame(Pattern.resonanceTower()));
     }
 
@@ -95,8 +95,19 @@ public class TileTower extends TileEnergy {
     @Override
     protected void wearFromWork() {}
 
+    /** Liquid helium is five times colder to the coils than nitrogen: a fifth as much keeps them cold. */
+    private int coolantPerTick() {
+        return tanks.get(0).getFluid().getFluid() == ModFluids.liquidHelium ? HELIUM_PER_TICK : NITROGEN_PER_TICK;
+    }
+
+    /** An empty tank asks for nitrogen, the coolant most players have first. */
+    @Override
+    public net.minecraft.world.level.material.Fluid neededFluid() {
+        return tanks.get(0).isEmpty() ? ModFluids.liquidNitrogen : null;
+    }
+
     private boolean cold() {
-        return tanks.get(0).getFluidAmount() >= NITROGEN_PER_TICK;
+        return tanks.get(0).getFluidAmount() >= coolantPerTick();
     }
 
     @Override
@@ -125,7 +136,7 @@ public class TileTower extends TileEnergy {
         if (!held) {
             hold(); // after a reload
         }
-        tanks.get(0).drain(NITROGEN_PER_TICK, net.minecraftforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+        tanks.get(0).drain(coolantPerTick(), net.minecraftforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
         energy -= UPKEEP;
         if (age() % RESCAN == 0) {
             rescan();

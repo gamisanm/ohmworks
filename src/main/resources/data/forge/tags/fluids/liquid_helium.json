@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "ohmworks:liquid_helium",
+    "ohmworks:flowing_liquid_helium"
+  ]
+}

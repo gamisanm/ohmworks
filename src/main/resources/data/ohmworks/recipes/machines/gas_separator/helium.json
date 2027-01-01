@@ -1,0 +1,20 @@
+{
+  "type": "ohmworks:gas_separator",
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:methane",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:methane",
+      "amount": 900
+    },
+    {
+      "fluid": "ohmworks:helium",
+      "amount": 100
+    }
+  ],
+  "time": 200
+}

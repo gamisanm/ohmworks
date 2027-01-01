@@ -276,6 +276,24 @@ public final class Pattern {
                 new String[] {"###", "###"}).with('K', ModContent.CAPACITOR_CELL);
     }
 
+    /**
+     * The tokamak: a cryostat cube 5 by 5 by 5. In its middle layer the plasma runs round the central solenoid in a
+     * ring of eight empty blocks, walled in by a ring of eight superconducting coils (the corners and the middles of
+     * the sides) and eight breeding blanket modules between them; tungsten first wall lines the ring above and below,
+     * and the solenoid stands three coils high through the middle. The controller sits in the front of the second
+     * layer.
+     */
+    public static Pattern tokamak() {
+        String[] full = {"#####", "#####", "#####", "#####", "#####"};
+        return new Pattern(ModContent.CRYOSTAT_CASING,
+                full,
+                new String[] {"##C##", "#WWW#", "#WSW#", "#WWW#", "#####"},
+                new String[] {"SBSBS", "BAAAB", "SASAS", "BAAAB", "SBSBS"},
+                new String[] {"#####", "#WWW#", "#WSW#", "#WWW#", "#####"},
+                full).with('S', ModContent.SUPERCONDUCTING_COIL).with('B', ModContent.BREEDING_BLANKET)
+                .with('W', ModContent.FIRST_WALL);
+    }
+
     /** The gas turbine: a turbine casing cube around one rotor, with a chimney over it for the exhaust. */
     public static Pattern gasTurbine() {
         return new Pattern(ModContent.TURBINE_CASING,

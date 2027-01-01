@@ -1,0 +1,20 @@
+{
+  "type": "ohmworks:alloy_smelter",
+  "ingredients": [
+    {
+      "item": "ohmworks:lithium_carbonate",
+      "count": 1
+    },
+    {
+      "tag": "forge:dusts/titanium",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "item": "ohmworks:breeder_pebbles",
+      "count": 2
+    }
+  ],
+  "time": 300
+}

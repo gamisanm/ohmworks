@@ -36,12 +36,12 @@ public final class ModSounds {
                 "large_blast_furnace", "hot_stove", "oxygen_converter", "continuous_caster",
                 "cracker");
         map("bubble", "electrolyzer", "electrolytic_bath", "polymerizer", "desalter");
-        map("hum", "arc_furnace", "capacitor_bank", "small_transformer", "medium_transformer", "distribution_board", "substation");
+        map("hum", "arc_furnace", "capacitor_bank", "tokamak", "small_transformer", "medium_transformer", "distribution_board", "substation");
         map("turbine", "generator", "geothermal_generator", "large_generator", "dynamo", "steam_turbine",
                 "hydro_turbine", "wind_turbine", "pumped_storage", "diesel_generator", "river_turbine", "river_dam",
                 "petrol_generator", "gas_turbine");
         map("pump", "vacuum_pump", "cryogenic_plant", "steam_engine", "flue_scrubber", "remediation_station");
-        map("cryo", "cryo_cooler", "superconducting_store");
+        map("cryo", "cryo_cooler", "superconducting_store", "helium_liquefier");
         map("geiger", "nuclear_reactor");
         map("belt", "conveyor_drive");
     }

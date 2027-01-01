@@ -1,0 +1,16 @@
+{
+  "type": "ohmworks:helium_liquefier",
+  "fluid_ingredients": [
+    {
+      "fluid": "ohmworks:helium",
+      "amount": 100
+    }
+  ],
+  "fluid_results": [
+    {
+      "fluid": "ohmworks:liquid_helium",
+      "amount": 100
+    }
+  ],
+  "time": 40
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PKP",
+    "MCM",
+    "PTP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/stainless_steel"
+    },
+    "K": {
+      "item": "ohmworks:cold_box"
+    },
+    "M": {
+      "item": "ohmworks:motor"
+    },
+    "C": {
+      "item": "ohmworks:machine_casing"
+    },
+    "T": {
+      "item": "ohmworks:microcircuit"
+    }
+  },
+  "result": {
+    "item": "ohmworks:helium_liquefier",
+    "count": 1
+  }
+}

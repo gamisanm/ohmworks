@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "CSC"
+  ],
+  "key": {
+    "T": {
+      "tag": "forge:plates/tungsten"
+    },
+    "C": {
+      "tag": "forge:plates/copper"
+    },
+    "S": {
+      "tag": "forge:plates/stainless_steel"
+    }
+  },
+  "result": {
+    "item": "ohmworks:spare_divertor",
+    "count": 1
+  }
+}

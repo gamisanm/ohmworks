@@ -908,4 +908,124 @@ public final class OhmworksTests {
         helper.assertFalse(bank.isSagging(), "the bank itself sagged");
         helper.succeed();
     }
+
+    // ------------------------------------------------------------------ fusion
+
+    /** A formed tokamak with fuel and cold magnets, its plasma lit at 150 MK at full density. */
+    @javax.annotation.Nullable
+    private static mods.ohmworks.tile.TileFusion tokamak(GameTestHelper helper, boolean pebbles) {
+        TileEnergy te = build(helper, "tokamak", Pattern.tokamak());
+        if (te == null) {
+            return null;
+        }
+        mods.ohmworks.tile.TileFusion t = (mods.ohmworks.tile.TileFusion) te;
+        helper.assertTrue(t.frame.isFormed(), "not formed: " + t.frame.getProblemNeed());
+        t.tanks.fill(new FluidStack(mods.ohmworks.fluid.ModFluids.liquidHelium, 8000), IFluidHandler.FluidAction.EXECUTE);
+        t.tanks.fill(new FluidStack(mods.ohmworks.fluid.ModFluids.deuterium, 8000), IFluidHandler.FluidAction.EXECUTE);
+        t.tanks.fill(new FluidStack(mods.ohmworks.fluid.ModFluids.tritium, 100), IFluidHandler.FluidAction.EXECUTE);
+        if (pebbles) {
+            t.setPebbles(ModContent.stack("breeder_pebbles", 1));
+        }
+        t.setPlasma(150, 1);
+        return t;
+    }
+
+    /** Water in and the outputs emptied every tick, as a plant with turbines would; counts the steam. */
+    private static void serve(mods.ohmworks.tile.TileFusion t, int[] steam) {
+        t.tanks.fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 4000), IFluidHandler.FluidAction.EXECUTE);
+        for (int i = t.tanks.inputs; i < t.tanks.size(); i++) {
+            FluidStack out = t.tanks.get(i).getFluid();
+            if (out.getFluid() == mods.ohmworks.fluid.ModFluids.superheatedSteam) {
+                steam[0] += out.getAmount();
+            }
+            t.tanks.get(i).setFluid(FluidStack.EMPTY);
+        }
+    }
+
+    /** Left alone at full feed the plasma heats itself past the limit and disrupts; the divertor takes the hit. */
+    @GameTest(template = BIG, timeoutTicks = 1000)
+    public static void tokamakRunsAway(GameTestHelper helper) {
+        mods.ohmworks.tile.TileFusion t = tokamak(helper, true);
+        if (t == null) {
+            return;
+        }
+        int[] steam = {0};
+        helper.onEachTick(() -> serve(t, steam));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(t.wasDisrupted(), "still burning at " + (int) t.getTemperature() + " MK");
+            helper.assertFalse(t.isRunning(), "runs after a disruption");
+            helper.assertTrue(t.condition(mods.ohmworks.tile.Part.DIVERTOR) <= TileEnergy.INTEGRITY
+                    - mods.ohmworks.tile.TileFusion.DISRUPTION_WEAR, "divertor at " + t.condition(mods.ohmworks.tile.Part.DIVERTOR));
+            helper.assertTrue(steam[0] > 100_000, "made only " + steam[0] + " mB of steam");
+        });
+    }
+
+    /** A controller rule "bar above 80%, signal back" holds the plasma below the limit for a minute. */
+    @GameTest(template = BIG, timeoutTicks = 1400)
+    public static void tokamakHeldByController(GameTestHelper helper) {
+        mods.ohmworks.tile.TileFusion t = tokamak(helper, true);
+        if (t == null) {
+            return;
+        }
+        Direction face = t.getBlockState().getValue(BlockMachine.FACING);
+        BlockPos at = t.getBlockPos().relative(face);
+        helper.getLevel().setBlockAndUpdate(at, ModContent.CONTROLLER.defaultBlockState().setValue(BlockMachine.FACING, face));
+        mods.ohmworks.tile.TileController c = (mods.ohmworks.tile.TileController) helper.getLevel().getBlockEntity(at);
+        c.setRule(0, mods.ohmworks.tile.TileController.Sensor.ENERGY, mods.ohmworks.tile.MachineSide.BACK, true, 80,
+                mods.ohmworks.tile.TileController.Action.SIGNAL, mods.ohmworks.tile.MachineSide.BACK);
+        int[] steam = {0};
+        double[] range = {999, 0};
+        int[] seen = {0, 0, -9};
+        helper.onEachTick(() -> {
+            c.receiveEu(10);
+            seen[0] |= c.isFiring(0) ? 1 : 0;
+            seen[1] = Math.max(seen[1], helper.getLevel().getBestNeighborSignal(t.getBlockPos()));
+            seen[2] = Math.max(seen[2], c.getReading(0));
+            serve(t, steam);
+            range[0] = Math.min(range[0], t.getTemperature());
+            range[1] = Math.max(range[1], t.getTemperature());
+        });
+        helper.runAfterDelay(1200, () -> {
+            helper.assertFalse(t.wasDisrupted(), "disrupted; plasma went " + (int) range[0] + ".." + (int) range[1] + " MK; fired " + seen[0] + ", signal " + seen[1] + ", read " + seen[2] + ", energy " + c.getEnergy() + ", sensor " + mods.ohmworks.tile.TileController.sensorOf(c.guiExtra()[1]) + ", facing " + c.facing() + ", back " + c.toFacing(mods.ohmworks.tile.MachineSide.BACK) + " is " + helper.getLevel().getBlockEntity(c.getBlockPos().relative(c.toFacing(mods.ohmworks.tile.MachineSide.BACK))) + ", same " + (helper.getLevel().getBlockEntity(c.getBlockPos()) == c));
+            helper.assertTrue(t.isRunning(), "went out; plasma went " + (int) range[0] + ".." + (int) range[1] + " MK");
+            helper.assertTrue(range[0] > mods.ohmworks.tile.TileFusion.IGNITION, "fell to " + (int) range[0] + " MK");
+            helper.assertTrue(steam[0] > 1_000_000, "made only " + steam[0] + " mB of steam");
+            helper.succeed();
+        });
+    }
+
+    /** The blanket turns a lithium pebble into more tritium than the burn takes, into the tokamak's own tank. */
+    @GameTest(template = BIG, timeoutTicks = 400)
+    public static void tokamakBreedsTritium(GameTestHelper helper) {
+        mods.ohmworks.tile.TileFusion t = tokamak(helper, true);
+        if (t == null) {
+            return;
+        }
+        int[] steam = {0};
+        helper.onEachTick(() -> serve(t, steam));
+        helper.runAfterDelay(200, () -> {
+            helper.assertTrue(t.getPebbles().isEmpty(), "the pebble was not used");
+            int tritium = t.tanks.amountOf(new FluidStack(mods.ohmworks.fluid.ModFluids.tritium, 1));
+            helper.assertTrue(tritium > 100, "tritium fell to " + tritium);
+            helper.succeed();
+        });
+    }
+
+    /** Without liquid helium the magnets quench: the plasma is lost and the winding takes a jolt. */
+    @GameTest(template = BIG, timeoutTicks = 100)
+    public static void tokamakQuench(GameTestHelper helper) {
+        mods.ohmworks.tile.TileFusion t = tokamak(helper, false);
+        if (t == null) {
+            return;
+        }
+        for (int i = 0; i < t.tanks.inputs; i++) {
+            if (t.tanks.get(i).getFluid().getFluid() == mods.ohmworks.fluid.ModFluids.liquidHelium) {
+                t.tanks.get(i).setFluid(FluidStack.EMPTY);
+            }
+        }
+        helper.succeedWhen(() -> {
+            helper.assertTrue(t.wasDisrupted(), "no quench");
+            helper.assertTrue(t.condition(mods.ohmworks.tile.Part.WINDING) < TileEnergy.INTEGRITY, "winding untouched");
+        });
+    }
 }

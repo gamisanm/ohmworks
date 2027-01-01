@@ -85,7 +85,8 @@ public final class ClientEvents {
         if (sample instanceof TileTransferArm) {
             return context -> (net.minecraft.client.renderer.blockentity.BlockEntityRenderer) new ArmRenderer();
         }
-        if (sample instanceof mods.ohmworks.tile.TileReactor || sample instanceof mods.ohmworks.tile.TileTurbine.Steam) {
+        if (sample instanceof mods.ohmworks.tile.TileReactor || sample instanceof mods.ohmworks.tile.TileTurbine.Steam
+                || sample instanceof mods.ohmworks.tile.TileFusion) {
             return context -> new FormedRenderer();
         }
         if (sample instanceof mods.ohmworks.tile.TileTankValve) {

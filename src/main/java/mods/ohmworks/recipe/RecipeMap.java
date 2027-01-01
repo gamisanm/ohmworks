@@ -90,6 +90,8 @@ public class RecipeMap {
     public static final RecipeMap ROLLING_MILL = new RecipeMap("rolling_mill", 1, 1, 128).circuits();
     /** Billets pierced and rolled into pipe. */
     public static final RecipeMap PIPE_MILL = new RecipeMap("pipe_mill", 1, 1, 64).circuits();
+    /** 3.0 fusion: helium cooled and expanded until it is liquid, for the tokamak's magnets. */
+    public static final RecipeMap HELIUM_LIQUEFIER = new RecipeMap("helium_liquefier", 0, 0, 1024).fluids(1, 1);
     /** 1.18: crops on water and fertilizer, the seed given back. */
     public static final RecipeMap HYDROPONICS = new RecipeMap("hydroponics", 2, 3, 8).fluids(1, 0);
     public static final RecipeMap ELECTROLYTIC_BATH = new RecipeMap("electrolytic_bath", 2, 1, 64).fluids(1, 0);

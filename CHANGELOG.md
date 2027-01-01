@@ -81,6 +81,29 @@
   paying 256 FE a tick, so the machines run on. It steadies the grid but does not store energy for it.
 - The handbook has a new chain, "Steelworks".
 
+**Fusion**
+- Tokamak (class V multiblock, a cryostat cube 5×5×5): a power plant you have to run.
+  - To start it needs cold magnets (liquid helium), deuterium and 20M EU in its buffer. A weak grid can still start
+    it by filling the buffer first.
+  - Past 100 MK the plasma heats itself and keeps climbing; past 200 MK it disrupts. Nothing explodes, but the
+    divertor wears hard and the start is lost.
+  - A redstone signal into the controller cuts the fuel feed. A controller rule "bar above 80%, signal" holds the
+    plasma by itself.
+  - Tritium gives four times the power. The breeding blanket makes it from lithium pebbles, a little more than the
+    burn uses.
+  - Its heat boils water into superheated steam for the steam turbines. The divertor is its wearing part.
+  - Assembled, it shows the plasma through windows in its blankets.
+- Helium liquefier (class IV): helium into liquid helium.
+- New sources:
+  - the electrolyzer splits heavy water into deuterium;
+  - the gas separator takes helium out of methane;
+  - the alloy smelter makes lithium pebbles from lithium carbonate and titanium.
+- The resonance tower also runs on liquid helium, using a fifth as much as nitrogen.
+- The controller's "Energy" sensor is now called "Bar": it reads the machine's bar, which for the reactor and the
+  tokamak is heat.
+- JEI shows the structures of the new multiblocks of 3.0.
+- The handbook has a new chain, "Fusion".
+
 ## [2.5.0] — Minecraft 1.20.1
 Shafts and belts get a real look, machines say why they stand still, assembled turbines and reactors show
 their insides, and a round of fixes found while playing.

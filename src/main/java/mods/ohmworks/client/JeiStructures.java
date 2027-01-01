@@ -66,7 +66,17 @@ final class JeiStructures {
                 new Wrapper(ModContent.RESONANCE_TOWER, Pattern.resonanceTower()),
                 new Wrapper(ModContent.OIL_DERRICK, Pattern.derrick()),
                 new Wrapper(ModContent.DISTILLATION_COLUMN, Pattern.distillationColumn()),
-                new Wrapper(ModContent.ORE_DRILL, Pattern.oreDrill()));
+                new Wrapper(ModContent.ORE_DRILL, Pattern.oreDrill()),
+                new Wrapper(ModContent.GAS_TURBINE, Pattern.gasTurbine()),
+                new Wrapper(ModContent.FLARE_STACK, Pattern.flareStack()),
+                new Wrapper(ModContent.COKE_OVEN, Pattern.cokeOven()),
+                new Wrapper(ModContent.LARGE_BLAST_FURNACE, Pattern.largeBlastFurnace()),
+                new Wrapper(ModContent.OXYGEN_CONVERTER, Pattern.oxygenConverter()),
+                new Wrapper(ModContent.ARC_FURNACE, Pattern.arcFurnace()),
+                new Wrapper(ModContent.CONTINUOUS_CASTER, Pattern.continuousCaster()),
+                new Wrapper(ModContent.ROLLING_MILL, Pattern.rollingMill()),
+                new Wrapper(ModContent.CAPACITOR_BANK, Pattern.capacitorBank()),
+                new Wrapper(ModContent.TOKAMAK, Pattern.tokamak()));
     }
 
     static List<ItemStack> hatches() {

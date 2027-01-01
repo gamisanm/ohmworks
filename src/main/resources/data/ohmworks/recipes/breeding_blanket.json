@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SLS",
+    "BLB",
+    "SLS"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:plates/stainless_steel"
+    },
+    "L": {
+      "item": "ohmworks:lithium_carbonate"
+    },
+    "B": {
+      "item": "ohmworks:boiler_tubes"
+    }
+  },
+  "result": {
+    "item": "ohmworks:breeding_blanket",
+    "count": 2
+  }
+}

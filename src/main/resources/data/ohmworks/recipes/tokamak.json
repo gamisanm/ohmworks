@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BMB",
+    "WCW",
+    "SMS"
+  ],
+  "key": {
+    "B": {
+      "item": "ohmworks:steel_beam"
+    },
+    "M": {
+      "item": "ohmworks:microcircuit"
+    },
+    "W": {
+      "item": "ohmworks:first_wall"
+    },
+    "C": {
+      "item": "ohmworks:cryostat_casing"
+    },
+    "S": {
+      "item": "ohmworks:superconducting_coil"
+    }
+  },
+  "result": {
+    "item": "ohmworks:tokamak",
+    "count": 1
+  }
+}

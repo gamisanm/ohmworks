@@ -659,6 +659,14 @@ public abstract class TileProcessor extends TileEnergy {
     }
 
     /** The pipe mill: billets pierced and rolled into trunk pipe or plain fluid pipe. Class III. */
+    /** The helium liquefier: helium gas in, liquid helium out, at class IV. Its compressor is the drive that wears. */
+    public static class HeliumLiquefier extends TileProcessor {
+        public HeliumLiquefier(BlockPos pos, BlockState state) {
+            super(pos, state, RecipeMap.HELIUM_LIQUEFIER, Part.DRIVE);
+            ownClass = mods.ohmworks.energy.PowerClass.IV;
+        }
+    }
+
     public static class PipeMill extends TileProcessor {
         public PipeMill(BlockPos pos, BlockState state) {
             super(pos, state, RecipeMap.PIPE_MILL, Part.DRIVE);

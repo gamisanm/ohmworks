@@ -48,7 +48,7 @@ FAMILY = {
     'fan': ['generator', 'geothermal_generator', 'diesel_generator', 'petrol_generator', 'gas_turbine', 'fuel_cell', 'dynamo', 'flue_scrubber'],
     'pipe': ['ore_washer', 'electrolyzer', 'chemical_reactor', 'electrolytic_bath', 'refinery', 'cracker', 'polymerizer',
              'desalter', 'evaporator', 'hydrotreater', 'gas_separator', 'coker', 'vacuum_distiller', 'flare_stack', 'pumping_station', 'pipeline_terminal',
-             'remediation_station', 'hydroponics', 'gas_holder', 'cryo_cooler', 'vacuum_pump'],
+             'remediation_station', 'hydroponics', 'gas_holder', 'cryo_cooler', 'vacuum_pump', 'helium_liquefier'],
     'terminal': ['battery_box', 'energy_cell', 'small_transformer', 'medium_transformer', 'resonance_receiver',
                  'wind_turbine', 'river_turbine', 'capacitor_bank'],
     'clean': ['assembler', 'controller'],

@@ -160,6 +160,12 @@
         "ohmworks:pipe_mill",
         "ohmworks:capacitor_cell",
         "ohmworks:capacitor_bank",
+        "ohmworks:helium_liquefier",
+        "ohmworks:first_wall",
+        "ohmworks:breeding_blanket",
+        "ohmworks:tokamak",
+        "ohmworks:breeder_pebbles",
+        "ohmworks:spare_divertor",
         "ohmworks:coke",
         "ohmworks:pig_iron",
         "ohmworks:slag",
@@ -437,6 +443,8 @@
         "rolling_mill",
         "pipe_mill",
         "capacitor_bank",
+        "helium_liquefier",
+        "tokamak",
         "polymerizer",
         "remediation_station",
         "extruder",
@@ -767,6 +775,42 @@
         {
           "step": "map:bender/steel_casing_coil",
           "note": "Рулон гнётся в восемь стальных корпусов."
+        }
+      ]
+    },
+    {
+      "id": "fusion",
+      "icon": "ohmworks:tokamak",
+      "title": "Термоядерный синтез",
+      "text": [
+        "Токамак — самая мощная электростанция класса V и самая требовательная: её нужно вести. Магнитам нужен жидкий гелий, топливо — дейтерий из тяжёлой воды и тритий, который он сам нарабатывает из лития.",
+        "Запуск берёт 20 млн EU из буфера: заполните его от сильной сети или медленно от слабой. Зажжённая плазма разгоняется сама; выше 200 МК она срывается. Держите её сигналом редстоуна в контроллер или правилом контроллера «шкала выше 80% — сигнал».",
+        "Гелий, который выкипает из магнитов, и гелиевая зола горения выходят газом: снова сожмите его в жидкость. Лишний жидкий гелий охлаждает резонансную башню впятеро дольше азота."
+      ],
+      "steps": [
+        {
+          "step": "map:electrolyzer/heavy_water",
+          "note": "Тяжёлая вода в дейтерий."
+        },
+        {
+          "step": "map:evaporator/brine",
+          "note": "Карбонат лития из рассола обессоливателя."
+        },
+        {
+          "step": "map:alloy_smelter/breeder_pebbles",
+          "note": "С титаном в литиевые таблетки для бланкета."
+        },
+        {
+          "step": "map:gas_separator/helium",
+          "note": "В природном газе есть немного гелия."
+        },
+        {
+          "step": "map:helium_liquefier/helium",
+          "note": "Жидкий гелий для магнитов."
+        },
+        {
+          "step": "use:tokamak:fluid:ohmworks:deuterium",
+          "note": "Токамак: пар для турбин."
         }
       ]
     },
