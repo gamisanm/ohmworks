@@ -20,6 +20,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 import mods.ohmworks.ModContent;
+import mods.ohmworks.energy.PowerClass;
 import mods.ohmworks.recipe.Recipe;
 import mods.ohmworks.recipe.RecipeMap;
 import mods.ohmworks.tile.Part;
@@ -184,7 +185,7 @@ public class GuiHandbook extends Screen {
                         e.group = group.get("title").getAsString();
                         e.icon = new ItemStack(block);
                         e.title = e.icon.getHoverName().getString();
-                        e.text.add(I18n.get("tile." + Ohmworks.MOD_ID + "." + name + ".desc"));
+                        e.text.add(I18n.get("block." + Ohmworks.MOD_ID + "." + name + ".desc"));
                         add(e);
                         machineByItem.put(e.icon.getItem(), e);
                     }
@@ -545,6 +546,8 @@ public class GuiHandbook extends Screen {
             previous = paragraph;
             if (paragraph.startsWith("@flow ")) {
                 out.add(new Flow(paragraph.substring(6)));
+            } else if (paragraph.startsWith("@calc ")) {
+                out.add(new Calc(paragraph.substring(6).trim()));
             } else if (paragraph.startsWith("# ")) {
                 for (String line : fontRenderer.listFormattedStringToWidth("\u00a7l" + paragraph.substring(2), pageWidth())) {
                     out.add(new Text("\u00a7l" + line.replace("\u00a7l", ""), HEAD));
@@ -837,6 +840,215 @@ public class GuiHandbook extends Screen {
                 if (i + 1 < stacks.size()) {
                     fontRenderer.drawString("\u2192", sx + 20, y + 6, HEAD);
                 }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ calculators
+
+    /** What the calculators are set to, kept while the game runs. */
+    private static int calcMachine, calcCount = 4, calcGenerator, calcWay, calcLength = 100, calcSent = 256,
+            calcSource, calcSources = 1;
+
+    /** Generators for the power calculator, with what each gives at full, in EU/t. */
+    private static final String[] GENERATORS = {"generator", "dynamo", "geothermal_generator", "fuel_cell", "diesel_generator",
+            "large_generator", "petrol_generator", "gas_turbine", "steam_turbine"};
+    private static final int[] GENERATOR_EU = {10, 10, 20, 30, 96, 100, 128,
+            mods.ohmworks.tile.TileTurbine.Gas.OUTPUT, mods.ohmworks.tile.TileTurbine.Steam.OUTPUT};
+    private static final String[] CABLES = {"copper_cable", "insulated_copper_cable", "gold_cable", "insulated_gold_cable",
+            "electrum_cable", "insulated_aluminium_cable", "superconducting_cable"};
+    /** Steam sources: what each makes at full, in mB a tick, and whether it is superheated. */
+    private static final String[] SOURCES = {"boiler", "high_pressure_boiler", "nuclear_reactor"};
+    private static final int[] SOURCE_MB = {mods.ohmworks.tile.TileBoiler.STEAM, mods.ohmworks.tile.TileHpBoiler.STEAM,
+            mods.ohmworks.tile.TileReactor.RODS * mods.ohmworks.tile.TileReactor.ROD_STEAM};
+    /** Machines with recipes, for the power calculator: icon, the most EU/t a recipe takes, the highest tier. */
+    private static List<Object[]> calcMachines;
+
+    private static List<Object[]> calcMachines() {
+        if (calcMachines == null || calcMachines.isEmpty()) {
+            calcMachines = new ArrayList<>();
+            for (Map.Entry<String, RecipeMap> m : RecipeMap.ALL.entrySet()) {
+                Block block = block(m.getKey());
+                int eut = 0, tier = 1;
+                for (Recipe r : m.getValue().list()) {
+                    eut = Math.max(eut, r.eut);
+                    tier = Math.max(tier, r.tier);
+                }
+                if (block != null && eut > 0) {
+                    calcMachines.add(new Object[] {new ItemStack(block), eut, tier});
+                }
+            }
+        }
+        return calcMachines;
+    }
+
+    private static ItemStack own(String name) {
+        return stack(Ohmworks.MOD_ID + ":" + name);
+    }
+
+    private static int fe(long eu) {
+        return (int) Math.min(Integer.MAX_VALUE, eu * mods.ohmworks.ModSettings.FE_PER_UNIT);
+    }
+
+    private static String number(long n) {
+        return String.format(Locale.ROOT, "%,d", n).replace(',', ' ');
+    }
+
+    private static int wrap(int value, int size) {
+        return ((value % size) + size) % size;
+    }
+
+    /** Steps a count: one, or ten with shift held. */
+    private static int step(int value, int sign, int min, int max) {
+        return Math.max(min, Math.min(max, value + sign * (Screen.hasShiftDown() ? 10 : 1)));
+    }
+
+    /**
+     * A calculator: rows of settings, each with arrows, and the answer under them, worked out as it is drawn.
+     * "power": machines, how many, a generator: how much they draw, the class, how many generators, the cable.
+     * "line": a cable or a line at a class, a length, the power sent: what is lost and what arrives.
+     * "steam": a steam source and how many: the steam, and what it drives.
+     */
+    private final class Calc extends El {
+        static final int ROW = 18;
+        final String kind;
+
+        Calc(String kind) {
+            this.kind = kind;
+            h = "line".equals(kind) ? 3 * ROW + 4 + 3 * LINE : ("power".equals(kind) ? 3 : 2) * ROW + 4 + 4 * LINE;
+        }
+
+        boolean valid() {
+            return "power".equals(kind) || "line".equals(kind) || "steam".equals(kind);
+        }
+
+        private void row(int x, int y, String label, ItemStack icon, String value, Runnable down, Runnable up) {
+            fontRenderer.drawString(label, x, y + 5, MUTED);
+            int vx = x + 62;
+            if (!icon.isEmpty()) {
+                item(icon, vx, y);
+                hit(icon, vx, y);
+                vx += 18;
+            }
+            int room = x + pageWidth() - 28 - vx;
+            fontRenderer.drawString(fontRenderer.trimStringToWidth(value, room), vx, y + 5, INK);
+            arrow("<", x + pageWidth() - 24, y + 5, true, mouseX, mouseY, down);
+            arrow(">", x + pageWidth() - 10, y + 5, true, mouseX, mouseY, up);
+        }
+
+        private void answer(int x, int y, int line, String text, int color) {
+            fontRenderer.drawString(fontRenderer.trimStringToWidth(text, pageWidth()), x, y + line * LINE, color);
+        }
+
+        @Override
+        void draw(int x, int y, int mx, int my) {
+            switch (kind) {
+                case "power":
+                    drawPower(x, y);
+                    break;
+                case "line":
+                    drawLine(x, y);
+                    break;
+                case "steam":
+                    drawSteam(x, y);
+                    break;
+                default:
+            }
+        }
+
+        private void drawPower(int x, int y) {
+            List<Object[]> machines = calcMachines();
+            if (machines.isEmpty()) {
+                return;
+            }
+            calcMachine = wrap(calcMachine, machines.size());
+            Object[] m = machines.get(calcMachine);
+            ItemStack icon = (ItemStack) m[0];
+            row(x, y, I18n.get("gui.ohmworks.calc.machine"), icon, icon.getHoverName().getString(),
+                    () -> calcMachine--, () -> calcMachine++);
+            row(x, y + ROW, I18n.get("gui.ohmworks.calc.count"), ItemStack.EMPTY, String.valueOf(calcCount),
+                    () -> calcCount = step(calcCount, -1, 1, 256), () -> calcCount = step(calcCount, 1, 1, 256));
+            calcGenerator = wrap(calcGenerator, GENERATORS.length);
+            ItemStack gen = own(GENERATORS[calcGenerator]);
+            row(x, y + 2 * ROW, I18n.get("gui.ohmworks.calc.generator"), gen,
+                    gen.getHoverName().getString() + " " + number(fe(GENERATOR_EU[calcGenerator])),
+                    () -> calcGenerator--, () -> calcGenerator++);
+            long eu = (long) calcCount * (Integer) m[1];
+            int tier = Math.min(PowerClass.values().length, (Integer) m[2]);
+            int top = y + 3 * ROW + 4;
+            answer(x, top, 0, I18n.get("gui.ohmworks.calc.draws", number(fe(eu))), INK);
+            answer(x, top, 1, I18n.get("gui.ohmworks.calc.needs_class", I18n.get(PowerClass.values()[tier - 1].translationKey())), INK);
+            answer(x, top, 2, I18n.get("gui.ohmworks.calc.generators", number((eu + GENERATOR_EU[calcGenerator] - 1) / GENERATOR_EU[calcGenerator])), INK);
+            String cable = null;
+            for (String c : CABLES) {
+                Block b = block(c);
+                if (b instanceof mods.ohmworks.block.BlockCable bc && bc.limit >= eu) {
+                    cable = new ItemStack(b).getHoverName().getString();
+                    break;
+                }
+            }
+            answer(x, top, 3, cable == null ? I18n.get("gui.ohmworks.calc.no_cable") : I18n.get("gui.ohmworks.calc.cable", cable),
+                    cable == null ? 0xFFB03020 : INK);
+        }
+
+        private void drawLine(int x, int y) {
+            int ways = CABLES.length + PowerClass.values().length;
+            calcWay = wrap(calcWay, ways);
+            boolean cable = calcWay < CABLES.length;
+            PowerClass lineClass = cable ? null : PowerClass.values()[calcWay - CABLES.length];
+            ItemStack icon = cable ? own(CABLES[calcWay]) : own("line_wire");
+            String name = cable ? icon.getHoverName().getString()
+                    : I18n.get("gui.ohmworks.calc.line_class", I18n.get(lineClass.translationKey()));
+            row(x, y, I18n.get("gui.ohmworks.calc.way"), icon, name, () -> calcWay--, () -> calcWay++);
+            row(x, y + ROW, I18n.get("gui.ohmworks.calc.length"), ItemStack.EMPTY, I18n.get("gui.ohmworks.calc.blocks", calcLength),
+                    () -> calcLength = Math.max(1, calcLength - (Screen.hasShiftDown() ? 100 : 10)),
+                    () -> calcLength = Math.min(10000, calcLength + (Screen.hasShiftDown() ? 100 : 10)));
+            row(x, y + 2 * ROW, I18n.get("gui.ohmworks.calc.sent"), ItemStack.EMPTY, number(fe(calcSent)) + " FE/t",
+                    () -> calcSent = Math.max(8, calcSent / 2), () -> calcSent = Math.min(1 << 20, calcSent * 2));
+            int permille;
+            String warning = null;
+            if (cable) {
+                Block b = block(CABLES[calcWay]);
+                mods.ohmworks.block.BlockCable bc = b instanceof mods.ohmworks.block.BlockCable c ? c : null;
+                permille = bc == null ? 0 : (int) Math.min(1000, (long) bc.loss * calcLength);
+                if (bc != null && calcSent > bc.limit) {
+                    warning = I18n.get("gui.ohmworks.calc.burns", number(fe(bc.limit)));
+                }
+            } else {
+                permille = Math.min(1000, mods.ohmworks.energy.EnergyNet.lineLoss(calcLength, lineClass));
+                if (calcSent > lineClass.limit) {
+                    warning = I18n.get("gui.ohmworks.calc.step_up", I18n.get(lineClass.translationKey()));
+                }
+            }
+            int top = y + 3 * ROW + 4;
+            answer(x, top, 0, I18n.get("gui.ohmworks.calc.lost", String.format(Locale.ROOT, "%.1f", permille / 10.0)), INK);
+            answer(x, top, 1, I18n.get("gui.ohmworks.calc.arrives", number(Math.round(fe(calcSent) * (1000 - permille) / 1000.0))), INK);
+            answer(x, top, 2, warning == null ? I18n.get("gui.ohmworks.calc.carries") : warning, warning == null ? 0xFF3F7F2F : 0xFFB03020);
+        }
+
+        private void drawSteam(int x, int y) {
+            calcSource = wrap(calcSource, SOURCES.length);
+            ItemStack icon = own(SOURCES[calcSource]);
+            row(x, y, I18n.get("gui.ohmworks.calc.source"), icon, icon.getHoverName().getString(),
+                    () -> calcSource--, () -> calcSource++);
+            row(x, y + ROW, I18n.get("gui.ohmworks.calc.count"), ItemStack.EMPTY, String.valueOf(calcSources),
+                    () -> calcSources = step(calcSources, -1, 1, 64), () -> calcSources = step(calcSources, 1, 1, 64));
+            long mb = (long) SOURCE_MB[calcSource] * calcSources;
+            int top = y + 2 * ROW + 4;
+            boolean superheated = calcSource > 0;
+            answer(x, top, 0, I18n.get(superheated ? "gui.ohmworks.calc.superheated" : "gui.ohmworks.calc.steam", number(mb)), INK);
+            if (superheated) {
+                int perTurbine = mods.ohmworks.tile.TileTurbine.Steam.OUTPUT / mods.ohmworks.tile.TileTurbine.Steam.EU_PER_MB;
+                answer(x, top, 1, I18n.get("gui.ohmworks.calc.turbines", String.format(Locale.ROOT, "%.1f", mb / (double) perTurbine)), INK);
+                answer(x, top, 2, I18n.get("gui.ohmworks.calc.power", number(fe(mb * mods.ohmworks.tile.TileTurbine.Steam.EU_PER_MB))), INK);
+                answer(x, top, 3, I18n.get("gui.ohmworks.calc.power_cooled",
+                        number(fe(mb * mods.ohmworks.tile.TileTurbine.Steam.EU_PER_MB_COOLED))), MUTED);
+            } else {
+                int perEngine = mods.ohmworks.tile.TileSteamEngine.MAX * mods.ohmworks.tile.TileSteamEngine.STEAM_PER_RU;
+                long ru = mb / mods.ohmworks.tile.TileSteamEngine.STEAM_PER_RU;
+                answer(x, top, 1, I18n.get("gui.ohmworks.calc.engines", String.format(Locale.ROOT, "%.1f", mb / (double) perEngine)), INK);
+                answer(x, top, 2, I18n.get("gui.ohmworks.calc.rotation", number(ru)), INK);
+                answer(x, top, 3, I18n.get("gui.ohmworks.calc.dynamos", number(fe(ru / 2))), MUTED);
             }
         }
     }
@@ -1452,6 +1664,43 @@ public class GuiHandbook extends Screen {
         returnTo = back;
     }
 
+    /**
+     * Opens the page of an item: a machine's own page, else the first chapter that shows it, else a search for its
+     * name. With a screen, the book goes back to it on close.
+     */
+    public static void showFor(ItemStack stack, @javax.annotation.Nullable Screen back) {
+        GuiHandbook probe = new GuiHandbook();
+        String key = pageOf(probe, stack);
+        if (key != null) {
+            show(key, 0, "");
+        } else {
+            show(current, page, stack.getHoverName().getString());
+        }
+        returnTo = back;
+    }
+
+    @javax.annotation.Nullable
+    private static String pageOf(GuiHandbook gui, ItemStack stack) {
+        Entry machine = gui.machineByItem.get(stack.getItem());
+        if (machine != null) {
+            return machine.key;
+        }
+        for (Entry e : gui.entries) {
+            for (ItemStack s : e.items) {
+                if (s.getItem() == stack.getItem()) {
+                    return e.key;
+                }
+            }
+        }
+        return null;
+    }
+
+    /** For the self test: the page an item opens, or "search". */
+    public static String pageFor(ItemStack stack) {
+        String key = pageOf(new GuiHandbook(), stack);
+        return key == null ? "search" : key;
+    }
+
     /** Whether the book has this page, so a screen knows a click would open something. */
     public static boolean hasPage(String key) {
         String lang = Minecraft.getInstance().getLanguageManager().getSelected();
@@ -1517,6 +1766,9 @@ public class GuiHandbook extends Screen {
                     }
                     if (el instanceof Step) {
                         steps++;
+                    }
+                    if (el instanceof Calc && !((Calc) el).valid()) {
+                        problems.add(e.key + " unknown calculator " + ((Calc) el).kind);
                     }
                     if (el instanceof Flow && !((Flow) el).valid()) {
                         problems.add(e.key + " diagram has an unknown item or is too wide");

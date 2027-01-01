@@ -116,6 +116,13 @@
 - Why it stands: a page for every reason a machine can stop. Click the line at the bottom of a machine's window
   (the reason, a sag, a broken part or a controller stop) to open its page; closing the book takes you back to the
   machine.
+- Calculators in the book: a power budget (a machine, how many, a generator: the draw, the class, how many
+  generators, which cable), line losses (a cable or a power line of a class, its length, the power sent: what is lost
+  and what arrives, and whether it burns) and steam (boilers or reactors: the steam and what it drives).
+- The handbook key, H by default: over an item in any inventory or in JEI it opens that item's page and comes back to
+  the screen on close; looking at a block it opens the block's page. Jade names the key under a machine.
+- Fixed: the machine pages of the book showed a raw key instead of the machine's description (since 2.4.0).
+- The tokamak and the helium liquefier moved to the eras of their class in the book: Grid and Power Plant.
 
 ## [2.5.0] — Minecraft 1.20.1
 Shafts and belts get a real look, machines say why they stand still, assembled turbines and reactors show

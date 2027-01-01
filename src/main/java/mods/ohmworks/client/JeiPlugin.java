@@ -386,4 +386,24 @@ public class JeiPlugin implements IModPlugin {
             this.recipe = recipe;
         }
     }
+
+    /** The item under the mouse in JEI's list, bookmarks or a recipe page, or empty. */
+    public static ItemStack hoveredItem() {
+        if (runtime == null) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack s = runtime.getIngredientListOverlay().getIngredientUnderMouse(VanillaTypes.ITEM_STACK);
+        if (s == null) {
+            s = runtime.getBookmarkOverlay().getIngredientUnderMouse(VanillaTypes.ITEM_STACK);
+        }
+        if (s == null) {
+            s = runtime.getRecipesGui().getIngredientUnderMouse(VanillaTypes.ITEM_STACK).orElse(null);
+        }
+        return s == null ? ItemStack.EMPTY : s;
+    }
+
+    /** Whether JEI's search field has the keyboard, so a letter is typing, not a key. */
+    public static boolean typing() {
+        return runtime != null && runtime.getIngredientListOverlay().hasKeyboardFocus();
+    }
 }

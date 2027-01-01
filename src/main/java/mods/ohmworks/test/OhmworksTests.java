@@ -1066,6 +1066,34 @@ public final class OhmworksTests {
         helper.succeed();
     }
 
+    /** Every machine page of the handbook has its description in both languages, under the key the book reads. */
+    @GameTest(template = EMPTY)
+    public static void machinePagesHaveText(GameTestHelper helper) {
+        for (String lang : new String[] {"en_us", "ru_ru"}) {
+            try (java.io.InputStream book = OhmworksTests.class.getResourceAsStream("/assets/ohmworks/handbook/" + lang + ".json");
+                 java.io.InputStream words = OhmworksTests.class.getResourceAsStream("/assets/ohmworks/lang/" + lang + ".json")) {
+                helper.assertTrue(book != null && words != null, "no handbook or lang " + lang);
+                var root = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(book,
+                        java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+                var text = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(words,
+                        java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+                List<String> missing = new ArrayList<>();
+                for (var g : root.getAsJsonArray("machines")) {
+                    for (var m : g.getAsJsonObject().getAsJsonArray("machines")) {
+                        String key = "block.ohmworks." + m.getAsString() + ".desc";
+                        if (!text.has(key)) {
+                            missing.add(m.getAsString());
+                        }
+                    }
+                }
+                helper.assertTrue(missing.isEmpty(), lang + ": machines without a description: " + missing);
+            } catch (java.io.IOException e) {
+                helper.fail(e.toString());
+            }
+        }
+        helper.succeed();
+    }
+
     /**
      * Every reason a machine can stand still has a "why" page, and so have the other warnings the window links; every
      * icon and diagram item exists; both languages have the same pages with the same diagrams.
@@ -1093,6 +1121,11 @@ public final class OhmworksTests {
                                 helper.assertTrue(net.minecraftforge.registries.ForgeRegistries.ITEMS.containsKey(id),
                                         lang + ": diagram item " + id + " in " + s);
                             }
+                            s.append(' ').append(text);
+                        }
+                        if (text.startsWith("@calc ")) {
+                            helper.assertTrue(java.util.List.of("power", "line", "steam").contains(text.substring(6).trim()),
+                                    lang + ": unknown calculator " + text);
                             s.append(' ').append(text);
                         }
                     }

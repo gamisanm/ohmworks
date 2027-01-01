@@ -79,6 +79,10 @@ public class JadePlugin implements IWailaPlugin {
                 tooltip.add(Component.translatable("gui.ohmworks.class", Component.translatable(data.getString("Class")))
                         .withStyle(ChatFormatting.GRAY));
             }
+            if (!mods.ohmworks.client.HandbookKey.KEY.isUnbound()) {
+                tooltip.add(Component.translatable("jade.ohmworks.handbook_key", mods.ohmworks.client.HandbookKey.KEY.getTranslatedKeyMessage())
+                        .withStyle(ChatFormatting.DARK_GRAY));
+            }
         }
 
         @Override

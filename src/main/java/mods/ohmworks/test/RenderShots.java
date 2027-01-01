@@ -102,19 +102,24 @@ public final class RenderShots {
             server.execute(() -> openMachine(server));
         }
         if (ticks == 370) {
-            Screenshot.grab(mc.gameDirectory, "shot_machine.png", mc.getMainRenderTarget(), m -> { });
-            if (mc.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> s) {
-                s.mouseClicked(s.getGuiLeft() + 12, s.getGuiTop() + 75, 0);
+            mc.getToasts().clear();
+            for (String line : mods.ohmworks.client.GuiHandbook.audit()) {
+                System.out.println("HANDBOOK AUDIT: " + line);
             }
+            mods.ohmworks.client.GuiHandbook.show("topic:calc_power", 0, "");
         }
         if (ticks == 420) {
             Screenshot.grab(mc.gameDirectory, "shot_gui.png", mc.getMainRenderTarget(), m -> { });
-            mc.screen.onClose();
+            mods.ohmworks.client.GuiHandbook.show("topic:calc_steam", 0, "");
         }
         if (ticks == 435) {
             Screenshot.grab(mc.gameDirectory, "shot_back.png", mc.getMainRenderTarget(), m -> { });
+            mods.ohmworks.client.GuiHandbook.showFor(new net.minecraft.world.item.ItemStack(ModContent.TOKAMAK), null);
         }
-        if (ticks == 450) {
+        if (ticks == 445) {
+            Screenshot.grab(mc.gameDirectory, "shot_machine.png", mc.getMainRenderTarget(), m -> { });
+        }
+        if (ticks == 460) {
             mc.stop();
         }
     }

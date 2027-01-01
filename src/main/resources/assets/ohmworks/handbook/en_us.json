@@ -443,8 +443,6 @@
         "rolling_mill",
         "pipe_mill",
         "capacitor_bank",
-        "helium_liquefier",
-        "tokamak",
         "polymerizer",
         "remediation_station",
         "extruder",
@@ -466,7 +464,8 @@
         "photolithograph",
         "heat_exchanger",
         "cooling_tower",
-        "pumped_storage"
+        "pumped_storage",
+        "helium_liquefier"
       ]
     },
     {
@@ -476,7 +475,8 @@
         "cryo_cooler",
         "battery_array",
         "superconducting_store",
-        "dispatcher"
+        "dispatcher",
+        "tokamak"
       ]
     },
     {
@@ -784,7 +784,7 @@
       "title": "Fusion",
       "text": [
         "The tokamak is the most powerful plant of class V, and the most demanding: it has to be run. Its magnets need liquid helium, its fuel is deuterium from heavy water and tritium it breeds itself from lithium.",
-        "A start takes 20M EU from its buffer: fill it from a strong grid, or slowly from a weak one. Once lit, the plasma climbs by itself; past 200 MK it disrupts. Hold it with a redstone signal into the controller, or with a controller rule \"bar above 80%, signal\".",
+        "A start takes 80M FE from its buffer: fill it from a strong grid, or slowly from a weak one. Once lit, the plasma climbs by itself; past 200 MK it disrupts. Hold it with a redstone signal into the controller, or with a controller rule \"bar above 80%, signal\".",
         "The helium the magnets boil off, and the helium ash of the burn, come out as gas: liquefy it again. Surplus liquid helium cools the resonance tower five times as long as nitrogen."
       ],
       "steps": [
@@ -1014,7 +1014,7 @@
           "check": "ohmworks:generator",
           "icon": "ohmworks:generator",
           "title": "A generator",
-          "text": "Burns fuel straight into EU: no boiler, no shaft. Now the shop era begins."
+          "text": "Burns fuel straight into electricity: no boiler, no shaft. Now the shop era begins."
         }
       ]
     },
@@ -1195,7 +1195,7 @@
       "icon": "ohmworks:tokamak",
       "title": "Starting the Tokamak",
       "text": [
-        "The strongest plant of class V, and one that has to be run. Nothing explodes, but a careless start costs a divertor and 20M EU."
+        "The strongest plant of class V, and one that has to be run. Nothing explodes, but a careless start costs a divertor and 80M FE."
       ],
       "steps": [
         {
@@ -1220,7 +1220,7 @@
           "check": "ohmworks:ignition",
           "icon": "ohmworks:breeding_blanket",
           "title": "Ignition",
-          "text": "With 20M EU in its buffer it starts by itself. Past 100 MK the plasma heats itself."
+          "text": "With 80M FE in its buffer it starts by itself. Past 100 MK the plasma heats itself."
         },
         {
           "check": "ohmworks:plasma_held",
@@ -1357,7 +1357,7 @@
       "group": "How it works",
       "title": "Plasma",
       "text": [
-        "A tokamak burns deuterium into heat. It starts from class V with 20 million FE in its store and liquid helium on its magnets.",
+        "A tokamak burns deuterium into heat. It starts from class V with 80 million FE in its store and liquid helium on its magnets.",
         "The heaters warm the plasma to 100 MK; past it the burn feeds itself and the heaters rest. Tritium in it quadruples the power.",
         "The hotter, the more it makes, and the more it heats itself. Above 200 MK the plasma disrupts: the store is spent, the divertor takes a blow, and it charges for a new start.",
         "# Holding it",
@@ -1607,7 +1607,7 @@
       "group": "Why it stands",
       "title": "Charging",
       "text": [
-        "The tokamak fills its store for a start: 20 million FE at class V.",
+        "The tokamak fills its store for a start: 80 million FE at class V.",
         "It needs energy inputs of class V, liquid helium and deuterium. See \"Plasma\"."
       ]
     },
@@ -1619,6 +1619,36 @@
       "text": [
         "The plasma grew hotter than 200 MK and broke apart, or it cooled and went out.",
         "The tokamak charges again for a new start. To keep it from running away, hold it with a controller: \"bar above 80%, signal\"."
+      ]
+    },
+    {
+      "id": "calc_power",
+      "icon": "ohmworks:generator",
+      "group": "Calculators",
+      "title": "Power budget",
+      "text": [
+        "Pick a machine, how many, and a generator. The arrows step by one, by ten with Shift. The draw is the machine's hungriest recipe: most of the time it takes less.",
+        "@calc power"
+      ]
+    },
+    {
+      "id": "calc_line",
+      "icon": "ohmworks:line_wire",
+      "group": "Calculators",
+      "title": "Line losses",
+      "text": [
+        "Pick a cable or a power line of a class, its length and what you send into it. Shift steps the length by 100.",
+        "@calc line"
+      ]
+    },
+    {
+      "id": "calc_steam",
+      "icon": "ohmworks:boiler",
+      "group": "Calculators",
+      "title": "Steam",
+      "text": [
+        "Pick a steam source and how many: how much steam they make and what it drives at full.",
+        "@calc steam"
       ]
     }
   ]
